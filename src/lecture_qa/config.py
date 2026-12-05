@@ -12,6 +12,15 @@ DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "configs" / "default
 
 
 @dataclass
+class PunctuationConfig:
+    mode: str = "auto"  # auto | always | never
+    model: str = "oliverguhr/fullstop-punctuation-multilingual-base"
+    min_density: float = 0.02
+    window: int = 200
+    overlap: int = 40
+
+
+@dataclass
 class SegmenterConfig:
     name: str = "spacy"
 
@@ -48,6 +57,7 @@ class QAConfig:
 
 @dataclass
 class Config:
+    punctuation: PunctuationConfig = field(default_factory=PunctuationConfig)
     segmenter: SegmenterConfig = field(default_factory=SegmenterConfig)
     summarizer: SummarizerConfig = field(default_factory=SummarizerConfig)
     chunking: ChunkingConfig = field(default_factory=ChunkingConfig)
@@ -56,6 +66,7 @@ class Config:
 
 
 _SECTIONS = {
+    "punctuation": PunctuationConfig,
     "segmenter": SegmenterConfig,
     "summarizer": SummarizerConfig,
     "chunking": ChunkingConfig,

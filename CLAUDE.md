@@ -78,11 +78,17 @@ e.g. `summarizer: textrank`, `retriever: bm25`, `qa_model: deepset/roberta-base-
 **Preprocessing**
 - Remove filler and caption noise: `[Music]`, `[Applause]`, "um", "uh", repeated words.
 - Restore punctuation only when the text lacks it (auto-captions). Use a punctuation-density
-  heuristic to decide. Use `deepmultilingualpunctuation`.
+  heuristic to decide (`punctuation.min_density`, default 0.02).
+- `deepmultilingualpunctuation` is broken under transformers 5 (`grouped_entities`), so
+  `punctuate.py` runs the same oliverguhr "fullstop" models directly with
+  `AutoModelForTokenClassification`; a word's label = its last subtoken's label (`word_ids()`).
+  Default model: `fullstop-punctuation-multilingual-base` (beat `multilang-large` on our test
+  lecture, 4× faster, and large barely fits in 8 GB RAM).
 - **Timestamp alignment:** the punctuation model works on the concatenated text, which loses
   segment boundaries. Keep a word-level index (word → source segment) before restoration. The
   model preserves words, so map them back afterwards and interpolate times within each segment.
-  Write a unit test for this; it is the easiest thing to get silently wrong.
+  Tested in `tests/test_punctuate.py` with a fake predictor; it is the easiest thing to get
+  silently wrong.
 
 **Summarization**
 - TextRank: sentence-similarity graph (TF-IDF cosine), PageRank via `networkx`.
@@ -186,6 +192,18 @@ Keep this section current; it is the quickest way to pick the project back up.
   (timestamps interpolated within captions) → TextRank → sentence-aligned chunks → BM25 →
   RoBERTa reader → Gradio app (+ `python -m lecture_qa` CLI). Verified on MIT 6.006 Lecture 1
   (`HtSuA80QTyo`, manual captions): 596 sentences, 43 chunks, ~8 s per question on CPU.
+- M3 Preprocessing quality: punctuation restoration with exact word→segment alignment, run
+  automatically for auto-captions. `eval/punctuation.py` scores it against manual captions
+  (base model: sentence-end F1 0.70, P 0.87, R 0.58, 32 s for 6,965 words). On the same
+  lecture's auto-captions: 226 → 364 sentences, median length 21 → 13 words, and QA
+  confidence on the greedy-ascent question went 0.12 → 0.27.
+
+**Next:** M4 eval harness (lecture test set loader, ROUGE, SQuAD v2 EM/F1, recall@k).
+
+**Environment notes**
+- Laptop: 7.8 GB RAM. Don't keep the Gradio app running during heavy jobs; two big models
+  at once can exhaust memory ("paging file is too small").
+- GitHub remote: https://github.com/hamzaahmmed0/Lecture-Summarizer (push after each milestone).
 
 **Decisions (with reasons, for the presentation)**
 - Python 3.11 venv created with `uv` (machine only had 3.13).
@@ -198,6 +216,8 @@ Keep this section current; it is the quickest way to pick the project back up.
 - "What is a peak?" → "14": retrieval found the definition chunk, reader preferred an example
   span (reader error). RoBERTa often prefers "no answer" on spoken text (domain shift).
 - TextRank sometimes picks short topical fragments ("You'd find this peak.").
+- Punctuation model misses ~40% of sentence ends on lectures, leaving some long run-on
+  sentences (longest 168 words) that then become long key points.
 
 ## How to work with us
 - Work one milestone at a time. At the end of each, run the code and show it working, then

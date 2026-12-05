@@ -1,6 +1,15 @@
 # Pipeline configuration. Every judgment call (k, chunk size, thresholds) lives here.
 # Swap an implementation by changing its `name` (see lecture_qa.registry for options).
 
+punctuation:
+  # auto = restore only when captions lack punctuation (auto-generated YouTube captions)
+  mode: auto               # auto | always | never
+  model: oliverguhr/fullstop-punctuation-multilingual-base
+  min_density: 0.02        # judgment call: sentence-end marks per word below which we restore
+                           # (manual captions measured ~0.05-0.1, auto-captions ~0)
+  window: 200              # words per model window
+  overlap: 40              # words re-predicted by the next window (right context)
+
 segmenter:
   name: spacy              # variants planned: nltk_punkt
 

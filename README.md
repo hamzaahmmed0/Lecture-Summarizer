@@ -66,6 +66,20 @@ ruff check . && ruff format --check .
 
 ## Evaluation
 
+Punctuation restoration vs. human-written captions (strip their punctuation, restore,
+compare per word):
+
+```bash
+python -m eval.punctuation --video HtSuA80QTyo --models oliverguhr/fullstop-punctuation-multilingual-base
+```
+
+Result on MIT 6.006 Lecture 1 (6,965 words, laptop CPU, `results/punctuation_*.json`):
+
+| model | CPU s | sentence-end P / R / F1 | comma P / R / F1 |
+|---|---|---|---|
+| fullstop-punctuation-multilingual-base (default) | 31.7 | 0.874 / 0.582 / 0.699 | 0.428 / 0.566 / 0.487 |
+| fullstop-punctuation-multilang-large | 120.8 | 0.845 / 0.525 / 0.647 | 0.402 / 0.586 / 0.477 |
+
 Coming in Milestone 4: `python -m eval.run --config configs/default.yaml` will report ROUGE
 (summaries), SQuAD v2 EM/F1 and retrieval recall@k (QA) on CNN/DailyMail, SQuAD 2.0 and our
 lecture test set in `data/lectures/`.
@@ -83,7 +97,8 @@ tests/            pytest, one file per stage
 
 ## Known limitations (current milestone)
 
-- Auto-generated YouTube captions have no punctuation, so sentence splitting is poor;
-  punctuation restoration arrives in Milestone 3. Manual captions are preferred automatically.
+- Auto-generated captions are re-punctuated automatically (adds ~30 s per hour-long
+  lecture on CPU). The model misses ~40% of sentence ends, so some sentences stay long.
+  Manual captions are preferred automatically and are never re-punctuated.
 - The no-answer threshold is the model's default (0.0) and not yet calibrated on lectures.
 - YouTube may block transcript requests from cloud servers; use paste or upload instead.

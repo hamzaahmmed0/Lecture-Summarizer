@@ -1,0 +1,20 @@
+{
+  "video": "HtSuA80QTyo",
+  "results": [
+    {
+      "model": "oliverguhr/fullstop-punctuation-multilingual-base",
+      "words": 6965,
+      "seconds": 31.7,
+      "sentence_end": {
+        "precision": 0.874,
+        "recall": 0.582,
+        "f1": 0.699
+      },
+      "comma": {
+        "precision": 0.428,
+        "recall": 0.566,
+        "f1": 0.487
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from lecture_qa import ingest, preprocess, qa
+from lecture_qa import ingest, preprocess, punctuate, qa
 from lecture_qa.chunk import make_chunks
 from lecture_qa.config import Config
 from lecture_qa.retrieve import retrieve
@@ -39,9 +39,22 @@ class QAResult:
     retrieved: list[tuple[Chunk, float]]  # for the debug panel and error analysis
 
 
+def restore_punctuation_if_needed(segments: list[RawSegment], cfg: Config) -> list[RawSegment]:
+    """Apply the punctuation model according to cfg.punctuation.mode."""
+    p = cfg.punctuation
+    if p.mode not in {"auto", "always", "never"}:
+        raise ValueError(f"punctuation.mode must be auto, always or never, not {p.mode!r}")
+    density = punctuate.punctuation_density(segments)
+    run = p.mode == "always" or (p.mode == "auto" and density < p.min_density)
+    logger.info("Punctuation density %.3f -> restore=%s", density, run)
+    if not run:
+        return segments
+    return punctuate.restore(segments, punctuate.model_predictor(p.model, p.window, p.overlap))
+
+
 def build_lecture(segments: list[RawSegment], cfg: Config, video_id: str | None = None) -> Lecture:
-    """preprocess -> segment -> chunk."""
-    cleaned = preprocess.clean(segments)
+    """preprocess (clean + punctuation) -> segment -> chunk."""
+    cleaned = restore_punctuation_if_needed(preprocess.clean(segments), cfg)
     sentences = split(cleaned, method=cfg.segmenter.name)
     chunks = make_chunks(sentences, cfg.chunking.size_words, cfg.chunking.stride_words)
     logger.info(
