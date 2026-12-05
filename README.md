@@ -1,0 +1,89 @@
+# Lecture Summarizer with Q&A
+
+NLP course project by Fareesa Atif and Hafiz Hamza Ahmed.
+
+Give it a lecture (YouTube link, pasted transcript, or `.srt`/`.vtt` file) and it returns:
+
+1. **Key points**: an extractive summary (TextRank), each with a timestamp link
+2. **Answers to your questions**: an extractive answer span (BM25 retrieval + RoBERTa
+   SQuAD 2.0 reader), with a timestamp and the source passage, or *"This doesn't seem to
+   be covered in the lecture."*
+
+No generative LLMs are used: every output is a span copied from the transcript.
+
+```
+ingest ──► preprocess ──► segment ──┬──► summarize ──► key points (+ timestamps)
+                                    └──► chunk ──► retrieve ──► qa ──► answer (+ timestamp)
+```
+
+## Setup (Windows, Python 3.11)
+
+```bash
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+pip install -e .
+```
+
+If you don't have Python 3.11, `pip install uv` then `uv python install 3.11` and
+`uv venv --python 3.11 .venv` works too (then `python -m ensurepip` inside the venv if
+you want plain `pip`).
+
+The first run downloads `deepset/roberta-base-squad2` (~500 MB) into the Hugging Face cache.
+
+## Run the app
+
+```bash
+python app/app.py
+```
+
+Open http://127.0.0.1:7860. The "Debug" accordion under the answer shows the retrieved
+passages, their BM25 scores, and the reader's answer vs. no-answer probabilities.
+
+## Command line
+
+```bash
+python -m lecture_qa "https://www.youtube.com/watch?v=HtSuA80QTyo" -q "What is the complexity of the greedy ascent algorithm?" -v
+```
+
+`-v` prints retrieval and reader scores. The source can also be a `.srt`/`.vtt`/`.txt` path.
+
+## Configuration
+
+Everything tunable is in [`configs/default.yaml`](configs/default.yaml): which
+segmenter/summarizer/retriever to use (by name), number of key points, chunk size and
+overlap, `top_k`, the QA model, and the no-answer threshold. To plug in another
+implementation, register a function in its stage's registry (see `lecture_qa/registry.py`)
+and change `name:` in the config.
+
+## Tests and lint
+
+```bash
+pytest              # fast tests, no model downloads or network
+pytest -m slow      # also runs the real RoBERTa model
+ruff check . && ruff format --check .
+```
+
+## Evaluation
+
+Coming in Milestone 4: `python -m eval.run --config configs/default.yaml` will report ROUGE
+(summaries), SQuAD v2 EM/F1 and retrieval recall@k (QA) on CNN/DailyMail, SQuAD 2.0 and our
+lecture test set in `data/lectures/`.
+
+## Project layout
+
+```
+src/lecture_qa/   ingest, preprocess, segment, summarize/, chunk, retrieve/, qa, pipeline, types
+app/app.py        Gradio UI
+eval/             evaluation harness (Milestone 4)
+configs/          YAML configs
+data/lectures/    our hand-made lecture test set
+tests/            pytest, one file per stage
+```
+
+## Known limitations (current milestone)
+
+- Auto-generated YouTube captions have no punctuation, so sentence splitting is poor;
+  punctuation restoration arrives in Milestone 3. Manual captions are preferred automatically.
+- The no-answer threshold is the model's default (0.0) and not yet calibrated on lectures.
+- YouTube may block transcript requests from cloud servers; use paste or upload instead.

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Large / downloaded artifacts
+models/
+data/*
+!data/lectures/
+
+# Gradio temp files
+.gradio/
+flagged/
+
+# Local tooling
+.claude/

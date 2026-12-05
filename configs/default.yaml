@@ -1,0 +1,34 @@
+# Pipeline configuration. Every judgment call (k, chunk size, thresholds) lives here.
+# Swap an implementation by changing its `name` (see lecture_qa.registry for options).
+
+segmenter:
+  name: spacy              # variants planned: nltk_punkt
+
+summarizer:
+  name: textrank           # variants planned: tfidf_centroid, lexrank
+  # Number of key points k = clamp(round(n_sentences * ratio), min_k, max_k)
+  ratio: 0.05
+  min_k: 5
+  max_k: 15
+  params:                  # passed to the summarizer as keyword arguments
+    min_tokens: 6          # sentences shorter than this are never key points
+    redundancy_threshold: 0.5   # judgment call: skip a candidate whose TF-IDF cosine
+                                # with an already chosen key point is above this
+
+chunking:
+  size_words: 300          # target chunk length (whole sentences, so approximate)
+  stride_words: 150        # step between chunk starts -> ~50% overlap
+
+retriever:
+  name: bm25               # variants planned: tfidf
+  top_k: 5
+
+qa:
+  model: deepset/roberta-base-squad2   # later: path to our fine-tuned DistilBERT
+  max_seq_len: 384
+  doc_stride: 128
+  max_answer_len: 30       # tokens
+  # Answer only if log(P(best span) / P(no answer)) > this. 0.0 = the model's own SQuAD 2.0
+  # decision; negative = answer more often. NOT calibrated yet: Milestone 7 tunes it on the
+  # lecture dev set (on spoken lectures RoBERTa is often too eager to say "no answer").
+  null_score_diff_threshold: 0.0

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lecture_qa"
+version = "0.1.0"
+description = "Extractive lecture summarizer with timestamped question answering"
+requires-python = ">=3.11"
+authors = [{ name = "Fareesa Atif" }, { name = "Hafiz Hamza Ahmed" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = ["slow: loads a real model (deselected by default; run with -m slow)"]

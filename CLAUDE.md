@@ -1,0 +1,210 @@
+# CLAUDE.md — Lecture Summarizer with Q&A
+
+## Project context
+
+University NLP course project (Fareesa Atif, Hafiz Hamza Ahmed). The system takes a lecture
+(YouTube link, pasted transcript, or `.srt`/`.vtt` file) and returns:
+
+1. **Key points**: an extractive summary of the lecture
+2. **Answers to user questions**: extractive answer spans, each with a timestamp linking back to the moment in the lecture
+
+The progress report (`NLP_Project_Progress_Report.docx`) is the source of truth for scope.
+Deliverables: a working demo, evaluation results, a final report and a presentation.
+
+### Hard constraints
+- **No generative LLMs.** No OpenAI/Anthropic/Gemini APIs and no seq2seq or decoder models
+  for summarization or answering. The project is about extractive NLP. This is a scope
+  decision, not a preference.
+- Everything must run on a laptop CPU for inference. Fine-tuning is the only GPU step
+  and runs on Colab or Kaggle.
+- The students have to present and defend every design choice, so favor
+  clear, explainable code over clever code.
+
+## Architecture
+
+```
+ingest ──► preprocess ──► segment ──┬──► summarize ──► key points (+ timestamps)
+                                    └──► chunk ──► retrieve ──► qa ──► answer (+ timestamp)
+```
+
+Every stage is a plain function behind a stable interface, so we can swap implementations
+(e.g. TextRank → LexRank, pretrained QA → our fine-tuned DistilBERT) and compare them on the
+same test set without touching the rest of the pipeline.
+
+### Core data model (do not break this)
+Timestamps must survive every stage. Never pass bare strings between stages.
+
+```python
+@dataclass(frozen=True)
+class Sentence:
+    text: str
+    start: float          # seconds
+    end: float            # seconds
+    idx: int              # position in lecture
+
+@dataclass(frozen=True)
+class Chunk:
+    text: str
+    sentences: list[Sentence]   # for mapping answer char offsets back to time
+    start: float
+    end: float
+```
+
+Plain-text input with no timing info gets `start = end = 0.0`. The UI then hides
+the timestamps instead of showing fake ones.
+
+### Stage interfaces
+| Stage | Signature | Baseline | Variants to compare |
+|---|---|---|---|
+| ingest | `load(source) -> list[RawSegment]` | youtube-transcript-api, srt/vtt parser, plain text | n/a |
+| preprocess | `clean(segments) -> list[RawSegment]` | filler removal, punctuation restoration | n/a |
+| segment | `split(segments) -> list[Sentence]` | spaCy `en_core_web_sm` | NLTK punkt |
+| summarize | `summarize(sentences, k) -> list[Sentence]` | TextRank | TF-IDF centroid, LexRank |
+| chunk | `make_chunks(sentences, size, stride) -> list[Chunk]` | ~300 words, 50% overlap | n/a |
+| retrieve | `retrieve(question, chunks, top_k) -> list[tuple[Chunk, float]]` | BM25 (`rank_bm25`) | TF-IDF cosine |
+| qa | `answer(question, chunks) -> Answer` | `deepset/roberta-base-squad2` | our fine-tuned DistilBERT |
+
+Register implementations by name (simple dict registry) and select them from `configs/default.yaml`,
+e.g. `summarizer: textrank`, `retriever: bm25`, `qa_model: deepset/roberta-base-squad2`.
+
+## Implementation notes
+
+**Ingestion**
+- YouTube: `youtube-transcript-api`. Its API changed in v1.x (instance method `fetch()`),
+  so check the installed version before writing code. Prefer manual captions over auto-generated ones.
+- YouTube often blocks transcript requests from cloud IPs (e.g. HF Spaces). Always keep
+  paste and file-upload inputs working as a fallback, and show a clear error message when blocked.
+
+**Preprocessing**
+- Remove filler and caption noise: `[Music]`, `[Applause]`, "um", "uh", repeated words.
+- Restore punctuation only when the text lacks it (auto-captions). Use a punctuation-density
+  heuristic to decide. Use `deepmultilingualpunctuation`.
+- **Timestamp alignment:** the punctuation model works on the concatenated text, which loses
+  segment boundaries. Keep a word-level index (word → source segment) before restoration. The
+  model preserves words, so map them back afterwards and interpolate times within each segment.
+  Write a unit test for this; it is the easiest thing to get silently wrong.
+
+**Summarization**
+- TextRank: sentence-similarity graph (TF-IDF cosine), PageRank via `networkx`.
+- Apply MMR or a similarity cutoff to avoid near-duplicate key points (lectures repeat themselves).
+- Drop very short sentences (< 6 tokens) as candidates.
+- Scale `k` with lecture length (e.g. `clamp(n_sentences * 0.05, 5, 15)`) and return the
+  selected sentences in **chronological order**.
+
+**Retrieval**
+- Lowercase, remove stopwords and lemmatize (spaCy) for BM25 only. Keep the original text in the chunk.
+- BM25 uses Lucene's IDF `log(1 + (N-n+0.5)/(n+0.5))`, not rank_bm25's classic one, which
+  goes negative for terms in >50% of chunks (common with overlapping lecture chunks).
+- Default `top_k = 5`. Log retrieval scores; they're useful for error analysis.
+
+**QA**
+- transformers 5.x removed `pipeline("question-answering")`, so `qa.py` implements span
+  extraction directly on `AutoModelForQuestionAnswering` (`max_seq_len=384`, `doc_stride=128`).
+  The pure function `best_span()` is unit-tested without a model.
+- Run over the top-k chunks and take the most probable span. Answer only if
+  `log(P(span) / P(no answer)) > null_score_diff_threshold` (the standard SQuAD 2.0 rule);
+  otherwise return "This doesn't seem to be covered in the lecture." Calibrate the
+  threshold on the lecture dev set; never hard-code a guessed number without noting it.
+- Map the answer's character offsets back to the containing `Sentence` to get its timestamp.
+
+**Fine-tuning (later milestone)**
+- `distilbert-base-uncased` on SQuAD 2.0 with HF `Trainer`. Standard setup: lr 3e-5,
+  2–3 epochs, batch 16, max_len 384, stride 128, fixed seed.
+- Ship as `notebooks/finetune_distilbert_squad2.ipynb` for Colab/Kaggle. Do not try to train locally.
+- Push the model to the HF Hub or save it under `models/`, then plug it in via config.
+
+## Evaluation
+- Summaries: ROUGE-1/2/L F1 with stemming (`rouge-score`). Report on CNN/DailyMail (sample
+  of ~1,000 test articles for speed) **and** on our lecture test set.
+- QA: SQuAD v2 Exact Match and F1 (`evaluate.load("squad_v2")`), on the SQuAD 2.0 dev set and
+  on our lecture set. Also report **retrieval recall@k**: was the gold answer in the
+  retrieved chunks? Without it we can't tell retrieval errors from reader errors.
+- Lecture test set format:
+  - `data/lectures/<id>/transcript.json` (segments with timestamps)
+  - `data/lectures/<id>/summary.txt` (reference key points)
+  - `data/lectures/<id>/qa.jsonl`, one `{"question", "answers": [...], "answer_start_time"}` per line; empty `answers` means unanswerable
+- `python -m eval.run --config configs/default.yaml` writes `results/<timestamp>.json` and
+  a Markdown table that can go straight into the report.
+- The main story for the final report is how much performance drops from news/Wikipedia text
+  to real spoken lectures, and why. Save failure cases to `results/errors/` for error analysis.
+
+## Repo layout
+```
+src/lecture_qa/      ingest.py preprocess.py segment.py summarize/ retrieve/ qa.py pipeline.py types.py
+app/app.py           Gradio Blocks UI
+eval/                run.py, metrics.py, dataset loaders
+notebooks/           fine-tuning and exploration only; no pipeline logic lives here
+configs/default.yaml
+data/                gitignored except data/lectures (our hand-made test set)
+models/              gitignored
+results/
+tests/
+```
+
+## Engineering conventions
+- Python 3.11, a virtualenv, `requirements.txt` with pinned versions.
+- Type hints and short docstrings on all public functions. Use `logging`, not `print`.
+- Load models once (module-level cache or `functools.lru_cache`), never per request.
+- `pytest` tests for each stage use tiny inline fixtures. Tests must not download models or
+  hit the network; mark slow model tests with `@pytest.mark.slow`.
+- Lint with `ruff`.
+- Don't add heavy dependencies (torch extras, LangChain, vector DBs, etc.) without asking first.
+  This project doesn't need them.
+
+## UI (Gradio)
+- Inputs: YouTube URL | paste transcript | upload `.srt`/`.vtt`/`.txt`.
+- Output tab 1: key points, each with a clickable timestamp (`https://youtu.be/<id>?t=<seconds>`).
+- Output tab 2: question box → answer, confidence, timestamp link, and an expandable
+  "context" showing the source passage.
+- Include a debug panel (collapsed by default) showing retrieved chunks and scores. It is
+  very useful in the live demo when examiners ask "how did it find that?"
+- Deployment target: Hugging Face Spaces (CPU basic).
+
+## Milestones (work in this order)
+1. **Skeleton**: repo layout, data model, config, requirements, ruff, pytest running.
+2. **Walking skeleton**: ingest → segment → TextRank → BM25 → pretrained QA → Gradio, end to
+   end on one real lecture. Ugly is fine; working is the goal.
+3. **Preprocessing quality**: filler removal, punctuation restoration with timestamp alignment, tests.
+4. **Eval harness**: lecture test set loader, ROUGE, EM/F1, recall@k, results tables.
+5. **Variants**: TF-IDF and LexRank summarizers, TF-IDF retriever, comparison runs.
+6. **Fine-tuned DistilBERT**: Colab notebook, plug in, compare with RoBERTa baseline.
+7. **Polish and deploy**: UI polish, threshold calibration, HF Spaces, README with results.
+
+## Git
+- Commits are authored by the students' own git identity. **Never add `Co-Authored-By: Claude`
+  trailers or "Generated with Claude Code" lines** to commits or PRs; the students do not
+  want Claude listed as a contributor.
+- Commit at the end of each milestone (or a coherent step) with a plain, descriptive message.
+- Never commit `.venv/`, models, downloaded data, or `.claude/`.
+
+## Status and decision log
+Keep this section current; it is the quickest way to pick the project back up.
+
+**Done**
+- M1 Skeleton: src layout + editable install, typed YAML config, name registries, ruff, pytest.
+- M2 Walking skeleton: YouTube/SRT/VTT/text ingest → rule-based cleaning → spaCy sentences
+  (timestamps interpolated within captions) → TextRank → sentence-aligned chunks → BM25 →
+  RoBERTa reader → Gradio app (+ `python -m lecture_qa` CLI). Verified on MIT 6.006 Lecture 1
+  (`HtSuA80QTyo`, manual captions): 596 sentences, 43 chunks, ~8 s per question on CPU.
+
+**Decisions (with reasons, for the presentation)**
+- Python 3.11 venv created with `uv` (machine only had 3.13).
+- Own QA span extractor instead of pinning transformers 4.x (see QA notes above).
+- Lucene IDF for BM25 (see Retrieval notes above).
+- Gradio debug panel is a Markdown table (Gradio 6 Dataframe failed on mixed-type rows).
+- Gradio analytics disabled (`GRADIO_ANALYTICS_ENABLED=False`).
+
+**Known issues / error-analysis material**
+- "What is a peak?" → "14": retrieval found the definition chunk, reader preferred an example
+  span (reader error). RoBERTa often prefers "no answer" on spoken text (domain shift).
+- TextRank sometimes picks short topical fragments ("You'd find this peak.").
+
+## How to work with us
+- Work one milestone at a time. At the end of each, run the code and show it working, then
+  stop and summarize what was done before starting the next.
+- **Explain decisions in plain language** as you go (2–4 sentences): what you chose, why, and
+  what the alternative was. We have to defend these choices in our presentation.
+- When something is a judgment call (thresholds, chunk sizes, k), say so, pick a sensible
+  default, and make it a config value.
+- Never fabricate evaluation numbers. Only report results from code that actually ran.
+- Keep `README.md` updated with setup steps, how to run the app, and how to run evaluation.
