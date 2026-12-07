@@ -29,4 +29,4 @@ def retrieve(
 
 
 # Import implementations so they register themselves.
-from lecture_qa.retrieve import bm25  # noqa: E402, F401
+from lecture_qa.retrieve import bm25, tfidf  # noqa: E402, F401

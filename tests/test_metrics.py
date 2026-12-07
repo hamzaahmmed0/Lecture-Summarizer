@@ -90,22 +90,30 @@ def test_error_type(answerable, answered, em, hit, expected):
 def test_markdown_report_tables_have_consistent_columns():
     from eval.run import markdown_report
 
+    qa_block = {
+        "scores": summarize_squad([{"em": 1.0, "f1": 1.0, "answerable": True}]),
+        "recall_at": {"1": 0.5, "3": 1.0, "5": 1.0, "10": 1.0},  # str keys, as after JSON
+        "timestamp_within_15s": float("nan"),
+        "timestamp_n": 0,
+        "error_types": {"correct": 1},
+    }
     res = {
         "timestamp": "t",
         "config_path": "configs/default.yaml",
+        "seed": 13,
         "config": {
-            "summarizer": {"name": "textrank"},
             "retriever": {"name": "bm25", "top_k": 5},
             "qa": {"model": "m", "null_score_diff_threshold": 0.0},
+        },
+        "cnndm": {
+            "n": 2,
+            "k": 3,
+            "methods": {"lead": {"rouge1": 0.4, "rouge2": 0.2, "rougeLsum": 0.35}},
         },
         "lectures": {
             "n_lectures": 1,
             "summarization": {"textrank": {"rouge1": 0.3, "rouge2": 0.1, "rougeLsum": 0.3}},
-            "qa": summarize_squad([{"em": 1.0, "f1": 1.0, "answerable": True}]),
-            "retrieval_recall@5": 1.0,
-            "timestamp_within_15s": float("nan"),
-            "timestamp_n": 0,
-            "error_types": {"correct": 1},
+            "qa": {"bm25": qa_block, "tfidf": {**qa_block, "error_types": {"retrieval_miss": 1}}},
         },
     }
     report = markdown_report(res)
@@ -114,3 +122,5 @@ def test_markdown_report_tables_have_consistent_columns():
         if rows:  # every row of a table has the same number of cells
             assert len({row.count("|") for row in rows}) == 1, block
     assert "| 30.0 |" in report
+    assert "| tfidf | 50.0 | 100.0 | 100.0 | 100.0 |" in report
+    assert "| retrieval_miss | 0 | 1 |" in report

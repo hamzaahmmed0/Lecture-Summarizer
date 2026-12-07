@@ -14,7 +14,7 @@ segmenter:
   name: spacy              # variants planned: nltk_punkt
 
 summarizer:
-  name: textrank           # variants planned: tfidf_centroid, lexrank
+  name: textrank           # options: textrank | lexrank | tfidf_centroid | lead (baseline)
   # Number of key points k = clamp(round(n_sentences * ratio), min_k, max_k)
   ratio: 0.05
   min_k: 5
@@ -29,7 +29,7 @@ chunking:
   stride_words: 150        # step between chunk starts -> ~50% overlap
 
 retriever:
-  name: bm25               # variants planned: tfidf
+  name: bm25               # options: bm25 | tfidf
   top_k: 5
 
 qa:

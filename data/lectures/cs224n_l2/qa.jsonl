@@ -1,0 +1,26 @@
+{"question": "What is a typical learning rate for gradient descent?", "answers": ["10 to the minus 3 or 10 to the minus 4", "10 to the minus 3"], "answer_start_time": 300.42}
+{"question": "Where is the Python review session taught?", "answers": ["gates B01, the gates basement", "gates B01", "the gates basement"], "answer_start_time": 105.54}
+{"question": "When is the Python review session?", "answers": ["this Friday 3:30 to 4:20", "Friday 3:30 to 4:20"], "answer_start_time": 98.8}
+{"question": "How many data items are used in a mini batch?", "answers": ["16 or 32"], "answer_start_time": 419.16}
+{"question": "What happens if all the word vectors are initialized to 0?", "answers": ["nothing works"], "answer_start_time": 517.81}
+{"question": "Which package is used in the notebook to load word vectors?", "answers": ["gensim"], "answer_start_time": 716.7}
+{"question": "Australia is to beer as France is to what?", "answers": ["champagne"], "answer_start_time": 1137.59}
+{"question": "Obama is to Clinton as Reagan is to what?", "answers": ["Nixon"], "answer_start_time": 1226.08}
+{"question": "How are the two vectors of a word combined into one?", "answers": ["average the two of them", "average them"], "answer_start_time": 1370.81}
+{"question": "What is the word2vec model that predicts the center word from the context words called?", "answers": ["continuous bag of words"], "answer_start_time": 1641.6}
+{"question": "To what power is the unigram probability raised for negative sampling?", "answers": ["3/4"], "answer_start_time": 1951.92}
+{"question": "How many negative samples are picked?", "answers": ["five or 10"], "answer_start_time": 1896.29}
+{"question": "What did Doug Rohde call his algorithm?", "answers": ["COALS"], "answer_start_time": 2353.57}
+{"question": "Which postdoc worked on GloVe?", "answers": ["Jeffrey Pennington"], "answer_start_time": 2465.26}
+{"question": "What similarity score did plane and car get?", "answers": ["5.77"], "answer_start_time": 2995.53}
+{"question": "Which downstream task is used to evaluate word vectors extrinsically?", "answers": ["named entity recognition"], "answer_start_time": 3077.22}
+{"question": "When did they learn separate vectors for word senses?", "answers": ["2012"], "answer_start_time": 3355.88}
+{"question": "What is the weighted average of sense vectors called?", "answers": ["superposition", "a superposition"], "answer_start_time": 3473.81}
+{"question": "Which loss should be used in PyTorch?", "answers": ["cross entropy loss"], "answer_start_time": 4349.28}
+{"question": "What does sigmoid mean?", "answers": ["s-shaped"], "answer_start_time": 1816.51}
+{"question": "What was the inspiration for neural networks?", "answers": ["Human neurons"], "answer_start_time": 4462.77}
+{"question": "How is the BLEU score computed?", "answers": [], "answer_start_time": null}
+{"question": "How does an LSTM avoid vanishing gradients?", "answers": [], "answer_start_time": null}
+{"question": "When is assignment 3 due?", "answers": [], "answer_start_time": null}
+{"question": "How does FastText handle rare words?", "answers": [], "answer_start_time": null}
+{"question": "What dropout rate should be used?", "answers": [], "answer_start_time": null}

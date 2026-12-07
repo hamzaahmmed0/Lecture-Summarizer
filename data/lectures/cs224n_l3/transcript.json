@@ -1,0 +1,6335 @@
+{
+ "video_id": "HnliVHU2g9U",
+ "segments": [
+  {
+   "text": "OK, hi, everyone.",
+   "start": 5.6,
+   "end": 7.31
+  },
+  {
+   "text": "I'll be getting started.",
+   "start": 7.31,
+   "end": 8.83
+  },
+  {
+   "text": "OK, so it's Tuesday of week two.",
+   "start": 8.83,
+   "end": 11.8
+  },
+  {
+   "text": "So hopefully, that means everyone",
+   "start": 11.8,
+   "end": 13.91
+  },
+  {
+   "text": "has done the assignment one.",
+   "start": 13.91,
+   "end": 16.28
+  },
+  {
+   "text": "Everyone done assignment one?",
+   "start": 16.28,
+   "end": 17.935000000000002
+  },
+  {
+   "text": "If I'm saying this, I'm probably saying it to the wrong people,",
+   "start": 20.864,
+   "end": 24.36
+  },
+  {
+   "text": "but it seems like every year, some people blow",
+   "start": 24.36,
+   "end": 28.88
+  },
+  {
+   "text": "some of their late days on assignment one,",
+   "start": 28.88,
+   "end": 32.839999999999996
+  },
+  {
+   "text": "and it's really just the wrong place to use them.",
+   "start": 32.84,
+   "end": 36.59
+  },
+  {
+   "text": "So yeah, hopefully, you've all done assignment one and did",
+   "start": 36.59,
+   "end": 40.7
+  },
+  {
+   "text": "not-- this is meant to be the easy on-ramp,",
+   "start": 40.7,
+   "end": 43.88
+  },
+  {
+   "text": "and then we go straight on from that, so that out today,",
+   "start": 43.88,
+   "end": 48.14
+  },
+  {
+   "text": "we have assignment two.",
+   "start": 48.14,
+   "end": 50.17
+  },
+  {
+   "text": "So assignment two has two purposes.",
+   "start": 50.17,
+   "end": 54.86
+  },
+  {
+   "text": "Purpose one is to make you do some math, some understanding",
+   "start": 54.86,
+   "end": 62.12
+  },
+  {
+   "text": "of what neural networks really compute and how they compute it.",
+   "start": 62.12,
+   "end": 66.37299999999999
+  },
+  {
+   "text": "And that's what I'm going to talk about today,",
+   "start": 66.373,
+   "end": 68.29
+  },
+  {
+   "text": "is also going through that math.",
+   "start": 68.29,
+   "end": 70.36
+  },
+  {
+   "text": "But then simultaneously-- maybe it",
+   "start": 70.36,
+   "end": 73.02
+  },
+  {
+   "text": "does three things in assignment two.",
+   "start": 73.02,
+   "end": 75.57
+  },
+  {
+   "text": "So we're going to be learning something",
+   "start": 75.57,
+   "end": 77.63999999999999
+  },
+  {
+   "text": "about dependency parsing, which will be,",
+   "start": 77.64,
+   "end": 79.98
+  },
+  {
+   "text": "actually, something about language structure",
+   "start": 79.98,
+   "end": 82.65
+  },
+  {
+   "text": "and linguistics.",
+   "start": 82.65,
+   "end": 83.98
+  },
+  {
+   "text": "But then thirdly, for assignment two,",
+   "start": 83.98,
+   "end": 87.31
+  },
+  {
+   "text": "we're going to start using PyTorch.",
+   "start": 87.31,
+   "end": 89.17
+  },
+  {
+   "text": "So PyTorch is one of the leading software frameworks",
+   "start": 89.17,
+   "end": 92.64
+  },
+  {
+   "text": "for deep learning and the one that we're",
+   "start": 92.64,
+   "end": 94.53
+  },
+  {
+   "text": "going to use for this class.",
+   "start": 94.53,
+   "end": 97.56
+  },
+  {
+   "text": "So for-- I mean, the assignment three PyTorch",
+   "start": 97.56,
+   "end": 102.57
+  },
+  {
+   "text": "is exceedingly scaffolded, so it's sort of, here's this thing,",
+   "start": 102.57,
+   "end": 110.30999999999999
+  },
+  {
+   "text": "and you have to write these two lines, use these two functions.",
+   "start": 110.31,
+   "end": 114.39
+  },
+  {
+   "text": "But nevertheless, for help people get up to speed and get",
+   "start": 114.39,
+   "end": 119.46
+  },
+  {
+   "text": "started using PyTorch on Friday at 3:30 in gates B01",
+   "start": 119.46,
+   "end": 124.8
+  },
+  {
+   "text": "or it'll also, again, be recorded.",
+   "start": 124.8,
+   "end": 127.06
+  },
+  {
+   "text": "We have a tutorial on PyTorch, and so",
+   "start": 127.06,
+   "end": 129.72
+  },
+  {
+   "text": "that's a great way to get more of a sense of PyTorch",
+   "start": 129.72,
+   "end": 133.05
+  },
+  {
+   "text": "and how it works before doing assignment two.",
+   "start": 133.05,
+   "end": 137.53
+  },
+  {
+   "text": "Yeah, the other things--",
+   "start": 137.53,
+   "end": 141.09
+  },
+  {
+   "text": "yeah, so for nearly all the lectures,",
+   "start": 141.09,
+   "end": 143.14
+  },
+  {
+   "text": "we've got further reading of places that you can look.",
+   "start": 143.14,
+   "end": 147.48
+  },
+  {
+   "text": "Of all the classes in the entire quarter, this, for many people,",
+   "start": 147.48,
+   "end": 154.44
+  },
+  {
+   "text": "might be a really good one to look at the suggested readings.",
+   "start": 154.44,
+   "end": 157.99
+  },
+  {
+   "text": "We have several readings, which are sort of shorter tutorials",
+   "start": 157.99,
+   "end": 162.18
+  },
+  {
+   "text": "and reviews of the kind of matrix",
+   "start": 162.18,
+   "end": 165.6
+  },
+  {
+   "text": "calculus and linear algebra that we need for this class.",
+   "start": 165.6,
+   "end": 170.44
+  },
+  {
+   "text": "So really encourage you to look at those.",
+   "start": 170.44,
+   "end": 174.60999999999999
+  },
+  {
+   "text": "If you decide that one is your favorite,",
+   "start": 174.61,
+   "end": 176.44
+  },
+  {
+   "text": "you can tell us on Ed which one you",
+   "start": 176.44,
+   "end": 177.96
+  },
+  {
+   "text": "think is the best one to choose between them.",
+   "start": 177.96,
+   "end": 180.61
+  },
+  {
+   "text": "I kind of like the one that's first on the list,",
+   "start": 180.61,
+   "end": 182.89
+  },
+  {
+   "text": "but maybe you'll feel differently.",
+   "start": 182.89,
+   "end": 185.1
+  },
+  {
+   "text": "Yeah.",
+   "start": 185.1,
+   "end": 186.26999999999998
+  },
+  {
+   "text": "Conversely, yeah, so today will be all math",
+   "start": 186.27,
+   "end": 190.91
+  },
+  {
+   "text": "and then Thursday will be all language and linguistics.",
+   "start": 190.91,
+   "end": 196.65
+  },
+  {
+   "text": "Some people find the language and linguistics hard, as well,",
+   "start": 196.65,
+   "end": 199.88
+  },
+  {
+   "text": "so I guess different kinds of people.",
+   "start": 199.88,
+   "end": 203.57
+  },
+  {
+   "text": "OK, so getting straight into it.",
+   "start": 203.57,
+   "end": 206.39
+  },
+  {
+   "text": "So where we started last time, I'd",
+   "start": 206.39,
+   "end": 211.32999999999998
+  },
+  {
+   "text": "shown these baby neural networks and sort of said,",
+   "start": 211.33,
+   "end": 214.35
+  },
+  {
+   "text": "well, we can think of each of those orange things as basically",
+   "start": 214.35,
+   "end": 218.32999999999998
+  },
+  {
+   "text": "a little logistic regression unit.",
+   "start": 218.33,
+   "end": 220.68
+  },
+  {
+   "text": "And the crucial difference from then the kind",
+   "start": 220.68,
+   "end": 223.88
+  },
+  {
+   "text": "of statistics machine learning you see in the stats class, 109",
+   "start": 223.88,
+   "end": 229.34
+  },
+  {
+   "text": "or wherever, is that in those, you",
+   "start": 229.34,
+   "end": 231.92
+  },
+  {
+   "text": "have one logistic regression, and you're defining the input",
+   "start": 231.92,
+   "end": 236.05999999999997
+  },
+  {
+   "text": "features to it, and you've got some decision variable that you",
+   "start": 236.06,
+   "end": 240.14
+  },
+  {
+   "text": "want to have at the output.",
+   "start": 240.14,
+   "end": 243.39
+  },
+  {
+   "text": "Here, you're building these cascades",
+   "start": 243.39,
+   "end": 245.83999999999997
+  },
+  {
+   "text": "of little logistic regressions.",
+   "start": 245.84,
+   "end": 247.92
+  },
+  {
+   "text": "And so the idea is right at the end,",
+   "start": 247.92,
+   "end": 250.54999999999998
+  },
+  {
+   "text": "we're going to define what we want.",
+   "start": 250.55,
+   "end": 252.45
+  },
+  {
+   "text": "We're going to capture that by our objective function or loss",
+   "start": 252.45,
+   "end": 255.64999999999998
+  },
+  {
+   "text": "function.",
+   "start": 255.65,
+   "end": 256.589
+  },
+  {
+   "text": "But for the stuff in the middle, that stuff in the middle",
+   "start": 256.589,
+   "end": 260.839
+  },
+  {
+   "text": "is going to be a chance for the neural network",
+   "start": 260.839,
+   "end": 263.51
+  },
+  {
+   "text": "to learn by itself what would be useful inputs",
+   "start": 263.51,
+   "end": 269.03
+  },
+  {
+   "text": "to further downstream neurons.",
+   "start": 269.03,
+   "end": 272.48999999999995
+  },
+  {
+   "text": "What kind of functions should I come up",
+   "start": 272.49,
+   "end": 275.6
+  },
+  {
+   "text": "with in terms of my inputs that will",
+   "start": 275.6,
+   "end": 278.21
+  },
+  {
+   "text": "help me provide useful outputs to help the final computation",
+   "start": 278.21,
+   "end": 284.63
+  },
+  {
+   "text": "down the track?",
+   "start": 284.63,
+   "end": 286.25
+  },
+  {
+   "text": "And if you haven't seen and thought about this much before,",
+   "start": 286.25,
+   "end": 292.14
+  },
+  {
+   "text": "I mean, I think it's worth sitting",
+   "start": 292.14,
+   "end": 295.61
+  },
+  {
+   "text": "with that idea for a moment because this is really",
+   "start": 295.61,
+   "end": 298.37
+  },
+  {
+   "text": "a super powerful idea, which is what's made neural networks more",
+   "start": 298.37,
+   "end": 303.59
+  },
+  {
+   "text": "powerful in most circumstances than other forms of machine",
+   "start": 303.59,
+   "end": 307.56
+  },
+  {
+   "text": "learning.",
+   "start": 307.56,
+   "end": 308.41
+  },
+  {
+   "text": "The fact that you have this self-organization",
+   "start": 308.41,
+   "end": 312.03
+  },
+  {
+   "text": "of intermediate levels of representation",
+   "start": 312.03,
+   "end": 314.82
+  },
+  {
+   "text": "that you use to compute things that will be useful",
+   "start": 314.82,
+   "end": 318.03
+  },
+  {
+   "text": "downstream for what you eventually want to do.",
+   "start": 318.03,
+   "end": 322.44
+  },
+  {
+   "text": "The other reason I bring back up this picture is I've",
+   "start": 322.44,
+   "end": 325.46999999999997
+  },
+  {
+   "text": "wanted to go straight from here to matrices.",
+   "start": 325.47,
+   "end": 330.72
+  },
+  {
+   "text": "So while you could wire together neurons however you wanted to,",
+   "start": 330.72,
+   "end": 336.9
+  },
+  {
+   "text": "and arguably, if you look at human brains,",
+   "start": 336.9,
+   "end": 339.94
+  },
+  {
+   "text": "they look more like neurons wired together however",
+   "start": 339.94,
+   "end": 343.02
+  },
+  {
+   "text": "you wanted to, but for what's done with neural networks,",
+   "start": 343.02,
+   "end": 346.53999999999996
+  },
+  {
+   "text": "basically, there's always this kind",
+   "start": 346.54,
+   "end": 348.33
+  },
+  {
+   "text": "of regular structure of layers.",
+   "start": 348.33,
+   "end": 350.8
+  },
+  {
+   "text": "So once we have this regular structure of layers,",
+   "start": 350.8,
+   "end": 354.22
+  },
+  {
+   "text": "we are taking the output of one of our neurons at one layer,",
+   "start": 354.22,
+   "end": 361.89
+  },
+  {
+   "text": "and we're feeding them together with weights",
+   "start": 361.89,
+   "end": 365.83
+  },
+  {
+   "text": "to produce the inputs to the next layer.",
+   "start": 365.83,
+   "end": 370.13
+  },
+  {
+   "text": "So we're taking the x1, x2, x3 outputs.",
+   "start": 370.13,
+   "end": 373.61
+  },
+  {
+   "text": "We're multiplying them all by weights.",
+   "start": 373.61,
+   "end": 375.65
+  },
+  {
+   "text": "We're adding a bias term.",
+   "start": 375.65,
+   "end": 379.84
+  },
+  {
+   "text": "And then we're going to put it through a nonlinearity,",
+   "start": 379.84,
+   "end": 382.09
+  },
+  {
+   "text": "and that will give us the value at the next layer.",
+   "start": 382.09,
+   "end": 384.61999999999995
+  },
+  {
+   "text": "So if we then collapse that to a vector and this to a vector,",
+   "start": 384.62,
+   "end": 389.89
+  },
+  {
+   "text": "that then collapses into a computation that, first of all,",
+   "start": 389.89,
+   "end": 394.52
+  },
+  {
+   "text": "we're doing a matrix multiplication.",
+   "start": 394.52,
+   "end": 397.43
+  },
+  {
+   "text": "We're calculating Wx of the inputs,",
+   "start": 397.43,
+   "end": 401.18
+  },
+  {
+   "text": "and then we're adding on the biases",
+   "start": 401.18,
+   "end": 403.15
+  },
+  {
+   "text": "as a vector of biases, which gives us",
+   "start": 403.15,
+   "end": 405.96999999999997
+  },
+  {
+   "text": "this intermediate value, z.",
+   "start": 405.97,
+   "end": 408.43
+  },
+  {
+   "text": "And then we have this nonlinearity or activation",
+   "start": 408.43,
+   "end": 413.11
+  },
+  {
+   "text": "function, which is applied to that,",
+   "start": 413.11,
+   "end": 416.66
+  },
+  {
+   "text": "which gives us the values in the next layer",
+   "start": 416.66,
+   "end": 419.11
+  },
+  {
+   "text": "of the neural network.",
+   "start": 419.11,
+   "end": 420.65
+  },
+  {
+   "text": "And the activation function is applied to a vector",
+   "start": 420.65,
+   "end": 423.66999999999996
+  },
+  {
+   "text": "and produces a vector, but it's operating",
+   "start": 423.67,
+   "end": 426.19
+  },
+  {
+   "text": "on each of the individual components of that vector one",
+   "start": 426.19,
+   "end": 429.91
+  },
+  {
+   "text": "at a time.",
+   "start": 429.91,
+   "end": 430.61
+  },
+  {
+   "text": "So we've got some scalar function",
+   "start": 430.61,
+   "end": 433.03
+  },
+  {
+   "text": "that we're just applying to each element of the vector.",
+   "start": 433.03,
+   "end": 437.71
+  },
+  {
+   "text": "And so that's the kind of picture",
+   "start": 437.71,
+   "end": 440.65
+  },
+  {
+   "text": "we saw when I did this example, and I'm",
+   "start": 440.65,
+   "end": 444.07
+  },
+  {
+   "text": "going to continue to use this example in today's class.",
+   "start": 444.07,
+   "end": 447.465
+  },
+  {
+   "text": "Remember, we were going to decide",
+   "start": 447.465,
+   "end": 448.84
+  },
+  {
+   "text": "whether the word in the middle of the input window",
+   "start": 448.84,
+   "end": 451.98999999999995
+  },
+  {
+   "text": "was a location or not.",
+   "start": 451.99,
+   "end": 453.98
+  },
+  {
+   "text": "And so we were doing the matrix multiplication, putting it",
+   "start": 453.98,
+   "end": 458.29
+  },
+  {
+   "text": "through the nonlinearity.",
+   "start": 458.29,
+   "end": 460.07
+  },
+  {
+   "text": "We then are just doing a dot product here,",
+   "start": 460.07,
+   "end": 462.37
+  },
+  {
+   "text": "and then we're going-- that got stuck into a sigmoid",
+   "start": 462.37,
+   "end": 468.28
+  },
+  {
+   "text": "to predict yes or no.",
+   "start": 468.28,
+   "end": 472.05999999999995
+  },
+  {
+   "text": "And the final thing I wanted to say a little bit about",
+   "start": 472.06,
+   "end": 474.97
+  },
+  {
+   "text": "is these f's, the nonlinearity or the activation function.",
+   "start": 474.97,
+   "end": 479.96
+  },
+  {
+   "text": "Where do they come in?",
+   "start": 479.96,
+   "end": 481.60999999999996
+  },
+  {
+   "text": "Well, the starting point of where",
+   "start": 481.61,
+   "end": 483.67
+  },
+  {
+   "text": "they came in the history of neural networks",
+   "start": 483.67,
+   "end": 487.03
+  },
+  {
+   "text": "is when people came up with this idea",
+   "start": 487.03,
+   "end": 489.72999999999996
+  },
+  {
+   "text": "that, well, you could represent the operation of a basic neuron",
+   "start": 489.73,
+   "end": 495.46
+  },
+  {
+   "text": "by doing a matrix multiplication of the inputs",
+   "start": 495.46,
+   "end": 500.29999999999995
+  },
+  {
+   "text": "and then having a bias term, or here, it represents a threshold",
+   "start": 500.3,
+   "end": 505.03
+  },
+  {
+   "text": "term, to see whether the neurons should fire or not.",
+   "start": 505.03,
+   "end": 509.53999999999996
+  },
+  {
+   "text": "That was actually in the very first implementation,",
+   "start": 509.54,
+   "end": 512.57
+  },
+  {
+   "text": "which dates back to the 1940s.",
+   "start": 512.57,
+   "end": 515.14
+  },
+  {
+   "text": "It was done as a threshold so that if the activation was",
+   "start": 515.14,
+   "end": 521.62
+  },
+  {
+   "text": "greater than theta, you output 1, otherwise, you output 0.",
+   "start": 521.62,
+   "end": 527.03
+  },
+  {
+   "text": "And well, if you have a threshold,",
+   "start": 527.03,
+   "end": 530.26
+  },
+  {
+   "text": "the two lines are flat, right?",
+   "start": 530.26,
+   "end": 533.13
+  },
+  {
+   "text": "So there is no slope, there is no gradient.",
+   "start": 533.13,
+   "end": 536.66
+  },
+  {
+   "text": "So that actually makes learning much harder.",
+   "start": 536.66,
+   "end": 541.11
+  },
+  {
+   "text": "So the whole secret of what we build with neural networks,",
+   "start": 541.11,
+   "end": 545.03
+  },
+  {
+   "text": "and in particular, an alternative name that's",
+   "start": 545.03,
+   "end": 548.27
+  },
+  {
+   "text": "popular in some circles these days,",
+   "start": 548.27,
+   "end": 550.68
+  },
+  {
+   "text": "is gradient-based learning.",
+   "start": 550.68,
+   "end": 552.93
+  },
+  {
+   "text": "And the entire idea of gradient-based learning",
+   "start": 552.93,
+   "end": 556.6099999999999
+  },
+  {
+   "text": "is if we actually have some slopes,",
+   "start": 556.61,
+   "end": 559.46
+  },
+  {
+   "text": "then it's like going skiing during spring break.",
+   "start": 559.46,
+   "end": 562.56
+  },
+  {
+   "text": "You can work out where it's steeper,",
+   "start": 562.56,
+   "end": 564.5899999999999
+  },
+  {
+   "text": "and you can head down where it's steeper,",
+   "start": 564.59,
+   "end": 567.29
+  },
+  {
+   "text": "and that will allow us to optimize our function",
+   "start": 567.29,
+   "end": 570.8299999999999
+  },
+  {
+   "text": "to learn much more quickly.",
+   "start": 570.83,
+   "end": 573.0
+  },
+  {
+   "text": "And so that's one reason that we don't just",
+   "start": 573.0,
+   "end": 576.82
+  },
+  {
+   "text": "want to have threshold units.",
+   "start": 576.82,
+   "end": 578.63
+  },
+  {
+   "text": "We want to have things with slopes, so we have gradients.",
+   "start": 578.63,
+   "end": 583.37
+  },
+  {
+   "text": "So in subsequent work, people started",
+   "start": 583.37,
+   "end": 586.06
+  },
+  {
+   "text": "using activation functions with slopes.",
+   "start": 586.06,
+   "end": 590.53
+  },
+  {
+   "text": "And so the first popular one was this sigmoid or logistic",
+   "start": 590.53,
+   "end": 595.3299999999999
+  },
+  {
+   "text": "that we've seen from mapping to probabilities.",
+   "start": 595.33,
+   "end": 598.4
+  },
+  {
+   "text": "But it's sort of imperfect, it seems,",
+   "start": 598.4,
+   "end": 601.97
+  },
+  {
+   "text": "because the output was always non-negative.",
+   "start": 601.97,
+   "end": 605.39
+  },
+  {
+   "text": "So that sort of tends to push things towards bigger numbers.",
+   "start": 605.39,
+   "end": 609.47
+  },
+  {
+   "text": "So there was quite a bit of use, then, of this tanh function,",
+   "start": 609.47,
+   "end": 616.39
+  },
+  {
+   "text": "and you'll actually see tanh.",
+   "start": 616.39,
+   "end": 618.67
+  },
+  {
+   "text": "When we do assignment three, we'll",
+   "start": 618.67,
+   "end": 620.3499999999999
+  },
+  {
+   "text": "be using tanh as in our current neural networks.",
+   "start": 620.35,
+   "end": 623.92
+  },
+  {
+   "text": "And so I've written there the formula",
+   "start": 623.92,
+   "end": 629.56
+  },
+  {
+   "text": "I usually give for tanh in terms of exponentials.",
+   "start": 629.56,
+   "end": 633.91
+  },
+  {
+   "text": "Yeah, if your math is rusty, it's",
+   "start": 633.91,
+   "end": 635.75
+  },
+  {
+   "text": "not obvious that tanh and logistic have much",
+   "start": 635.75,
+   "end": 638.27
+  },
+  {
+   "text": "to do with each other, but if you",
+   "start": 638.27,
+   "end": 640.79
+  },
+  {
+   "text": "want to treat this as a math problem,",
+   "start": 640.79,
+   "end": 644.03
+  },
+  {
+   "text": "that a tanh is literally just a rescaled logistic.",
+   "start": 644.03,
+   "end": 648.0
+  },
+  {
+   "text": "You're stretching it by 2 and moving it down by 1.",
+   "start": 648.0,
+   "end": 650.91
+  },
+  {
+   "text": "It's the same function.",
+   "start": 650.91,
+   "end": 654.76
+  },
+  {
+   "text": "OK, so that's nice, but if you're calculating tanh's, you",
+   "start": 654.76,
+   "end": 660.28
+  },
+  {
+   "text": "have to do all of these exponentials,",
+   "start": 660.28,
+   "end": 662.66
+  },
+  {
+   "text": "and exponentials are kind of slow on your computer and things",
+   "start": 662.66,
+   "end": 666.91
+  },
+  {
+   "text": "like that.",
+   "start": 666.91,
+   "end": 667.76
+  },
+  {
+   "text": "You might wonder whether you couldn't get away",
+   "start": 667.76,
+   "end": 669.91
+  },
+  {
+   "text": "with something much cheaper.",
+   "start": 669.91,
+   "end": 672.23
+  },
+  {
+   "text": "And so people thought about that and thought,",
+   "start": 672.23,
+   "end": 675.04
+  },
+  {
+   "text": "maybe we could just use a so-called hard tanh,",
+   "start": 675.04,
+   "end": 678.31
+  },
+  {
+   "text": "where it has a slope of 1 in the middle",
+   "start": 678.31,
+   "end": 681.25
+  },
+  {
+   "text": "and is then just flat outside that area.",
+   "start": 681.25,
+   "end": 684.2
+  },
+  {
+   "text": "And that seemed to work in many cases.",
+   "start": 684.2,
+   "end": 687.26
+  },
+  {
+   "text": "And so that then led to the popularity",
+   "start": 687.26,
+   "end": 690.49
+  },
+  {
+   "text": "of the rectified linear unit.",
+   "start": 690.49,
+   "end": 693.13
+  },
+  {
+   "text": "So the rectified linear unit is simply 0 in the negative region",
+   "start": 693.13,
+   "end": 698.81
+  },
+  {
+   "text": "and then is y equals x in the positive region.",
+   "start": 698.81,
+   "end": 702.1099999999999
+  },
+  {
+   "text": "Now, this seems kind of wonky and goes",
+   "start": 702.11,
+   "end": 706.15
+  },
+  {
+   "text": "against what I was saying about gradient-based learning",
+   "start": 706.15,
+   "end": 708.85
+  },
+  {
+   "text": "because once you're in the negative region,",
+   "start": 708.85,
+   "end": 710.75
+  },
+  {
+   "text": "there's no gradient.",
+   "start": 710.75,
+   "end": 712.45
+  },
+  {
+   "text": "You're just dead.",
+   "start": 712.45,
+   "end": 714.12
+  },
+  {
+   "text": "But in the positive region, there is gradient,",
+   "start": 714.12,
+   "end": 718.07
+  },
+  {
+   "text": "and the gradient is particularly simple, right?",
+   "start": 718.07,
+   "end": 721.11
+  },
+  {
+   "text": "The slope is always 1.",
+   "start": 721.11,
+   "end": 723.59
+  },
+  {
+   "text": "And so this still feels slightly perverse to me,",
+   "start": 723.59,
+   "end": 729.09
+  },
+  {
+   "text": "but this really became the norm of what",
+   "start": 729.09,
+   "end": 732.41
+  },
+  {
+   "text": "people use for a number of years because people found",
+   "start": 732.41,
+   "end": 736.79
+  },
+  {
+   "text": "that although for an individual neuron,",
+   "start": 736.79,
+   "end": 739.4399999999999
+  },
+  {
+   "text": "it was dead half the time.",
+   "start": 739.44,
+   "end": 740.73
+  },
+  {
+   "text": "Any time it went negative, that, overall,",
+   "start": 740.73,
+   "end": 742.79
+  },
+  {
+   "text": "for your neural networks, some things would be alive.",
+   "start": 742.79,
+   "end": 745.74
+  },
+  {
+   "text": "So it kind of gave a form of specialization.",
+   "start": 745.74,
+   "end": 750.12
+  },
+  {
+   "text": "And the fact that the slope was always 1",
+   "start": 750.12,
+   "end": 752.69
+  },
+  {
+   "text": "meant that you got really easy, productive,",
+   "start": 752.69,
+   "end": 757.26
+  },
+  {
+   "text": "backward flow of gradients in a way we'll talk about later.",
+   "start": 757.26,
+   "end": 760.8
+  },
+  {
+   "text": "And so learning with ReLU turned out to be very effective,",
+   "start": 760.8,
+   "end": 767.0699999999999
+  },
+  {
+   "text": "and people started using the ReLU nonlinearity everywhere,",
+   "start": 767.07,
+   "end": 771.41
+  },
+  {
+   "text": "and it sort of became the default in the norm.",
+   "start": 771.41,
+   "end": 774.3299999999999
+  },
+  {
+   "text": "And you'll see us using it in the assignments.",
+   "start": 774.33,
+   "end": 776.57
+  },
+  {
+   "text": "In particular, we use it in assignment two,",
+   "start": 776.57,
+   "end": 778.8
+  },
+  {
+   "text": "and so you'll get to see that it works.",
+   "start": 778.8,
+   "end": 780.93
+  },
+  {
+   "text": "But nevertheless, at some point, people",
+   "start": 780.93,
+   "end": 784.31
+  },
+  {
+   "text": "sort of had second thoughts and decided,",
+   "start": 784.31,
+   "end": 787.5999999999999
+  },
+  {
+   "text": "having it dead over half of its range",
+   "start": 787.6,
+   "end": 789.77
+  },
+  {
+   "text": "maybe isn't such a good idea after all, even though it seemed",
+   "start": 789.77,
+   "end": 792.8
+  },
+  {
+   "text": "to work great for a few years.",
+   "start": 792.8,
+   "end": 794.55
+  },
+  {
+   "text": "And so a lot of what's happened since then",
+   "start": 794.55,
+   "end": 797.6899999999999
+  },
+  {
+   "text": "is then to come up with other functions which",
+   "start": 797.69,
+   "end": 800.69
+  },
+  {
+   "text": "are, in some sense, ReLU-like, but not actually dead.",
+   "start": 800.69,
+   "end": 805.1
+  },
+  {
+   "text": "OK, I don't really--",
+   "start": 809.5,
+   "end": 810.61
+  },
+  {
+   "text": "Yeah, here we go.",
+   "start": 810.61,
+   "end": 813.67
+  },
+  {
+   "text": "So one version of that is the so-called leaky ReLU.",
+   "start": 813.67,
+   "end": 818.2099999999999
+  },
+  {
+   "text": "So for the leaky ReLU, you make the negative half",
+   "start": 818.21,
+   "end": 821.89
+  },
+  {
+   "text": "a straight line, as well, with a very minor slope.",
+   "start": 821.89,
+   "end": 825.1999999999999
+  },
+  {
+   "text": "But still, it's got a little bit of slope.",
+   "start": 825.2,
+   "end": 827.35
+  },
+  {
+   "text": "There is then a variant of that called the parametric ReLU,",
+   "start": 827.35,
+   "end": 830.63
+  },
+  {
+   "text": "where you have one extra parameter, which is actually",
+   "start": 830.63,
+   "end": 833.41
+  },
+  {
+   "text": "what the slope of the negative part is,",
+   "start": 833.41,
+   "end": 836.7199999999999
+  },
+  {
+   "text": "and people showed some positive results with that.",
+   "start": 836.72,
+   "end": 840.4
+  },
+  {
+   "text": "More recently, again, and this is what you often",
+   "start": 840.4,
+   "end": 843.61
+  },
+  {
+   "text": "see in recent transformer models,",
+   "start": 843.61,
+   "end": 847.18
+  },
+  {
+   "text": "is you see nonlinearities like swish and jello.",
+   "start": 847.18,
+   "end": 853.31
+  },
+  {
+   "text": "So both of these are fancy functions,",
+   "start": 853.31,
+   "end": 856.7299999999999
+  },
+  {
+   "text": "but kind of what they both look like is basically, this is y",
+   "start": 856.73,
+   "end": 861.67
+  },
+  {
+   "text": "equals x to all intents and purposes,",
+   "start": 861.67,
+   "end": 863.52
+  },
+  {
+   "text": "not quite, but approximately.",
+   "start": 863.52,
+   "end": 865.55
+  },
+  {
+   "text": "And then you've got some funky bit of curve",
+   "start": 865.55,
+   "end": 867.67
+  },
+  {
+   "text": "down here, which, again, gives you a bit of slope.",
+   "start": 867.67,
+   "end": 871.25
+  },
+  {
+   "text": "The curve is going the opposite way.",
+   "start": 871.25,
+   "end": 873.27
+  },
+  {
+   "text": "That's a bit funny, but they seem",
+   "start": 873.27,
+   "end": 875.09
+  },
+  {
+   "text": "to work well, commonly used in recent transformer models.",
+   "start": 875.09,
+   "end": 880.49
+  },
+  {
+   "text": "So that's a bit of a dump of all the nonlinearities people use.",
+   "start": 880.49,
+   "end": 886.53
+  },
+  {
+   "text": "I mean, the details of that aren't super important right",
+   "start": 886.53,
+   "end": 890.2099999999999
+  },
+  {
+   "text": "now.",
+   "start": 890.21,
+   "end": 890.91
+  },
+  {
+   "text": "But the important thing to have in your head",
+   "start": 890.91,
+   "end": 894.35
+  },
+  {
+   "text": "is, why do we need nonlinearities?",
+   "start": 894.35,
+   "end": 897.96
+  },
+  {
+   "text": "And the way to think about that is",
+   "start": 897.96,
+   "end": 900.62
+  },
+  {
+   "text": "that what we're doing with neural networks",
+   "start": 900.62,
+   "end": 903.53
+  },
+  {
+   "text": "is function approximation.",
+   "start": 903.53,
+   "end": 905.43
+  },
+  {
+   "text": "There's some very complex function that we want to learn,",
+   "start": 905.43,
+   "end": 909.2299999999999
+  },
+  {
+   "text": "like maybe we want to go from a piece of text to its meaning,",
+   "start": 909.23,
+   "end": 911.9
+  },
+  {
+   "text": "or we want to be interpreting visual scenes",
+   "start": 911.9,
+   "end": 915.17
+  },
+  {
+   "text": "or something like that.",
+   "start": 915.17,
+   "end": 917.0899999999999
+  },
+  {
+   "text": "And so we want to build really good function approximators.",
+   "start": 917.09,
+   "end": 921.53
+  },
+  {
+   "text": "And well, if you're just doing matrix multiplies,",
+   "start": 921.53,
+   "end": 925.38
+  },
+  {
+   "text": "a matrix multiply of a vector is a linear transform.",
+   "start": 925.38,
+   "end": 928.86
+  },
+  {
+   "text": "So that doesn't let you multiply complex functions.",
+   "start": 928.86,
+   "end": 932.4
+  },
+  {
+   "text": "I guess strictly, if you put a bias on the end,",
+   "start": 932.4,
+   "end": 934.8299999999999
+  },
+  {
+   "text": "it's then an affine transform, but let's keep it simple.",
+   "start": 934.83,
+   "end": 937.8
+  },
+  {
+   "text": "Linear transforms, right?",
+   "start": 937.8,
+   "end": 939.05
+  },
+  {
+   "text": "So if you're doing multiple matrix multiplies,",
+   "start": 939.05,
+   "end": 944.13
+  },
+  {
+   "text": "you're doing multiple linear transforms.",
+   "start": 944.13,
+   "end": 946.71
+  },
+  {
+   "text": "But they compose, so you could have just multiplied these two",
+   "start": 946.71,
+   "end": 949.76
+  },
+  {
+   "text": "matrices together, and you would have a single linear transform.",
+   "start": 949.76,
+   "end": 952.65
+  },
+  {
+   "text": "So you get no power in terms of representation",
+   "start": 952.65,
+   "end": 956.93
+  },
+  {
+   "text": "by having multilayer networks that are just matrix multiplies.",
+   "start": 956.93,
+   "end": 962.9449999999999
+  },
+  {
+   "text": "As a little aside, in terms of representational power,",
+   "start": 962.945,
+   "end": 967.77
+  },
+  {
+   "text": "having multilayer matrix multiplies gives you no power.",
+   "start": 967.77,
+   "end": 972.27
+  },
+  {
+   "text": "But if you think about it in terms of learning,",
+   "start": 972.27,
+   "end": 974.85
+  },
+  {
+   "text": "actually, it does give you some power.",
+   "start": 974.85,
+   "end": 976.8
+  },
+  {
+   "text": "So in the theoretical community, looking at neural networks,",
+   "start": 976.8,
+   "end": 979.808
+  },
+  {
+   "text": "there are actually quite a few papers",
+   "start": 979.808,
+   "end": 981.35
+  },
+  {
+   "text": "that look at linear neural networks,",
+   "start": 981.35,
+   "end": 983.85
+  },
+  {
+   "text": "meaning that they're just sequences",
+   "start": 983.85,
+   "end": 985.67
+  },
+  {
+   "text": "of the multiplies with no nonlinearities",
+   "start": 985.67,
+   "end": 988.88
+  },
+  {
+   "text": "because they have interesting learning properties,",
+   "start": 988.88,
+   "end": 991.31
+  },
+  {
+   "text": "even though they give you no representational power.",
+   "start": 991.31,
+   "end": 994.81
+  },
+  {
+   "text": "OK, but we'd like to be able to learn functions like this,",
+   "start": 994.81,
+   "end": 998.3299999999999
+  },
+  {
+   "text": "not only functions like this.",
+   "start": 998.33,
+   "end": 1000.24
+  },
+  {
+   "text": "And to be able to learn functions like this,",
+   "start": 1000.24,
+   "end": 1002.65
+  },
+  {
+   "text": "we need more than linear transforms.",
+   "start": 1002.65,
+   "end": 1004.98
+  },
+  {
+   "text": "And we achieve those by having something",
+   "start": 1004.98,
+   "end": 1008.28
+  },
+  {
+   "text": "that makes us be calculating a nonlinear function.",
+   "start": 1008.28,
+   "end": 1012.13
+  },
+  {
+   "text": "And it's these activation functions that",
+   "start": 1012.13,
+   "end": 1014.85
+  },
+  {
+   "text": "give us nonlinear functions.",
+   "start": 1014.85,
+   "end": 1017.71
+  },
+  {
+   "text": "OK, cool.",
+   "start": 1017.71,
+   "end": 1021.18
+  },
+  {
+   "text": "OK, so then getting on to today.",
+   "start": 1021.18,
+   "end": 1024.73
+  },
+  {
+   "text": "So the whole thing we want to do now is gradient-based learning.",
+   "start": 1024.73,
+   "end": 1028.079
+  },
+  {
+   "text": "This is our stochastic gradient descent equation,",
+   "start": 1028.079,
+   "end": 1031.4099999999999
+  },
+  {
+   "text": "where here, that upside down triangle",
+   "start": 1031.41,
+   "end": 1035.13
+  },
+  {
+   "text": "symbol, that's our gradient.",
+   "start": 1035.13,
+   "end": 1037.63
+  },
+  {
+   "text": "We're wanting to work out the slope of our objective function.",
+   "start": 1037.63,
+   "end": 1042.28
+  },
+  {
+   "text": "And so this is how we're going to learn,",
+   "start": 1042.28,
+   "end": 1044.819
+  },
+  {
+   "text": "by calculating gradients.",
+   "start": 1044.819,
+   "end": 1046.3899999999999
+  },
+  {
+   "text": "So what we want to know is, how do we calculate the gradients",
+   "start": 1046.39,
+   "end": 1050.22
+  },
+  {
+   "text": "for an arbitrary function?",
+   "start": 1050.22,
+   "end": 1051.94
+  },
+  {
+   "text": "And so what I want to do today is, first of all,",
+   "start": 1051.94,
+   "end": 1055.42
+  },
+  {
+   "text": "do this by hand for math and then discuss, how do we",
+   "start": 1055.42,
+   "end": 1062.22
+  },
+  {
+   "text": "do it computationally?",
+   "start": 1062.22,
+   "end": 1064.36
+  },
+  {
+   "text": "Which is effectively the famous thing",
+   "start": 1064.36,
+   "end": 1067.1699999999998
+  },
+  {
+   "text": "that's taken as powering under powering",
+   "start": 1067.17,
+   "end": 1070.08
+  },
+  {
+   "text": "all of neural nets, which is the back propagation algorithm.",
+   "start": 1070.08,
+   "end": 1073.1499999999999
+  },
+  {
+   "text": "But the back propagation algorithm",
+   "start": 1073.15,
+   "end": 1075.12
+  },
+  {
+   "text": "is just automating the math.",
+   "start": 1075.12,
+   "end": 1077.5349999999999
+  },
+  {
+   "text": "OK.",
+   "start": 1077.535,
+   "end": 1078.035
+  },
+  {
+   "text": "And so for the math, it's matrix calculus.",
+   "start": 1078.035,
+   "end": 1082.34
+  },
+  {
+   "text": "And at this point, then there's a huge spectrum between people",
+   "start": 1082.34,
+   "end": 1086.08
+  },
+  {
+   "text": "who know much more math than me and people who barely ever",
+   "start": 1086.08,
+   "end": 1089.9199999999998
+  },
+  {
+   "text": "learnt this.",
+   "start": 1089.92,
+   "end": 1091.13
+  },
+  {
+   "text": "But I hope to explain the essentials",
+   "start": 1091.13,
+   "end": 1095.98
+  },
+  {
+   "text": "or remind people of them enough that you're",
+   "start": 1095.98,
+   "end": 1099.79
+  },
+  {
+   "text": "at least at a starting point for reading some other stuff",
+   "start": 1099.79,
+   "end": 1103.6299999999999
+  },
+  {
+   "text": "and doing homework two.",
+   "start": 1103.63,
+   "end": 1104.84
+  },
+  {
+   "text": "So let's get into that.",
+   "start": 1104.84,
+   "end": 1106.8799999999999
+  },
+  {
+   "text": "And so I'm going to spend about half",
+   "start": 1106.88,
+   "end": 1108.97
+  },
+  {
+   "text": "the time on those two halves.",
+   "start": 1108.97,
+   "end": 1111.82
+  },
+  {
+   "text": "And the hope is that after this, you'll",
+   "start": 1111.82,
+   "end": 1114.28
+  },
+  {
+   "text": "feel like, I actually understand how neural networks work",
+   "start": 1114.28,
+   "end": 1117.34
+  },
+  {
+   "text": "under the hood, fingers crossed.",
+   "start": 1117.34,
+   "end": 1119.33
+  },
+  {
+   "text": "OK, so here we go.",
+   "start": 1119.33,
+   "end": 1122.3
+  },
+  {
+   "text": "So if you're a Stanford student, you maybe did math 51,",
+   "start": 1122.3,
+   "end": 1128.56
+  },
+  {
+   "text": "or else you could have done math 51, which",
+   "start": 1128.56,
+   "end": 1131.44
+  },
+  {
+   "text": "teaches linear algebra, multivariate calculus,",
+   "start": 1131.44,
+   "end": 1134.83
+  },
+  {
+   "text": "and modern applications.",
+   "start": 1134.83,
+   "end": 1136.78
+  },
+  {
+   "text": "Math 51 covers everything I'm going to talk about and way more",
+   "start": 1136.78,
+   "end": 1141.1
+  },
+  {
+   "text": "stuff.",
+   "start": 1141.1,
+   "end": 1141.6499999999999
+  },
+  {
+   "text": "So if you actually know that and remember it,",
+   "start": 1141.65,
+   "end": 1143.69
+  },
+  {
+   "text": "you can look at Instagram for the next 35 minutes.",
+   "start": 1143.69,
+   "end": 1148.18
+  },
+  {
+   "text": "But I think the problem is that quite apart from the fact",
+   "start": 1148.18,
+   "end": 1153.56
+  },
+  {
+   "text": "a lot of people do it as frosh, this",
+   "start": 1153.56,
+   "end": 1156.46
+  },
+  {
+   "text": "is a lot to get through in 10 weeks.",
+   "start": 1156.46,
+   "end": 1158.96
+  },
+  {
+   "text": "And I think that a lot of the people who",
+   "start": 1158.96,
+   "end": 1160.9
+  },
+  {
+   "text": "do this class, by 2 years later, don't really have much ability",
+   "start": 1160.9,
+   "end": 1164.77
+  },
+  {
+   "text": "to use any of it.",
+   "start": 1164.77,
+   "end": 1166.33
+  },
+  {
+   "text": "But if you actually looked at this book really hard",
+   "start": 1166.33,
+   "end": 1169.75
+  },
+  {
+   "text": "and for a very, really long time,",
+   "start": 1169.75,
+   "end": 1171.77
+  },
+  {
+   "text": "you would have discovered that actually,",
+   "start": 1171.77,
+   "end": 1174.07
+  },
+  {
+   "text": "right towards the end of the book in appendix G,",
+   "start": 1174.07,
+   "end": 1177.73
+  },
+  {
+   "text": "there's actually an appendix on neural networks",
+   "start": 1177.73,
+   "end": 1180.31
+  },
+  {
+   "text": "and the multivariable chain rule,",
+   "start": 1180.31,
+   "end": 1183.0
+  },
+  {
+   "text": "which is precisely what we're going to be using",
+   "start": 1183.0,
+   "end": 1186.11
+  },
+  {
+   "text": "for doing our neural networks.",
+   "start": 1186.11,
+   "end": 1189.3899999999999
+  },
+  {
+   "text": "But there are only two problems.",
+   "start": 1189.39,
+   "end": 1190.95
+  },
+  {
+   "text": "One problem is that this is page 697 of the book,",
+   "start": 1190.95,
+   "end": 1195.15
+  },
+  {
+   "text": "and I'm not sure anyone ever gets that far.",
+   "start": 1195.15,
+   "end": 1197.69
+  },
+  {
+   "text": "And the other problem is, even if you do get that far,",
+   "start": 1197.69,
+   "end": 1202.76
+  },
+  {
+   "text": "I don't know.",
+   "start": 1202.76,
+   "end": 1203.31
+  },
+  {
+   "text": "I find these pages that they're really dense, texty pages.",
+   "start": 1203.31,
+   "end": 1207.27
+  },
+  {
+   "text": "It's not even easy to understand them if you have gone there.",
+   "start": 1207.27,
+   "end": 1210.54
+  },
+  {
+   "text": "So here's my attempt on that.",
+   "start": 1210.54,
+   "end": 1213.18
+  },
+  {
+   "text": "So the mantra to have in your head is, gee,",
+   "start": 1213.18,
+   "end": 1217.07
+  },
+  {
+   "text": "if I can remember basic single variable calculus,",
+   "start": 1217.07,
+   "end": 1220.76
+  },
+  {
+   "text": "that I've got 3x squared and the derivative of that is 6x,",
+   "start": 1220.76,
+   "end": 1225.78
+  },
+  {
+   "text": "that's all you need to know.",
+   "start": 1225.78,
+   "end": 1228.47
+  },
+  {
+   "text": "The mantra is multivariable calculus is just",
+   "start": 1228.47,
+   "end": 1232.52
+  },
+  {
+   "text": "like single variable calculus, except you're using matrices.",
+   "start": 1232.52,
+   "end": 1237.62
+  },
+  {
+   "text": "OK, so that's our article of faith,",
+   "start": 1237.62,
+   "end": 1239.51
+  },
+  {
+   "text": "and we're going to do that.",
+   "start": 1239.51,
+   "end": 1240.96
+  },
+  {
+   "text": "And so what we're wanting to do is",
+   "start": 1240.96,
+   "end": 1243.05
+  },
+  {
+   "text": "to do matrix calculus on the generalization of that tensor",
+   "start": 1243.05,
+   "end": 1247.1599999999999
+  },
+  {
+   "text": "calculus, using vectors, matrices, and higher order",
+   "start": 1247.16,
+   "end": 1251.27
+  },
+  {
+   "text": "tensors, because if we can do things",
+   "start": 1251.27,
+   "end": 1254.15
+  },
+  {
+   "text": "and what's referred to as vectorized gradients",
+   "start": 1254.15,
+   "end": 1256.61
+  },
+  {
+   "text": "in the neural network world, that that",
+   "start": 1256.61,
+   "end": 1259.07
+  },
+  {
+   "text": "will be the fast, efficient way to do our operations.",
+   "start": 1259.07,
+   "end": 1264.74
+  },
+  {
+   "text": "So if you want to think it all through,",
+   "start": 1264.74,
+   "end": 1266.42
+  },
+  {
+   "text": "you can do it single variable at a time",
+   "start": 1266.42,
+   "end": 1269.51
+  },
+  {
+   "text": "and check that you're doing the right thing.",
+   "start": 1269.51,
+   "end": 1271.98
+  },
+  {
+   "text": "And I sort of tried to indicate that in the first lecture.",
+   "start": 1271.98,
+   "end": 1274.77
+  },
+  {
+   "text": "But if we want to have our networks go vroom,",
+   "start": 1274.77,
+   "end": 1278.04
+  },
+  {
+   "text": "we want to be doing matrix calculus.",
+   "start": 1278.04,
+   "end": 1281.06
+  },
+  {
+   "text": "OK, so let's work up to doing that.",
+   "start": 1281.06,
+   "end": 1284.61
+  },
+  {
+   "text": "OK, so this is the part that I trust everyone can remember,",
+   "start": 1284.61,
+   "end": 1289.75
+  },
+  {
+   "text": "right?",
+   "start": 1289.75,
+   "end": 1290.25
+  },
+  {
+   "text": "So we have f of x equals x cubed,",
+   "start": 1290.25,
+   "end": 1293.57
+  },
+  {
+   "text": "and we can do single variable derivative,",
+   "start": 1293.57,
+   "end": 1298.4299999999998
+  },
+  {
+   "text": "and the derivative is 3x squared.",
+   "start": 1298.43,
+   "end": 1303.45
+  },
+  {
+   "text": "Everyone remember that one?",
+   "start": 1303.45,
+   "end": 1305.27
+  },
+  {
+   "text": "OK.",
+   "start": 1305.27,
+   "end": 1306.01
+  },
+  {
+   "text": "That's something we can all start from.",
+   "start": 1306.01,
+   "end": 1308.07
+  },
+  {
+   "text": "And remember, this derivative is saying the slope of things,",
+   "start": 1308.07,
+   "end": 1311.9099999999999
+  },
+  {
+   "text": "right?",
+   "start": 1311.91,
+   "end": 1312.41
+  },
+  {
+   "text": "So the slope of things lets us work out,",
+   "start": 1312.41,
+   "end": 1315.59
+  },
+  {
+   "text": "where is something steep?",
+   "start": 1315.59,
+   "end": 1317.52
+  },
+  {
+   "text": "So we'll be able to go skiing.",
+   "start": 1317.52,
+   "end": 1319.73
+  },
+  {
+   "text": "That's our goal, right?",
+   "start": 1319.73,
+   "end": 1321.47
+  },
+  {
+   "text": "And so you can think of the slope of things",
+   "start": 1321.47,
+   "end": 1325.46
+  },
+  {
+   "text": "as how much the output will change if we",
+   "start": 1325.46,
+   "end": 1328.58
+  },
+  {
+   "text": "change the input a bit, right?",
+   "start": 1328.58,
+   "end": 1330.1399999999999
+  },
+  {
+   "text": "That's our measure of steepness.",
+   "start": 1330.14,
+   "end": 1334.71
+  },
+  {
+   "text": "So since the derivative is 3x squared, if we're at x equals 1,",
+   "start": 1334.71,
+   "end": 1339.51
+  },
+  {
+   "text": "that means the slope is about three times 1 squared 3.",
+   "start": 1339.51,
+   "end": 1344.16
+  },
+  {
+   "text": "So if I work out the value of the function for 1.01,",
+   "start": 1344.16,
+   "end": 1348.15
+  },
+  {
+   "text": "it's gone up by about three times.",
+   "start": 1348.15,
+   "end": 1351.29
+  },
+  {
+   "text": "I move the x by 0.01 and the output move by 0.03,",
+   "start": 1351.29,
+   "end": 1356.12
+  },
+  {
+   "text": "where if I go to x equals 4, the derivative",
+   "start": 1356.12,
+   "end": 1359.6299999999999
+  },
+  {
+   "text": "is 3 times 4 squared is 48.",
+   "start": 1359.63,
+   "end": 1362.4
+  },
+  {
+   "text": "And so if I work out the value of the function at 4.01,",
+   "start": 1362.4,
+   "end": 1365.76
+  },
+  {
+   "text": "I get approximately 64.48 versus 64.",
+   "start": 1365.76,
+   "end": 1370.32
+  },
+  {
+   "text": "That small difference from 4 to 4.01",
+   "start": 1370.32,
+   "end": 1374.1799999999998
+  },
+  {
+   "text": "has been magnified 48 times in the output.",
+   "start": 1374.18,
+   "end": 1378.29
+  },
+  {
+   "text": "OK, so now, we just remember the mantra.",
+   "start": 1378.29,
+   "end": 1382.8799999999999
+  },
+  {
+   "text": "It's going to be exactly the same as single-value calculus,",
+   "start": 1382.88,
+   "end": 1387.12
+  },
+  {
+   "text": "but with more stuff.",
+   "start": 1387.12,
+   "end": 1388.8
+  },
+  {
+   "text": "So if we have a function with n inputs,",
+   "start": 1388.8,
+   "end": 1392.55
+  },
+  {
+   "text": "we're then going to work out its gradient, which",
+   "start": 1392.55,
+   "end": 1396.2
+  },
+  {
+   "text": "is its partial derivative with respect to each input.",
+   "start": 1396.2,
+   "end": 1400.02
+  },
+  {
+   "text": "So its gradient will now be a vector of the same size",
+   "start": 1400.02,
+   "end": 1405.1399999999999
+  },
+  {
+   "text": "as the number of inputs.",
+   "start": 1405.14,
+   "end": 1407.18
+  },
+  {
+   "text": "And there's this funky symbol, which people",
+   "start": 1407.18,
+   "end": 1410.0
+  },
+  {
+   "text": "pronounce various ways.",
+   "start": 1410.0,
+   "end": 1411.99
+  },
+  {
+   "text": "I mean, this kind of originated as some kind",
+   "start": 1411.99,
+   "end": 1414.62
+  },
+  {
+   "text": "of someone's weird way of drawing a calligraphic D, right?",
+   "start": 1414.62,
+   "end": 1418.25
+  },
+  {
+   "text": "So it is really a D. So I think call mainly just call it D,",
+   "start": 1418.25,
+   "end": 1421.92
+  },
+  {
+   "text": "but sometimes, people call it partial",
+   "start": 1421.92,
+   "end": 1424.08
+  },
+  {
+   "text": "or funky D or some other name, right?",
+   "start": 1424.08,
+   "end": 1427.12
+  },
+  {
+   "text": "So you have df/dx1, df/dx2 for each of the variables.",
+   "start": 1427.12,
+   "end": 1432.54
+  },
+  {
+   "text": "OK, so if we go beyond that and then have a function",
+   "start": 1432.54,
+   "end": 1437.55
+  },
+  {
+   "text": "with n inputs and m outputs, what we",
+   "start": 1437.55,
+   "end": 1442.83
+  },
+  {
+   "text": "then get for the gradient is what's",
+   "start": 1442.83,
+   "end": 1447.21
+  },
+  {
+   "text": "referred to as the Jacobian.",
+   "start": 1447.21,
+   "end": 1449.47
+  },
+  {
+   "text": "Now, actually, the dude this is named after was a German Jew,",
+   "start": 1449.47,
+   "end": 1454.81
+  },
+  {
+   "text": "so it should really be Jacobi.",
+   "start": 1454.81,
+   "end": 1458.25
+  },
+  {
+   "text": "But no one says that in this country, Jacobian.",
+   "start": 1458.25,
+   "end": 1463.41
+  },
+  {
+   "text": "OK, so the Jacobian is then a matrix of partial derivatives,",
+   "start": 1463.41,
+   "end": 1470.16
+  },
+  {
+   "text": "where you're working out, for each output and each input,",
+   "start": 1470.16,
+   "end": 1475.12
+  },
+  {
+   "text": "the partial derivative between the component",
+   "start": 1475.12,
+   "end": 1477.87
+  },
+  {
+   "text": "of the input and the output.",
+   "start": 1477.87,
+   "end": 1480.53
+  },
+  {
+   "text": "So this looks like the kind of thing",
+   "start": 1480.53,
+   "end": 1482.86
+  },
+  {
+   "text": "that we're going to have when we have a neural network",
+   "start": 1482.86,
+   "end": 1485.62
+  },
+  {
+   "text": "layer because we're going to have n inputs and m",
+   "start": 1485.62,
+   "end": 1489.52
+  },
+  {
+   "text": "outputs for the two layers of our neural network.",
+   "start": 1489.52,
+   "end": 1492.8
+  },
+  {
+   "text": "So we'll be using these kind of Jacobians.",
+   "start": 1492.8,
+   "end": 1496.84
+  },
+  {
+   "text": "OK, so then the whole idea of neural networks",
+   "start": 1496.84,
+   "end": 1501.37
+  },
+  {
+   "text": "is we've got these multilevel computations,",
+   "start": 1501.37,
+   "end": 1506.5
+  },
+  {
+   "text": "and they're going to correspond to composition of functions.",
+   "start": 1506.5,
+   "end": 1510.71
+  },
+  {
+   "text": "So we need to know how to compose things,",
+   "start": 1510.71,
+   "end": 1514.73
+  },
+  {
+   "text": "both for calculating functions and for calculating",
+   "start": 1514.73,
+   "end": 1518.08
+  },
+  {
+   "text": "their gradients.",
+   "start": 1518.08,
+   "end": 1519.62
+  },
+  {
+   "text": "So if we have a one variable function,",
+   "start": 1519.62,
+   "end": 1522.28
+  },
+  {
+   "text": "and we want to work out its derivative in terms",
+   "start": 1522.28,
+   "end": 1528.04
+  },
+  {
+   "text": "of a composition of two functions, what we're doing",
+   "start": 1528.04,
+   "end": 1532.0
+  },
+  {
+   "text": "is multiplying our computations.",
+   "start": 1532.0,
+   "end": 1536.18
+  },
+  {
+   "text": "OK, so if you compose together z of y,",
+   "start": 1536.18,
+   "end": 1542.24
+  },
+  {
+   "text": "that's the function that we did at the beginning, that",
+   "start": 1542.24,
+   "end": 1544.96
+  },
+  {
+   "text": "gives you--",
+   "start": 1544.96,
+   "end": 1546.96
+  },
+  {
+   "text": "was it?",
+   "start": 1546.96,
+   "end": 1547.46
+  },
+  {
+   "text": "No, it's not.",
+   "start": 1547.46,
+   "end": 1548.0
+  },
+  {
+   "text": "Sorry, it's different.",
+   "start": 1548.0,
+   "end": 1548.917
+  },
+  {
+   "text": "OK, z of y gives you 3x squared.",
+   "start": 1548.917,
+   "end": 1552.6399999999999
+  },
+  {
+   "text": "And so we know that the derivative of that is 6x.",
+   "start": 1552.64,
+   "end": 1557.72
+  },
+  {
+   "text": "OK, but if we do it in terms of the pieces,",
+   "start": 1557.72,
+   "end": 1561.72
+  },
+  {
+   "text": "we can work out dz/dy, which is just going to be 3,",
+   "start": 1561.72,
+   "end": 1568.04
+  },
+  {
+   "text": "and dy/dx is 2x.",
+   "start": 1568.04,
+   "end": 1572.22
+  },
+  {
+   "text": "And we can work out the total derivative by multiplying these",
+   "start": 1572.22,
+   "end": 1575.6
+  },
+  {
+   "text": "two pieces, and we get 6x, the same answer, right?",
+   "start": 1575.6,
+   "end": 1580.4699999999998
+  },
+  {
+   "text": "So matrix calculus is exactly like single-variable calculus,",
+   "start": 1580.47,
+   "end": 1586.44
+  },
+  {
+   "text": "except we're using tensors of different--",
+   "start": 1586.44,
+   "end": 1590.66
+  },
+  {
+   "text": "so the word tensor is used to mean,",
+   "start": 1590.66,
+   "end": 1593.31
+  },
+  {
+   "text": "as you go up that spectrum in its size, so from scalar",
+   "start": 1593.31,
+   "end": 1597.29
+  },
+  {
+   "text": "to vector to matrix to then what, in computer science,",
+   "start": 1597.29,
+   "end": 1602.09
+  },
+  {
+   "text": "is normally still is multidimensional arrays,",
+   "start": 1602.09,
+   "end": 1606.08
+  },
+  {
+   "text": "that spectrum is then tensors of different dimensions.",
+   "start": 1606.08,
+   "end": 1611.73
+  },
+  {
+   "text": "OK, so when we have multiple variable functions,",
+   "start": 1611.73,
+   "end": 1615.93
+  },
+  {
+   "text": "we're going to multiply Jacobians.",
+   "start": 1615.93,
+   "end": 1618.3
+  },
+  {
+   "text": "So here, we have a function, Wx plus b, and then",
+   "start": 1618.3,
+   "end": 1622.04
+  },
+  {
+   "text": "we compose the nonlinearity f to get h.",
+   "start": 1622.04,
+   "end": 1629.07
+  },
+  {
+   "text": "And so we're going to be able to compute that in the same way",
+   "start": 1629.07,
+   "end": 1632.48
+  },
+  {
+   "text": "as a product of these partial derivatives, which",
+   "start": 1632.48,
+   "end": 1636.5
+  },
+  {
+   "text": "are Jacobians.",
+   "start": 1636.5,
+   "end": 1639.1
+  },
+  {
+   "text": "OK, so let's start looking at a few examples of what we get.",
+   "start": 1639.1,
+   "end": 1643.49
+  },
+  {
+   "text": "So let's count.",
+   "start": 1643.49,
+   "end": 1644.83
+  },
+  {
+   "text": "We start with an elementwise activation function.",
+   "start": 1644.83,
+   "end": 1648.47
+  },
+  {
+   "text": "So when we have a vector that's being calculated",
+   "start": 1648.47,
+   "end": 1653.14
+  },
+  {
+   "text": "as the activation function of a previously computed quantity,",
+   "start": 1653.14,
+   "end": 1657.88
+  },
+  {
+   "text": "well, we're computing that componentwise,",
+   "start": 1657.88,
+   "end": 1661.16
+  },
+  {
+   "text": "as I explained before.",
+   "start": 1661.16,
+   "end": 1662.42
+  },
+  {
+   "text": "So hi equals f of zi, where the f",
+   "start": 1662.42,
+   "end": 1667.0
+  },
+  {
+   "text": "is our activation function that actually applies to a scalar.",
+   "start": 1667.0,
+   "end": 1670.87
+  },
+  {
+   "text": "But overall, this layer is a function with n outputs and n",
+   "start": 1670.87,
+   "end": 1675.6399999999999
+  },
+  {
+   "text": "inputs, and so it's going to have an n by n Jacobian.",
+   "start": 1675.64,
+   "end": 1679.51
+  },
+  {
+   "text": "And well, what that's going to-- so this is",
+   "start": 1679.51,
+   "end": 1681.91
+  },
+  {
+   "text": "our definition of the Jacobian.",
+   "start": 1681.91,
+   "end": 1685.24
+  },
+  {
+   "text": "But in this case, this is sort of a special case",
+   "start": 1685.24,
+   "end": 1689.38
+  },
+  {
+   "text": "because if i equals j, then we're",
+   "start": 1689.38,
+   "end": 1694.09
+  },
+  {
+   "text": "going to have the output, the hj, depending on zi.",
+   "start": 1694.09,
+   "end": 1703.9199999999998
+  },
+  {
+   "text": "And otherwise, it's going to be 0,",
+   "start": 1703.92,
+   "end": 1706.02
+  },
+  {
+   "text": "because for the off-diagonal entries,",
+   "start": 1706.02,
+   "end": 1707.98
+  },
+  {
+   "text": "it doesn't matter how you change the value.",
+   "start": 1707.98,
+   "end": 1710.47
+  },
+  {
+   "text": "It's not changing the output because the output only depends",
+   "start": 1710.47,
+   "end": 1713.88
+  },
+  {
+   "text": "on the corresponding index.",
+   "start": 1713.88,
+   "end": 1715.96
+  },
+  {
+   "text": "And so what we're going to get for this Jacobian of activation",
+   "start": 1715.96,
+   "end": 1719.52
+  },
+  {
+   "text": "functions is a matrix where everything is 0,",
+   "start": 1719.52,
+   "end": 1723.1
+  },
+  {
+   "text": "apart from the diagonal terms that",
+   "start": 1723.1,
+   "end": 1726.3
+  },
+  {
+   "text": "correspond to where we're calculating the activation",
+   "start": 1726.3,
+   "end": 1730.23
+  },
+  {
+   "text": "function.",
+   "start": 1730.23,
+   "end": 1731.17
+  },
+  {
+   "text": "And for those ones, we're going to have",
+   "start": 1731.17,
+   "end": 1733.59
+  },
+  {
+   "text": "to work out how to compute the derivative of our activation",
+   "start": 1733.59,
+   "end": 1738.0
+  },
+  {
+   "text": "function.",
+   "start": 1738.0,
+   "end": 1739.03
+  },
+  {
+   "text": "That was on assignment one, one of the questions on assignment",
+   "start": 1739.03,
+   "end": 1742.5
+  },
+  {
+   "text": "one, I do believe.",
+   "start": 1742.5,
+   "end": 1744.03
+  },
+  {
+   "text": "Or was it on assignment two?",
+   "start": 1744.03,
+   "end": 1746.17
+  },
+  {
+   "text": "No, no, it's the assignment two.",
+   "start": 1746.17,
+   "end": 1747.57
+  },
+  {
+   "text": "One of the questions on assignment two.",
+   "start": 1747.57,
+   "end": 1749.35
+  },
+  {
+   "text": "I got that wrong.",
+   "start": 1749.35,
+   "end": 1750.28
+  },
+  {
+   "text": "One of the ones on the new assignment is say, hey,",
+   "start": 1750.28,
+   "end": 1753.3
+  },
+  {
+   "text": "can you work out the derivative of a logistic function?",
+   "start": 1753.3,
+   "end": 1757.48
+  },
+  {
+   "text": "Well, then we'd be able to plug that straight into f prime.",
+   "start": 1757.48,
+   "end": 1761.17
+  },
+  {
+   "text": "So I'm not going to give that answer away today.",
+   "start": 1761.17,
+   "end": 1763.92
+  },
+  {
+   "text": "OK, so other things that we want to do with Jacobian is,",
+   "start": 1763.92,
+   "end": 1770.92
+  },
+  {
+   "text": "well, we have this layer of our neural network,",
+   "start": 1770.92,
+   "end": 1774.81
+  },
+  {
+   "text": "where we're calculating Wx plus b,",
+   "start": 1774.81,
+   "end": 1778.71
+  },
+  {
+   "text": "and we can want to work out the partial derivative of that",
+   "start": 1778.71,
+   "end": 1781.47
+  },
+  {
+   "text": "with respect to x.",
+   "start": 1781.47,
+   "end": 1784.2
+  },
+  {
+   "text": "This is the kind of place where it actually",
+   "start": 1784.2,
+   "end": 1787.41
+  },
+  {
+   "text": "works to remember the mantra and say,",
+   "start": 1787.41,
+   "end": 1790.27
+  },
+  {
+   "text": "matrix calculus is just like single-variable calculus,",
+   "start": 1790.27,
+   "end": 1795.04
+  },
+  {
+   "text": "but with matrices.",
+   "start": 1795.04,
+   "end": 1796.54
+  },
+  {
+   "text": "So if you just don't use your brain too hard and think,",
+   "start": 1796.54,
+   "end": 1799.48
+  },
+  {
+   "text": "it's just like single-variable calculus, so what",
+   "start": 1799.48,
+   "end": 1801.48
+  },
+  {
+   "text": "should the answer be?",
+   "start": 1801.48,
+   "end": 1802.66
+  },
+  {
+   "text": "It's obviously going to be W, right?",
+   "start": 1802.66,
+   "end": 1804.54
+  },
+  {
+   "text": "And indeed, it is.",
+   "start": 1804.54,
+   "end": 1806.67
+  },
+  {
+   "text": "Similarly, if we want to do the same thing for Wx, b",
+   "start": 1806.67,
+   "end": 1809.79
+  },
+  {
+   "text": "and work out the partial derivative with respect",
+   "start": 1809.79,
+   "end": 1812.73
+  },
+  {
+   "text": "to b, well that would be 1 in terms",
+   "start": 1812.73,
+   "end": 1816.27
+  },
+  {
+   "text": "of single-variable calculus, and so in matrix calculus,",
+   "start": 1816.27,
+   "end": 1820.3
+  },
+  {
+   "text": "that becomes an identity matrix.",
+   "start": 1820.3,
+   "end": 1822.53
+  },
+  {
+   "text": "OK, it's slightly different, but same idea.",
+   "start": 1822.53,
+   "end": 1825.82
+  },
+  {
+   "text": "But that's reflecting the fact that b is actually",
+   "start": 1825.82,
+   "end": 1828.1299999999999
+  },
+  {
+   "text": "a vector, so we need it to be coming out",
+   "start": 1828.13,
+   "end": 1831.52
+  },
+  {
+   "text": "as an identity matrix.",
+   "start": 1831.52,
+   "end": 1834.97
+  },
+  {
+   "text": "OK, so higher up in my example picture,",
+   "start": 1834.97,
+   "end": 1840.17
+  },
+  {
+   "text": "I did this vector dot product of uTh.",
+   "start": 1840.17,
+   "end": 1845.95
+  },
+  {
+   "text": "And well, what happens if we work out the Jacobian of that?",
+   "start": 1845.95,
+   "end": 1855.9
+  },
+  {
+   "text": "What we end up with strictly is we come out with hT.",
+   "start": 1855.9,
+   "end": 1862.34
+  },
+  {
+   "text": "And this is sort of like when you're working out--",
+   "start": 1862.34,
+   "end": 1866.3899999999999
+  },
+  {
+   "text": "well, we did this in the first class",
+   "start": 1866.39,
+   "end": 1868.73
+  },
+  {
+   "text": "when we did a dot product calculation",
+   "start": 1868.73,
+   "end": 1871.97
+  },
+  {
+   "text": "that you kind of get for each individual element,",
+   "start": 1871.97,
+   "end": 1875.46
+  },
+  {
+   "text": "you get the opposite term, and so",
+   "start": 1875.46,
+   "end": 1877.88
+  },
+  {
+   "text": "you get the other vector coming out.",
+   "start": 1877.88,
+   "end": 1881.36
+  },
+  {
+   "text": "These are good ones, so compute at home for practice",
+   "start": 1881.36,
+   "end": 1884.9299999999998
+  },
+  {
+   "text": "to make sure you really do know the answers",
+   "start": 1884.93,
+   "end": 1887.9
+  },
+  {
+   "text": "and why they work out the way they do.",
+   "start": 1887.9,
+   "end": 1891.67
+  },
+  {
+   "text": "OK, so let's go back to our little neural net.",
+   "start": 1891.67,
+   "end": 1896.03
+  },
+  {
+   "text": "This was most of our neural net.",
+   "start": 1896.03,
+   "end": 1898.84
+  },
+  {
+   "text": "Above our neural net, there was the nonlinearity.",
+   "start": 1898.84,
+   "end": 1903.11
+  },
+  {
+   "text": "Now, I'm going to leave that out of this time.",
+   "start": 1903.11,
+   "end": 1907.12
+  },
+  {
+   "text": "See, I got it wrong.",
+   "start": 1907.12,
+   "end": 1908.03
+  },
+  {
+   "text": "It's on assignment two.",
+   "start": 1908.03,
+   "end": 1909.76
+  },
+  {
+   "text": "But normally, you'd be calculating",
+   "start": 1909.76,
+   "end": 1912.8799999999999
+  },
+  {
+   "text": "the partials of the output, the loss function,",
+   "start": 1912.88,
+   "end": 1916.33
+  },
+  {
+   "text": "with respect to the inputs.",
+   "start": 1916.33,
+   "end": 1918.08
+  },
+  {
+   "text": "But since the loss function is on assignment two,",
+   "start": 1918.08,
+   "end": 1921.5
+  },
+  {
+   "text": "I'm going to leave that out, and I'm just",
+   "start": 1921.5,
+   "end": 1923.38
+  },
+  {
+   "text": "going to calculate derivatives with respect to this score that",
+   "start": 1923.38,
+   "end": 1927.82
+  },
+  {
+   "text": "feeds into the loss function.",
+   "start": 1927.82,
+   "end": 1929.54
+  },
+  {
+   "text": "So we've, first of all, got the neural network layer,",
+   "start": 1929.54,
+   "end": 1933.6499999999999
+  },
+  {
+   "text": "the nonlinearity, and then we're doing this dot product to work",
+   "start": 1933.65,
+   "end": 1937.48
+  },
+  {
+   "text": "out a score for each position, which feeds",
+   "start": 1937.48,
+   "end": 1940.27
+  },
+  {
+   "text": "into the logistic function.",
+   "start": 1940.27,
+   "end": 1942.1
+  },
+  {
+   "text": "So if we want to work out ds/db, so that's",
+   "start": 1942.1,
+   "end": 1946.33
+  },
+  {
+   "text": "with respect to the bias first, so the way we do it is we",
+   "start": 1946.33,
+   "end": 1950.71
+  },
+  {
+   "text": "break up our equations into our individual pieces",
+   "start": 1950.71,
+   "end": 1955.16
+  },
+  {
+   "text": "that are composed together.",
+   "start": 1955.16,
+   "end": 1956.94
+  },
+  {
+   "text": "And so that means we break this up.",
+   "start": 1956.94,
+   "end": 1959.22
+  },
+  {
+   "text": "So we first calculate the z equals Wx plus b,",
+   "start": 1959.22,
+   "end": 1962.55
+  },
+  {
+   "text": "then we apply the activation function",
+   "start": 1962.55,
+   "end": 1965.03
+  },
+  {
+   "text": "to the different components.",
+   "start": 1965.03,
+   "end": 1967.11
+  },
+  {
+   "text": "OK, then after that, what we remember to do",
+   "start": 1967.11,
+   "end": 1973.31
+  },
+  {
+   "text": "is to work out our partial derivatives of s",
+   "start": 1973.31,
+   "end": 1982.19
+  },
+  {
+   "text": "with respect to b, that what we're going to be doing",
+   "start": 1982.19,
+   "end": 1985.64
+  },
+  {
+   "text": "is doing the product of the partial derivatives",
+   "start": 1985.64,
+   "end": 1990.38
+  },
+  {
+   "text": "of the component pieces.",
+   "start": 1990.38,
+   "end": 1991.89
+  },
+  {
+   "text": "So we're applying the matrix calculus",
+   "start": 1991.89,
+   "end": 1994.88
+  },
+  {
+   "text": "version of the chain rule.",
+   "start": 1994.88,
+   "end": 1997.14
+  },
+  {
+   "text": "So ds/db equals ds/dh times dh/dz times dz/db,",
+   "start": 1997.14,
+   "end": 2005.14
+  },
+  {
+   "text": "which corresponds to these three layers that",
+   "start": 2005.14,
+   "end": 2008.47
+  },
+  {
+   "text": "are composed together.",
+   "start": 2008.47,
+   "end": 2010.07
+  },
+  {
+   "text": "And so at that point, we remember our useful Jacobians",
+   "start": 2010.07,
+   "end": 2014.22
+  },
+  {
+   "text": "from the previous slide, and we can just apply them.",
+   "start": 2014.22,
+   "end": 2018.22
+  },
+  {
+   "text": "So the top one, ds/dh, is the u transpose.",
+   "start": 2018.22,
+   "end": 2024.79
+  },
+  {
+   "text": "Well, maybe it's u.",
+   "start": 2027.72,
+   "end": 2028.74
+  },
+  {
+   "text": "Let's come back to that.",
+   "start": 2028.74,
+   "end": 2030.54
+  },
+  {
+   "text": "There's a fine point on that that I",
+   "start": 2030.54,
+   "end": 2032.25
+  },
+  {
+   "text": "will explain more about later.",
+   "start": 2032.25,
+   "end": 2033.695
+  },
+  {
+   "text": "OK, then for the dh/dz, that was the activation",
+   "start": 2036.6,
+   "end": 2041.4599999999998
+  },
+  {
+   "text": "function where we got the diagonal",
+   "start": 2041.46,
+   "end": 2043.56
+  },
+  {
+   "text": "of the derivative of f of z.",
+   "start": 2043.56,
+   "end": 2047.7
+  },
+  {
+   "text": "And then for dz/db, that's where we got the identity",
+   "start": 2047.7,
+   "end": 2051.42
+  },
+  {
+   "text": "function, OK?",
+   "start": 2051.42,
+   "end": 2053.931
+  },
+  {
+   "text": "So we can simplify that down.",
+   "start": 2053.931,
+   "end": 2057.19
+  },
+  {
+   "text": "And so what that's going to end up",
+   "start": 2057.19,
+   "end": 2059.37
+  },
+  {
+   "text": "as is the u transpose, that funny symbol there,",
+   "start": 2059.37,
+   "end": 2065.0699999999997
+  },
+  {
+   "text": "times the vector elementwise derivative of f.",
+   "start": 2065.07,
+   "end": 2072.195
+  },
+  {
+   "text": "This symbol, which doesn't normally",
+   "start": 2072.195,
+   "end": 2074.61
+  },
+  {
+   "text": "turn up in your regular math course,",
+   "start": 2074.61,
+   "end": 2077.8
+  },
+  {
+   "text": "but turns up all the time in neural networks,",
+   "start": 2077.8,
+   "end": 2081.01
+  },
+  {
+   "text": "is referred to as the Hadamard product.",
+   "start": 2081.01,
+   "end": 2083.429
+  },
+  {
+   "text": "And the Hadamard product is meaning",
+   "start": 2083.429,
+   "end": 2085.8
+  },
+  {
+   "text": "elementwise multiplication.",
+   "start": 2085.8,
+   "end": 2087.889
+  },
+  {
+   "text": "So it's not like a cross product where",
+   "start": 2087.889,
+   "end": 2089.739
+  },
+  {
+   "text": "you put two vectors together, and you",
+   "start": 2089.739,
+   "end": 2091.659
+  },
+  {
+   "text": "get out one number, a scalar.",
+   "start": 2091.659,
+   "end": 2093.469
+  },
+  {
+   "text": "You put two vectors together.",
+   "start": 2093.469,
+   "end": 2095.42
+  },
+  {
+   "text": "You elementwise multiply them all,",
+   "start": 2095.42,
+   "end": 2097.63
+  },
+  {
+   "text": "and you're left with another vector of the same type.",
+   "start": 2097.63,
+   "end": 2102.34
+  },
+  {
+   "text": "OK, so now, this gave us a working out",
+   "start": 2102.34,
+   "end": 2106.0
+  },
+  {
+   "text": "of the partials of ds/db.",
+   "start": 2106.0,
+   "end": 2108.16
+  },
+  {
+   "text": "And for a neural network, we want",
+   "start": 2108.16,
+   "end": 2110.7999999999997
+  },
+  {
+   "text": "to work out all the other partials, as well.",
+   "start": 2110.8,
+   "end": 2113.87
+  },
+  {
+   "text": "So overall here in the picture, we had the x, the W, the b,",
+   "start": 2113.87,
+   "end": 2123.73
+  },
+  {
+   "text": "and the u.",
+   "start": 2123.73,
+   "end": 2126.17
+  },
+  {
+   "text": "And we'd like to work out partials with respect",
+   "start": 2126.17,
+   "end": 2129.1
+  },
+  {
+   "text": "to all of those variables, so we can change their values",
+   "start": 2129.1,
+   "end": 2133.54
+  },
+  {
+   "text": "and learn so that our model predicts better.",
+   "start": 2133.54,
+   "end": 2137.5
+  },
+  {
+   "text": "So suppose we now want to calculate ds/dW.",
+   "start": 2137.5,
+   "end": 2143.77
+  },
+  {
+   "text": "So again, we can split it up with the same chain rule",
+   "start": 2143.77,
+   "end": 2147.52
+  },
+  {
+   "text": "and say ds/dW equals the product of these three things.",
+   "start": 2147.52,
+   "end": 2152.27
+  },
+  {
+   "text": "And the important thing to notice",
+   "start": 2152.27,
+   "end": 2154.12
+  },
+  {
+   "text": "is that two of those three things",
+   "start": 2154.12,
+   "end": 2156.16
+  },
+  {
+   "text": "were exactly the same ones that we calculated before.",
+   "start": 2156.16,
+   "end": 2159.68
+  },
+  {
+   "text": "The only bit that's different is that at the end,",
+   "start": 2159.68,
+   "end": 2162.96
+  },
+  {
+   "text": "we're now doing dz/dW rather than dz/db.",
+   "start": 2162.96,
+   "end": 2167.27
+  },
+  {
+   "text": "And so the first central idea that we'll come back",
+   "start": 2167.27,
+   "end": 2171.11
+  },
+  {
+   "text": "to when we do computation graphs is,",
+   "start": 2171.11,
+   "end": 2174.11
+  },
+  {
+   "text": "we really want to avoid doing repeated work.",
+   "start": 2174.11,
+   "end": 2177.66
+  },
+  {
+   "text": "So we want to realize that those two parts of things",
+   "start": 2177.66,
+   "end": 2180.8599999999997
+  },
+  {
+   "text": "are the same.",
+   "start": 2180.86,
+   "end": 2182.07
+  },
+  {
+   "text": "And since we're just multiplying these partial derivatives",
+   "start": 2182.07,
+   "end": 2185.96
+  },
+  {
+   "text": "together, we can just compute what that part is and reuse it.",
+   "start": 2185.96,
+   "end": 2190.8
+  },
+  {
+   "text": "And so if we want to--",
+   "start": 2190.8,
+   "end": 2194.36
+  },
+  {
+   "text": "wait, yeah.",
+   "start": 2194.36,
+   "end": 2195.95
+  },
+  {
+   "text": "OK, so if we're wanting to calculate ds/dW,",
+   "start": 2195.95,
+   "end": 2200.1299999999997
+  },
+  {
+   "text": "the part that's the same, this part here,",
+   "start": 2200.13,
+   "end": 2203.99
+  },
+  {
+   "text": "we can refer to as delta.",
+   "start": 2203.99,
+   "end": 2206.2799999999997
+  },
+  {
+   "text": "So delta is the upstream gradient or the error signal,",
+   "start": 2206.28,
+   "end": 2210.6
+  },
+  {
+   "text": "the part that you got from starting",
+   "start": 2210.6,
+   "end": 2212.63
+  },
+  {
+   "text": "at the beginning, ds/dh, dh/dz, this sort of shared",
+   "start": 2212.63,
+   "end": 2216.53
+  },
+  {
+   "text": "upstream part, we can calculate that once",
+   "start": 2216.53,
+   "end": 2220.58
+  },
+  {
+   "text": "and then we can use it to calculate",
+   "start": 2220.58,
+   "end": 2224.0499999999997
+  },
+  {
+   "text": "both of these two things.",
+   "start": 2224.05,
+   "end": 2226.43
+  },
+  {
+   "text": "And for ds/db, because the dz/db just",
+   "start": 2226.43,
+   "end": 2230.68
+  },
+  {
+   "text": "comes out as the identity matrix,",
+   "start": 2230.68,
+   "end": 2233.02
+  },
+  {
+   "text": "the answer is just delta.",
+   "start": 2233.02,
+   "end": 2236.42
+  },
+  {
+   "text": "But for ds/dW, we need to work out the dz/dw",
+   "start": 2236.42,
+   "end": 2242.11
+  },
+  {
+   "text": "before we're finished.",
+   "start": 2242.11,
+   "end": 2245.18
+  },
+  {
+   "text": "OK, so what do we get for that last piece?",
+   "start": 2245.18,
+   "end": 2251.5499999999997
+  },
+  {
+   "text": "So one question you might start off with",
+   "start": 2251.55,
+   "end": 2254.45
+  },
+  {
+   "text": "and is normally a good thing to think about when",
+   "start": 2254.45,
+   "end": 2256.8799999999997
+  },
+  {
+   "text": "you're doing assignment problems on this",
+   "start": 2256.88,
+   "end": 2259.07
+  },
+  {
+   "text": "and other things is, the first thing to think about",
+   "start": 2259.07,
+   "end": 2262.22
+  },
+  {
+   "text": "is, what do things look like?",
+   "start": 2262.22,
+   "end": 2266.6299999999997
+  },
+  {
+   "text": "Should the answer be a vector, a matrix?",
+   "start": 2266.63,
+   "end": 2269.4
+  },
+  {
+   "text": "What size should it be?",
+   "start": 2269.4,
+   "end": 2270.54
+  },
+  {
+   "text": "And things like that.",
+   "start": 2270.54,
+   "end": 2271.71
+  },
+  {
+   "text": "So for ds/dW, W is an n by m matrix and s is a scalar.",
+   "start": 2271.71,
+   "end": 2282.03
+  },
+  {
+   "text": "So therefore, since we have one output and n times m",
+   "start": 2282.03,
+   "end": 2286.4
+  },
+  {
+   "text": "inputs, the answer, according to math,",
+   "start": 2286.4,
+   "end": 2291.2
+  },
+  {
+   "text": "should be that we've got a 1 by n times",
+   "start": 2291.2,
+   "end": 2295.5499999999997
+  },
+  {
+   "text": "m Jacobian, a big long row vector.",
+   "start": 2295.55,
+   "end": 2300.05
+  },
+  {
+   "text": "But here's where things get a teeny bit tricky,",
+   "start": 2300.05,
+   "end": 2305.42
+  },
+  {
+   "text": "and there's sort of-- we end up with this weird mess of math",
+   "start": 2305.42,
+   "end": 2312.89
+  },
+  {
+   "text": "and engineering convenience because immediately, what we're",
+   "start": 2312.89,
+   "end": 2316.97
+  },
+  {
+   "text": "wanting to do is we're wanting to take",
+   "start": 2316.97,
+   "end": 2320.18
+  },
+  {
+   "text": "our old parameters, which will be stored",
+   "start": 2320.18,
+   "end": 2324.1099999999997
+  },
+  {
+   "text": "in the form of matrices, vectors, and so on, that we're",
+   "start": 2324.11,
+   "end": 2327.59
+  },
+  {
+   "text": "using as coefficients, and we're going",
+   "start": 2327.59,
+   "end": 2329.78
+  },
+  {
+   "text": "to want to subtract from them a fraction",
+   "start": 2329.78,
+   "end": 2334.4
+  },
+  {
+   "text": "of our calculated gradient.",
+   "start": 2334.4,
+   "end": 2336.42
+  },
+  {
+   "text": "So what we'd like to do is have our calculated gradients",
+   "start": 2336.42,
+   "end": 2342.59
+  },
+  {
+   "text": "in the same shapes as our parameters,",
+   "start": 2342.59,
+   "end": 2345.78
+  },
+  {
+   "text": "because then, we can just do subtraction.",
+   "start": 2345.78,
+   "end": 2348.06
+  },
+  {
+   "text": "Whereas if they've turned into a god almighty row vector,",
+   "start": 2348.06,
+   "end": 2351.17
+  },
+  {
+   "text": "that's not quite so convenient.",
+   "start": 2351.17,
+   "end": 2353.87
+  },
+  {
+   "text": "So it turns out that what we end up doing",
+   "start": 2353.87,
+   "end": 2358.0099999999998
+  },
+  {
+   "text": "is using something that gets referred to as the shape",
+   "start": 2358.01,
+   "end": 2361.64
+  },
+  {
+   "text": "convention, that we reshape our Jacobians so they fit",
+   "start": 2361.64,
+   "end": 2373.04
+  },
+  {
+   "text": "into things that are of the same shape as the parameters",
+   "start": 2373.04,
+   "end": 2378.44
+  },
+  {
+   "text": "that we are using.",
+   "start": 2378.44,
+   "end": 2379.83
+  },
+  {
+   "text": "So we're going to represent ds/dW as an n",
+   "start": 2379.83,
+   "end": 2384.08
+  },
+  {
+   "text": "by m matrix laid out as follows.",
+   "start": 2384.08,
+   "end": 2388.17
+  },
+  {
+   "text": "And that's a place that people can get confused.",
+   "start": 2388.17,
+   "end": 2391.83
+  },
+  {
+   "text": "OK, so that's what we want to calculate, that kind of matrix.",
+   "start": 2391.83,
+   "end": 2396.7619999999997
+  },
+  {
+   "text": "And so that matrix is going to be delta times dz/dW.",
+   "start": 2396.762,
+   "end": 2401.52
+  },
+  {
+   "text": "So delta is going to be part of the answer,",
+   "start": 2401.52,
+   "end": 2403.89
+  },
+  {
+   "text": "and then we want to know what dz/dW is.",
+   "start": 2403.89,
+   "end": 2409.0699999999997
+  },
+  {
+   "text": "And the answer is going to be-- it's",
+   "start": 2409.07,
+   "end": 2410.93
+  },
+  {
+   "text": "going to come out like this.",
+   "start": 2410.93,
+   "end": 2412.29
+  },
+  {
+   "text": "So the ds/dW is going to be delta T times xT.",
+   "start": 2412.29,
+   "end": 2417.08
+  },
+  {
+   "text": "So it's going to be the product of the upstream gradient, which",
+   "start": 2417.08,
+   "end": 2421.2799999999997
+  },
+  {
+   "text": "was the same thing we calculated before for the other two",
+   "start": 2421.28,
+   "end": 2424.25
+  },
+  {
+   "text": "quantities, and then a local input symbol, which is--",
+   "start": 2424.25,
+   "end": 2430.8
+  },
+  {
+   "text": "input signal, which is here coming out to xT.",
+   "start": 2430.8,
+   "end": 2435.33
+  },
+  {
+   "text": "OK.",
+   "start": 2435.33,
+   "end": 2436.7999999999997
+  },
+  {
+   "text": "And so we're taking the transposes of those two vectors,",
+   "start": 2436.8,
+   "end": 2441.82
+  },
+  {
+   "text": "which it means that we end up calculating",
+   "start": 2441.82,
+   "end": 2444.36
+  },
+  {
+   "text": "an outer product of those two vectors, which gives us",
+   "start": 2444.36,
+   "end": 2448.8
+  },
+  {
+   "text": "our gradient.",
+   "start": 2448.8,
+   "end": 2450.66
+  },
+  {
+   "text": "And so why is that the right answer?",
+   "start": 2450.66,
+   "end": 2454.0
+  },
+  {
+   "text": "Well, it kind of looks convenient",
+   "start": 2454.0,
+   "end": 2455.843
+  },
+  {
+   "text": "because that's giving us something",
+   "start": 2455.843,
+   "end": 2457.2599999999998
+  },
+  {
+   "text": "of the right shape for what I was arguing we want to find out.",
+   "start": 2457.26,
+   "end": 2461.29
+  },
+  {
+   "text": "And we have the right number of terms.",
+   "start": 2461.29,
+   "end": 2464.37
+  },
+  {
+   "text": "Now, I'm going to rush through this,",
+   "start": 2464.37,
+   "end": 2467.0499999999997
+  },
+  {
+   "text": "so I encourage you to read the lecture notes",
+   "start": 2467.05,
+   "end": 2470.73
+  },
+  {
+   "text": "and do this more carefully.",
+   "start": 2470.73,
+   "end": 2472.51
+  },
+  {
+   "text": "But let me, at least a little bit, explain why it makes sense.",
+   "start": 2472.51,
+   "end": 2477.04
+  },
+  {
+   "text": "So if you think of one weight--",
+   "start": 2477.04,
+   "end": 2482.16
+  },
+  {
+   "text": "so all of these connections are our matrix, right?",
+   "start": 2482.16,
+   "end": 2485.0699999999997
+  },
+  {
+   "text": "The matrix is being represented by all these lines",
+   "start": 2485.07,
+   "end": 2487.59
+  },
+  {
+   "text": "in the neural network.",
+   "start": 2487.59,
+   "end": 2488.77
+  },
+  {
+   "text": "So if you think of one number in the matrix, so here is W23,",
+   "start": 2488.77,
+   "end": 2493.45
+  },
+  {
+   "text": "so it's connecting from input three",
+   "start": 2493.45,
+   "end": 2496.29
+  },
+  {
+   "text": "or it's multiplying input 3 to give part of the answer of h2.",
+   "start": 2496.29,
+   "end": 2502.38
+  },
+  {
+   "text": "So it's this line here.",
+   "start": 2502.38,
+   "end": 2505.08
+  },
+  {
+   "text": "So for this line here, this weight",
+   "start": 2505.08,
+   "end": 2509.88
+  },
+  {
+   "text": "is being used only in the calculation of h2.",
+   "start": 2509.88,
+   "end": 2513.6
+  },
+  {
+   "text": "And the only thing it's dependent on is x3.",
+   "start": 2513.6,
+   "end": 2517.65
+  },
+  {
+   "text": "So if you're then wanting to work out the partial of h2--",
+   "start": 2517.65,
+   "end": 2525.275
+  },
+  {
+   "text": "or z2, sorry.",
+   "start": 2528.96,
+   "end": 2531.51
+  },
+  {
+   "text": "Yeah, sorry.",
+   "start": 2531.51,
+   "end": 2533.62
+  },
+  {
+   "text": "Yeah, sorry, z2.",
+   "start": 2533.62,
+   "end": 2535.23
+  },
+  {
+   "text": "The partial of z2 with respect to x3,",
+   "start": 2535.23,
+   "end": 2539.17
+  },
+  {
+   "text": "it's depending on these two pieces only,",
+   "start": 2539.17,
+   "end": 2542.83
+  },
+  {
+   "text": "and that's what you're achieving by working out",
+   "start": 2542.83,
+   "end": 2547.61
+  },
+  {
+   "text": "the outer product like that.",
+   "start": 2547.61,
+   "end": 2552.21
+  },
+  {
+   "text": "OK.",
+   "start": 2552.21,
+   "end": 2553.5
+  },
+  {
+   "text": "Yeah, so let me just come back one more time",
+   "start": 2553.5,
+   "end": 2557.28
+  },
+  {
+   "text": "to this question of the shape of derivatives.",
+   "start": 2557.28,
+   "end": 2563.0460000000003
+  },
+  {
+   "text": "So I already fudged it when I was talking about,",
+   "start": 2566.04,
+   "end": 2572.22
+  },
+  {
+   "text": "should I put the transpose there or should I not",
+   "start": 2572.22,
+   "end": 2575.79
+  },
+  {
+   "text": "and get a row vector versus a column vector?",
+   "start": 2575.79,
+   "end": 2579.81
+  },
+  {
+   "text": "So there's this disagreement between whether you",
+   "start": 2579.81,
+   "end": 2585.48
+  },
+  {
+   "text": "have the Jacobian form, which is what actually makes the chain",
+   "start": 2585.48,
+   "end": 2589.65
+  },
+  {
+   "text": "rule work right in terms of doing multiplication,",
+   "start": 2589.65,
+   "end": 2594.36
+  },
+  {
+   "text": "versus the shape convention, which is how we store everything",
+   "start": 2594.36,
+   "end": 2598.77
+  },
+  {
+   "text": "for our computations and makes doing stochastic gradient",
+   "start": 2598.77,
+   "end": 2603.0
+  },
+  {
+   "text": "descent, where you're subtracting whatever",
+   "start": 2603.0,
+   "end": 2607.2
+  },
+  {
+   "text": "kind of tensor you have, easy.",
+   "start": 2607.2,
+   "end": 2610.14
+  },
+  {
+   "text": "So this can be a source of confusion.",
+   "start": 2610.14,
+   "end": 2616.0499999999997
+  },
+  {
+   "text": "Since we're doing a computer science course,",
+   "start": 2616.05,
+   "end": 2618.39
+  },
+  {
+   "text": "for the answers in the assignment,",
+   "start": 2618.39,
+   "end": 2620.5299999999997
+  },
+  {
+   "text": "we expect you to follow the shape convention.",
+   "start": 2620.53,
+   "end": 2623.2
+  },
+  {
+   "text": "So if you're working out the derivatives with respect",
+   "start": 2623.2,
+   "end": 2627.4199999999996
+  },
+  {
+   "text": "to some matrix, it should be shaped like a matrix",
+   "start": 2627.42,
+   "end": 2631.02
+  },
+  {
+   "text": "with the same parameters.",
+   "start": 2631.02,
+   "end": 2633.03
+  },
+  {
+   "text": "But you may well want to think about Jacobian forms",
+   "start": 2633.03,
+   "end": 2636.93
+  },
+  {
+   "text": "and computing your answers.",
+   "start": 2636.93,
+   "end": 2638.6499999999996
+  },
+  {
+   "text": "I mean, there are two ways to go about doing this.",
+   "start": 2638.65,
+   "end": 2642.34
+  },
+  {
+   "text": "One way of doing it is to work out all the math",
+   "start": 2642.34,
+   "end": 2645.84
+  },
+  {
+   "text": "using Jacobians, all our math 51, and at the end,",
+   "start": 2645.84,
+   "end": 2649.74
+  },
+  {
+   "text": "just to reshape it so it fits into the same shape",
+   "start": 2649.74,
+   "end": 2653.37
+  },
+  {
+   "text": "as the parameters according to our shape convention.",
+   "start": 2653.37,
+   "end": 2657.88
+  },
+  {
+   "text": "I mean, the other way is to do each stage following the shape",
+   "start": 2657.88,
+   "end": 2661.98
+  },
+  {
+   "text": "convention, but then you have to be game",
+   "start": 2661.98,
+   "end": 2664.68
+  },
+  {
+   "text": "to reshape things as needed by doing",
+   "start": 2664.68,
+   "end": 2669.0899999999997
+  },
+  {
+   "text": "transposing to have things work out at the different stages.",
+   "start": 2669.09,
+   "end": 2673.79
+  },
+  {
+   "text": "OK, that was my attempt to quickly review the math.",
+   "start": 2673.79,
+   "end": 2677.32
+  },
+  {
+   "text": "Most people are still here.",
+   "start": 2680.63,
+   "end": 2682.97
+  },
+  {
+   "text": "I will now go on to the second half,",
+   "start": 2682.97,
+   "end": 2685.41
+  },
+  {
+   "text": "and I'll go on to how we do the computation.",
+   "start": 2685.41,
+   "end": 2692.3849999999998
+  },
+  {
+   "text": "So most of-- yeah, so the famous thing",
+   "start": 2692.385,
+   "end": 2696.32
+  },
+  {
+   "text": "that powers neural networks is the back propagation algorithm.",
+   "start": 2696.32,
+   "end": 2700.08
+  },
+  {
+   "text": "So the back propagation algorithm",
+   "start": 2700.08,
+   "end": 2703.13
+  },
+  {
+   "text": "is really only two things.",
+   "start": 2703.13,
+   "end": 2706.42
+  },
+  {
+   "text": "Its invention made people famous because it",
+   "start": 2706.42,
+   "end": 2709.34
+  },
+  {
+   "text": "gave an effective learning algorithm.",
+   "start": 2709.34,
+   "end": 2711.87
+  },
+  {
+   "text": "But at a fundamental level, the back propagation algorithm",
+   "start": 2711.87,
+   "end": 2716.2999999999997
+  },
+  {
+   "text": "is only two things.",
+   "start": 2716.3,
+   "end": 2718.07
+  },
+  {
+   "text": "Thing one is you use the chain rule.",
+   "start": 2718.07,
+   "end": 2721.23
+  },
+  {
+   "text": "You do calculus at complex functions.",
+   "start": 2721.23,
+   "end": 2724.26
+  },
+  {
+   "text": "And thing two is you store intermediate results,",
+   "start": 2724.26,
+   "end": 2730.29
+  },
+  {
+   "text": "so you never recompute the same stuff again.",
+   "start": 2730.29,
+   "end": 2733.23
+  },
+  {
+   "text": "That's all there is to the back propagation algorithm.",
+   "start": 2733.23,
+   "end": 2738.17
+  },
+  {
+   "text": "And so let's just go through that.",
+   "start": 2738.17,
+   "end": 2740.68
+  },
+  {
+   "text": "So if we're computationally wanting to deal with functions",
+   "start": 2740.68,
+   "end": 2747.54
+  },
+  {
+   "text": "and doing back propagation, we can think of them",
+   "start": 2747.54,
+   "end": 2750.96
+  },
+  {
+   "text": "as being represented as a graph.",
+   "start": 2750.96,
+   "end": 2753.64
+  },
+  {
+   "text": "And in some way or another, this kind of graph",
+   "start": 2753.64,
+   "end": 2757.89
+  },
+  {
+   "text": "is being used inside your neural network framework.",
+   "start": 2757.89,
+   "end": 2761.89
+  },
+  {
+   "text": "So here is a re-representation of my little neural network",
+   "start": 2761.89,
+   "end": 2766.62
+  },
+  {
+   "text": "for finding whether the word at the center is a location.",
+   "start": 2766.62,
+   "end": 2769.9
+  },
+  {
+   "text": "So I'm taking the x vector input.",
+   "start": 2769.9,
+   "end": 2773.77
+  },
+  {
+   "text": "I'm multiplying it by W. I'm adding b to it.",
+   "start": 2773.77,
+   "end": 2776.92
+  },
+  {
+   "text": "I'm putting it through the nonlinearity,",
+   "start": 2776.92,
+   "end": 2779.1
+  },
+  {
+   "text": "and then I'm doing the dot product with my vector u.",
+   "start": 2779.1,
+   "end": 2783.25
+  },
+  {
+   "text": "So that was my computation.",
+   "start": 2783.25,
+   "end": 2785.89
+  },
+  {
+   "text": "And so the source nodes, the inputs",
+   "start": 2785.89,
+   "end": 2789.66
+  },
+  {
+   "text": "in this graph, the interior nodes, then the operations I do.",
+   "start": 2789.66,
+   "end": 2795.8399999999997
+  },
+  {
+   "text": "And so then the edges that connect those together then",
+   "start": 2795.84,
+   "end": 2801.3
+  },
+  {
+   "text": "pass along the result of each operation.",
+   "start": 2801.3,
+   "end": 2804.31
+  },
+  {
+   "text": "So I pass along Wx to the addition function",
+   "start": 2804.31,
+   "end": 2808.86
+  },
+  {
+   "text": "with b, then that gives me z that I",
+   "start": 2808.86,
+   "end": 2811.92
+  },
+  {
+   "text": "pass through the nonlinearity, which",
+   "start": 2811.92,
+   "end": 2813.9
+  },
+  {
+   "text": "gives me h, which I then dot product with the u to get s.",
+   "start": 2813.9,
+   "end": 2818.97
+  },
+  {
+   "text": "OK, so I do precisely this computation,",
+   "start": 2818.97,
+   "end": 2822.7799999999997
+  },
+  {
+   "text": "and this is referred to as forward",
+   "start": 2822.78,
+   "end": 2825.03
+  },
+  {
+   "text": "propagation or the forward pass of a neural network.",
+   "start": 2825.03,
+   "end": 2828.52
+  },
+  {
+   "text": "So the forward pass just calculates functions.",
+   "start": 2828.52,
+   "end": 2833.55
+  },
+  {
+   "text": "OK, but then once we've done that, what we want to do",
+   "start": 2833.55,
+   "end": 2838.89
+  },
+  {
+   "text": "is then work out gradients.",
+   "start": 2838.89,
+   "end": 2842.44
+  },
+  {
+   "text": "So we can do gradient-based learning.",
+   "start": 2842.44,
+   "end": 2844.81
+  },
+  {
+   "text": "And so that part is then referred",
+   "start": 2844.81,
+   "end": 2847.29
+  },
+  {
+   "text": "to as back propagation or the backward pass,",
+   "start": 2847.29,
+   "end": 2852.13
+  },
+  {
+   "text": "and then we run things backward.",
+   "start": 2852.13,
+   "end": 2854.62
+  },
+  {
+   "text": "So if we're running things backward,",
+   "start": 2854.62,
+   "end": 2856.72
+  },
+  {
+   "text": "we're going to use the same graph,",
+   "start": 2856.72,
+   "end": 2858.6899999999996
+  },
+  {
+   "text": "and we're going to backwards pass along at gradients.",
+   "start": 2858.69,
+   "end": 2862.05
+  },
+  {
+   "text": "And so we start at the right-hand side,",
+   "start": 2862.05,
+   "end": 2865.5
+  },
+  {
+   "text": "and we have Ds/ds So ds/ds is just 1 because if you change s",
+   "start": 2865.5,
+   "end": 2872.28
+  },
+  {
+   "text": "you've changed.",
+   "start": 2872.28,
+   "end": 2872.95
+  },
+  {
+   "text": "And then what we want to do is then work further back",
+   "start": 2872.95,
+   "end": 2879.0299999999997
+  },
+  {
+   "text": "so we can work out ds/dh, ds/dz, dz/db, ds/dW, ds/dx",
+   "start": 2879.03,
+   "end": 2885.45
+  },
+  {
+   "text": "as we work back.",
+   "start": 2885.45,
+   "end": 2887.5499999999997
+  },
+  {
+   "text": "And so this is what we want to work out with gradients.",
+   "start": 2887.55,
+   "end": 2894.03
+  },
+  {
+   "text": "And so how are we going to do that?",
+   "start": 2894.03,
+   "end": 2897.04
+  },
+  {
+   "text": "Well, if we look at a single node, so for example,",
+   "start": 2897.04,
+   "end": 2900.36
+  },
+  {
+   "text": "our nonlinearity node, but any node",
+   "start": 2900.36,
+   "end": 2904.26
+  },
+  {
+   "text": "where h equals f of x, what we're going to have",
+   "start": 2904.26,
+   "end": 2907.5
+  },
+  {
+   "text": "is an upstream gradient, ds/dh.",
+   "start": 2907.5,
+   "end": 2912.0
+  },
+  {
+   "text": "And what we want to do is calculate",
+   "start": 2912.0,
+   "end": 2915.33
+  },
+  {
+   "text": "the downstream gradient of the next variable down, the ds/dz.",
+   "start": 2915.33,
+   "end": 2920.85
+  },
+  {
+   "text": "And the way that we're going to do",
+   "start": 2920.85,
+   "end": 2922.7999999999997
+  },
+  {
+   "text": "that is we're going to say, well, let's look at f.",
+   "start": 2922.8,
+   "end": 2927.37
+  },
+  {
+   "text": "What is f's gradient?",
+   "start": 2927.37,
+   "end": 2930.3599999999997
+  },
+  {
+   "text": "And that's going to be our local gradient.",
+   "start": 2930.36,
+   "end": 2933.25
+  },
+  {
+   "text": "And then this is immediately what",
+   "start": 2933.25,
+   "end": 2935.4
+  },
+  {
+   "text": "gives us the chain rule, that ds/dz",
+   "start": 2935.4,
+   "end": 2938.76
+  },
+  {
+   "text": "is going to be the product of our upstream gradient,",
+   "start": 2938.76,
+   "end": 2943.09
+  },
+  {
+   "text": "ds/dh, times the dh/dz, the local gradient",
+   "start": 2943.09,
+   "end": 2948.57
+  },
+  {
+   "text": "that we calculate at that node.",
+   "start": 2948.57,
+   "end": 2950.8
+  },
+  {
+   "text": "So downstream gradient equals upstream gradient",
+   "start": 2950.8,
+   "end": 2955.56
+  },
+  {
+   "text": "times local gradient.",
+   "start": 2955.56,
+   "end": 2956.93
+  },
+  {
+   "text": "Well, yeah, that's what it says when I press that again.",
+   "start": 2962.24,
+   "end": 2966.2799999999997
+  },
+  {
+   "text": "OK, so this is the single input, single output case,",
+   "start": 2966.28,
+   "end": 2974.06
+  },
+  {
+   "text": "though those inputs might be vectors or matrices or something",
+   "start": 2974.06,
+   "end": 2977.69
+  },
+  {
+   "text": "like that.",
+   "start": 2977.69,
+   "end": 2978.83
+  },
+  {
+   "text": "We then have more complex graph cases.",
+   "start": 2978.83,
+   "end": 2983.18
+  },
+  {
+   "text": "So I think I should have retitled this.",
+   "start": 2983.18,
+   "end": 2987.1099999999997
+  },
+  {
+   "text": "Yeah, so it's still--",
+   "start": 2987.11,
+   "end": 2988.49
+  },
+  {
+   "text": "sorry.",
+   "start": 2988.49,
+   "end": 2989.0
+  },
+  {
+   "text": "So the next case is for our node,",
+   "start": 2989.0,
+   "end": 2992.25
+  },
+  {
+   "text": "it might have multiple inputs.",
+   "start": 2992.25,
+   "end": 2994.59
+  },
+  {
+   "text": "So this is where we're calculating Wx.",
+   "start": 2994.59,
+   "end": 2998.18
+  },
+  {
+   "text": "So in that case, we still have an-- we have",
+   "start": 2998.18,
+   "end": 3001.5099999999998
+  },
+  {
+   "text": "a single upstream gradient.",
+   "start": 3001.51,
+   "end": 3003.77
+  },
+  {
+   "text": "And then what we're going to do is",
+   "start": 3003.77,
+   "end": 3006.58
+  },
+  {
+   "text": "we want to calculate the downstream gradient with respect",
+   "start": 3006.58,
+   "end": 3010.69
+  },
+  {
+   "text": "to each input.",
+   "start": 3010.69,
+   "end": 3012.32
+  },
+  {
+   "text": "And the way we're going to do that is we're",
+   "start": 3012.32,
+   "end": 3014.71
+  },
+  {
+   "text": "going to work out the local gradient with respect",
+   "start": 3014.71,
+   "end": 3018.1
+  },
+  {
+   "text": "to each input, and then we're going",
+   "start": 3018.1,
+   "end": 3020.14
+  },
+  {
+   "text": "to do the same kind of multiplication",
+   "start": 3020.14,
+   "end": 3022.6
+  },
+  {
+   "text": "of upstream gradient times local gradient",
+   "start": 3022.6,
+   "end": 3026.71
+  },
+  {
+   "text": "with respect to each input.",
+   "start": 3026.71,
+   "end": 3029.07
+  },
+  {
+   "text": "Again, chain rule.",
+   "start": 3029.07,
+   "end": 3032.79
+  },
+  {
+   "text": "OK, so here's a little example of this.",
+   "start": 3032.79,
+   "end": 3037.3
+  },
+  {
+   "text": "So this isn't really the kind of thing",
+   "start": 3037.3,
+   "end": 3040.65
+  },
+  {
+   "text": "you normally see in a neural network,",
+   "start": 3040.65,
+   "end": 3042.52
+  },
+  {
+   "text": "but it's an easy example.",
+   "start": 3042.52,
+   "end": 3044.08
+  },
+  {
+   "text": "So f of xyz is going to be x plus y times the max of yz.",
+   "start": 3044.08,
+   "end": 3051.0099999999998
+  },
+  {
+   "text": "And we've got current values of x, y, and z",
+   "start": 3051.01,
+   "end": 3054.87
+  },
+  {
+   "text": "of 1, 2, and 0, respectively.",
+   "start": 3054.87,
+   "end": 3057.85
+  },
+  {
+   "text": "So here's our little computation graph.",
+   "start": 3057.85,
+   "end": 3061.0499999999997
+  },
+  {
+   "text": "And so for forward propagation, we're going to do this addition.",
+   "start": 3061.05,
+   "end": 3065.86
+  },
+  {
+   "text": "We're going to do this max function.",
+   "start": 3065.86,
+   "end": 3067.59
+  },
+  {
+   "text": "And then we're going to multiply the two,",
+   "start": 3067.59,
+   "end": 3069.75
+  },
+  {
+   "text": "and that gives us the value of f.",
+   "start": 3069.75,
+   "end": 3072.57
+  },
+  {
+   "text": "So we can run that with the current values of x, y, and z,",
+   "start": 3072.57,
+   "end": 3077.08
+  },
+  {
+   "text": "and this is what we get.",
+   "start": 3077.08,
+   "end": 3078.85
+  },
+  {
+   "text": "So the max of 2 and 0 is 2, addition is 3.",
+   "start": 3078.85,
+   "end": 3083.62
+  },
+  {
+   "text": "The answer is 6.",
+   "start": 3083.62,
+   "end": 3085.44
+  },
+  {
+   "text": "OK, so then after having done that,",
+   "start": 3085.44,
+   "end": 3088.21
+  },
+  {
+   "text": "we run the backward propagation.",
+   "start": 3088.21,
+   "end": 3090.51
+  },
+  {
+   "text": "And yeah, so this procedure, it's",
+   "start": 3090.51,
+   "end": 3093.94
+  },
+  {
+   "text": "not actually special to neural networks, right?",
+   "start": 3093.94,
+   "end": 3096.2
+  },
+  {
+   "text": "You can use it for any piece of math",
+   "start": 3096.2,
+   "end": 3097.87
+  },
+  {
+   "text": "if you want to just run your math on PyTorch rather",
+   "start": 3097.87,
+   "end": 3101.29
+  },
+  {
+   "text": "than working it out in your head or with Mathematica.",
+   "start": 3101.29,
+   "end": 3105.58
+  },
+  {
+   "text": "OK, so now we work out backwards.",
+   "start": 3105.58,
+   "end": 3110.27
+  },
+  {
+   "text": "So we want to know the local gradient.",
+   "start": 3110.27,
+   "end": 3112.97
+  },
+  {
+   "text": "So da/dz is going to be 1--",
+   "start": 3112.97,
+   "end": 3118.3199999999997
+  },
+  {
+   "text": "sorry, I said that wrong.",
+   "start": 3118.32,
+   "end": 3119.56
+  },
+  {
+   "text": "Da/dx is going to be 1.",
+   "start": 3119.56,
+   "end": 3120.97
+  },
+  {
+   "text": "So a equals x plus y.",
+   "start": 3120.97,
+   "end": 3122.68
+  },
+  {
+   "text": "Da/dy equals 1.",
+   "start": 3122.68,
+   "end": 3125.1299999999997
+  },
+  {
+   "text": "For the max function, that's going",
+   "start": 3125.13,
+   "end": 3127.74
+  },
+  {
+   "text": "to depend on which of the two is larger",
+   "start": 3127.74,
+   "end": 3130.29
+  },
+  {
+   "text": "because it's going to have a slope of 1 for the one that's",
+   "start": 3130.29,
+   "end": 3134.67
+  },
+  {
+   "text": "the biggest and 0 for the one that's the smallest.",
+   "start": 3134.67,
+   "end": 3138.48
+  },
+  {
+   "text": "And then for the product, that's like what",
+   "start": 3138.48,
+   "end": 3141.87
+  },
+  {
+   "text": "we saw with vectors, that df/da is going to be b and df/db",
+   "start": 3141.87,
+   "end": 3147.24
+  },
+  {
+   "text": "is going to be a.",
+   "start": 3147.24,
+   "end": 3148.9799999999996
+  },
+  {
+   "text": "So those are all our local gradients.",
+   "start": 3148.98,
+   "end": 3151.81
+  },
+  {
+   "text": "And so then we can use those to calculate out the derivatives.",
+   "start": 3151.81,
+   "end": 3156.19
+  },
+  {
+   "text": "So df/df is 1.",
+   "start": 3156.19,
+   "end": 3158.97
+  },
+  {
+   "text": "We then multiply that by the two local gradients",
+   "start": 3158.97,
+   "end": 3165.5699999999997
+  },
+  {
+   "text": "that are calculated.",
+   "start": 3165.57,
+   "end": 3166.8940000000002
+  },
+  {
+   "text": "We want a and b, so that gives us",
+   "start": 3169.95,
+   "end": 3173.9399999999996
+  },
+  {
+   "text": "2 and 3, where you're swapping over the numbers.",
+   "start": 3173.94,
+   "end": 3178.44
+  },
+  {
+   "text": "Then for the max, that we're having the one that is biggest,",
+   "start": 3178.44,
+   "end": 3185.91
+  },
+  {
+   "text": "we're taking the upstream times 1, so it gets 3.",
+   "start": 3185.91,
+   "end": 3190.97
+  },
+  {
+   "text": "The other one gets 0.",
+   "start": 3190.97,
+   "end": 3192.6699999999996
+  },
+  {
+   "text": "And then for the plus, we're just sending the gradient down",
+   "start": 3192.67,
+   "end": 3196.38
+  },
+  {
+   "text": "in both directions, and so both of them come out as 2.",
+   "start": 3196.38,
+   "end": 3202.27
+  },
+  {
+   "text": "And so that gives us df/dx.",
+   "start": 3202.27,
+   "end": 3205.7599999999998
+  },
+  {
+   "text": "So the final function value is 2.",
+   "start": 3205.76,
+   "end": 3208.39
+  },
+  {
+   "text": "Df/dy, we're taking the 3 and adding the 2,",
+   "start": 3208.39,
+   "end": 3213.5299999999997
+  },
+  {
+   "text": "I'll mention that again in a minute, which gives us 5.",
+   "start": 3213.53,
+   "end": 3216.82
+  },
+  {
+   "text": "And then df/dz is 0.",
+   "start": 3216.82,
+   "end": 3221.38
+  },
+  {
+   "text": "And we should be able to, again, quickly",
+   "start": 3221.38,
+   "end": 3224.2
+  },
+  {
+   "text": "check that we've got this right.",
+   "start": 3224.2,
+   "end": 3226.0699999999997
+  },
+  {
+   "text": "So if we consider the slope around z",
+   "start": 3226.07,
+   "end": 3234.13
+  },
+  {
+   "text": "as you change z a little-- so z is 0.",
+   "start": 3234.13,
+   "end": 3237.35
+  },
+  {
+   "text": "If we make z 0.1, that makes absolutely no difference",
+   "start": 3237.35,
+   "end": 3242.47
+  },
+  {
+   "text": "to what the computed function value is.",
+   "start": 3242.47,
+   "end": 3245.0899999999997
+  },
+  {
+   "text": "So the gradient there is 0.",
+   "start": 3245.09,
+   "end": 3247.88
+  },
+  {
+   "text": "That's correct.",
+   "start": 3247.88,
+   "end": 3249.79
+  },
+  {
+   "text": "So if I-- up the top, if I change x a little bit,",
+   "start": 3249.79,
+   "end": 3255.07
+  },
+  {
+   "text": "if I change x to 1.1, then I'll be calculating 1.1 plus 2",
+   "start": 3255.07,
+   "end": 3262.61
+  },
+  {
+   "text": "is 3.1.",
+   "start": 3262.61,
+   "end": 3265.94
+  },
+  {
+   "text": "And then I'll be taking the max, which is 2,",
+   "start": 3265.94,
+   "end": 3270.75
+  },
+  {
+   "text": "and I'll be calculating 5.1.",
+   "start": 3270.75,
+   "end": 3274.97
+  },
+  {
+   "text": "And so-- right, I did that wrong.",
+   "start": 3274.97,
+   "end": 3280.02
+  },
+  {
+   "text": "Oh, times 2.",
+   "start": 3280.02,
+   "end": 3283.33
+  },
+  {
+   "text": "I didn't do the multiplication right.",
+   "start": 3283.33,
+   "end": 3286.225
+  },
+  {
+   "text": "I'm sorry.",
+   "start": 3286.225,
+   "end": 3287.3199999999997
+  },
+  {
+   "text": "Yeah, so we get the 3.1 that's multiplied",
+   "start": 3287.32,
+   "end": 3291.03
+  },
+  {
+   "text": "by 2, that gives us 6.2.",
+   "start": 3291.03,
+   "end": 3294.19
+  },
+  {
+   "text": "So a change of 0.1 in the x has moved things up by 0.2.",
+   "start": 3294.19,
+   "end": 3299.58
+  },
+  {
+   "text": "So that corresponds to the gradient being 2.",
+   "start": 3299.58,
+   "end": 3302.86
+  },
+  {
+   "text": "And so then the final case is, well, what if we change y to--",
+   "start": 3302.86,
+   "end": 3309.24
+  },
+  {
+   "text": "so y started off as 2 and made it 2.1.",
+   "start": 3309.24,
+   "end": 3314.47
+  },
+  {
+   "text": "Then we're going to get 2.1 multiplied by 1 is 2.1.",
+   "start": 3314.47,
+   "end": 3322.8799999999997
+  },
+  {
+   "text": "6.1-- or 6.5",
+   "start": 3322.88,
+   "end": 3324.95
+  },
+  {
+   "text": "Right.",
+   "start": 3324.95,
+   "end": 3325.5
+  },
+  {
+   "text": "And then we've got the 2.1 here.",
+   "start": 3325.5,
+   "end": 3330.05
+  },
+  {
+   "text": "Sorry, I keep doing this wrong.",
+   "start": 3330.05,
+   "end": 3331.8
+  },
+  {
+   "text": "2.1 plus 1 equals 3.1.",
+   "start": 3331.8,
+   "end": 3334.92
+  },
+  {
+   "text": "And then we've got 2.1 is the max.",
+   "start": 3334.92,
+   "end": 3336.84
+  },
+  {
+   "text": "So we've got 2.1 times 3.1, and that comes out to be 6.51.",
+   "start": 3336.84,
+   "end": 3345.96
+  },
+  {
+   "text": "So it's approximately gone up by--",
+   "start": 3345.96,
+   "end": 3348.42
+  },
+  {
+   "text": "so our 0.1 difference has gone up to approximately 0.5.",
+   "start": 3348.42,
+   "end": 3353.22
+  },
+  {
+   "text": "That's just an estimate.",
+   "start": 3353.22,
+   "end": 3354.9199999999996
+  },
+  {
+   "text": "And so that corresponds to the gradient being 5, right?",
+   "start": 3354.92,
+   "end": 3359.07
+  },
+  {
+   "text": "We get this five times multiplication of our changes.",
+   "start": 3359.07,
+   "end": 3363.65
+  },
+  {
+   "text": "OK, and so that illustrates the fact that the right thing to do",
+   "start": 3363.65,
+   "end": 3369.23
+  },
+  {
+   "text": "is when you have outward branches in your computation",
+   "start": 3369.23,
+   "end": 3374.21
+  },
+  {
+   "text": "graph, and you're running the back propagation,",
+   "start": 3374.21,
+   "end": 3379.05
+  },
+  {
+   "text": "that what you do is you sum the gradients, right?",
+   "start": 3379.05,
+   "end": 3384.32
+  },
+  {
+   "text": "So that for this case, we had y being the--",
+   "start": 3384.32,
+   "end": 3390.17
+  },
+  {
+   "text": "y is sort of going into these two different things",
+   "start": 3390.17,
+   "end": 3393.98
+  },
+  {
+   "text": "in our previous chart.",
+   "start": 3393.98,
+   "end": 3395.34
+  },
+  {
+   "text": "So once we've worked out the upstream gradients,",
+   "start": 3395.34,
+   "end": 3397.95
+  },
+  {
+   "text": "we sum them to get the total gradient.",
+   "start": 3397.95,
+   "end": 3401.0099999999998
+  },
+  {
+   "text": "And so that's what we did back here.",
+   "start": 3401.01,
+   "end": 3403.26
+  },
+  {
+   "text": "We had two outward things, and we",
+   "start": 3403.26,
+   "end": 3405.86
+  },
+  {
+   "text": "took these calculated upstream gradients and 2 and 3,",
+   "start": 3405.86,
+   "end": 3409.19
+  },
+  {
+   "text": "and we just summed them to get 5,",
+   "start": 3409.19,
+   "end": 3411.83
+  },
+  {
+   "text": "and that gave the right answer.",
+   "start": 3411.83,
+   "end": 3413.4249999999997
+  },
+  {
+   "text": "OK.",
+   "start": 3419.62,
+   "end": 3420.52
+  },
+  {
+   "text": "And so you can think about that for the just generally how--",
+   "start": 3420.52,
+   "end": 3427.33
+  },
+  {
+   "text": "the things to think about as gradients",
+   "start": 3427.33,
+   "end": 3430.21
+  },
+  {
+   "text": "move around in these pictures so that when",
+   "start": 3430.21,
+   "end": 3433.93
+  },
+  {
+   "text": "we have a plus operation, that plus just sort of distributes",
+   "start": 3433.93,
+   "end": 3440.74
+  },
+  {
+   "text": "gradients.",
+   "start": 3440.74,
+   "end": 3441.3799999999997
+  },
+  {
+   "text": "So the same gradient, that's the upstream gradient,",
+   "start": 3441.38,
+   "end": 3444.31
+  },
+  {
+   "text": "goes to each input.",
+   "start": 3444.31,
+   "end": 3446.89
+  },
+  {
+   "text": "When you have a max, it's kind of like a router of gradients.",
+   "start": 3446.89,
+   "end": 3451.1
+  },
+  {
+   "text": "So the max is going to send the gradient to one of the inputs",
+   "start": 3451.1,
+   "end": 3456.67
+  },
+  {
+   "text": "and send nothing at all to the other inputs.",
+   "start": 3456.67,
+   "end": 3460.09
+  },
+  {
+   "text": "And when you have a multiplication,",
+   "start": 3460.09,
+   "end": 3462.2
+  },
+  {
+   "text": "it's a little bit funky because you're",
+   "start": 3462.2,
+   "end": 3466.2549999999997
+  },
+  {
+   "text": "doing this sort of switching of the forward coefficients.",
+   "start": 3466.255,
+   "end": 3469.52
+  },
+  {
+   "text": "So you're taking the upstream gradient multiplied",
+   "start": 3469.52,
+   "end": 3472.63
+  },
+  {
+   "text": "by the opposite forward coefficient gives you",
+   "start": 3472.63,
+   "end": 3477.49
+  },
+  {
+   "text": "your downstream gradient.",
+   "start": 3477.49,
+   "end": 3481.47
+  },
+  {
+   "text": "OK.",
+   "start": 3481.47,
+   "end": 3482.45
+  },
+  {
+   "text": "So we have this systematic way of being able to forward pass",
+   "start": 3482.45,
+   "end": 3488.4399999999996
+  },
+  {
+   "text": "calculate the values of functions,",
+   "start": 3488.44,
+   "end": 3490.66
+  },
+  {
+   "text": "then run this backward to work out the gradients heading down",
+   "start": 3490.66,
+   "end": 3497.46
+  },
+  {
+   "text": "the network.",
+   "start": 3497.46,
+   "end": 3498.55
+  },
+  {
+   "text": "And so the main other thing of the back propagation algorithm",
+   "start": 3498.55,
+   "end": 3504.21
+  },
+  {
+   "text": "is just that we want to do this efficiently.",
+   "start": 3504.21,
+   "end": 3507.46
+  },
+  {
+   "text": "So the wrong way to do it would be",
+   "start": 3507.46,
+   "end": 3509.7
+  },
+  {
+   "text": "to say, well, gee, I want to calculate the ds/db,",
+   "start": 3509.7,
+   "end": 3512.85
+  },
+  {
+   "text": "ds/dW, ds/dx, ds/du, so let me start doing those one at a time,",
+   "start": 3512.85,
+   "end": 3519.91
+  },
+  {
+   "text": "and when I've done them all, I will stop,",
+   "start": 3519.91,
+   "end": 3522.21
+  },
+  {
+   "text": "because that means if you first calculate ds/db,",
+   "start": 3522.21,
+   "end": 3526.11
+  },
+  {
+   "text": "you do all of the part that's in blue.",
+   "start": 3526.11,
+   "end": 3529.59
+  },
+  {
+   "text": "But then if you went on to ds/dw,",
+   "start": 3529.59,
+   "end": 3534.51
+  },
+  {
+   "text": "you'd be calculating all the part in red.",
+   "start": 3534.51,
+   "end": 3537.54
+  },
+  {
+   "text": "And, well, just as we saw in the math part,",
+   "start": 3537.54,
+   "end": 3540.73
+  },
+  {
+   "text": "when we were doing it as math, these parts",
+   "start": 3540.73,
+   "end": 3544.6
+  },
+  {
+   "text": "are exactly the same.",
+   "start": 3544.6,
+   "end": 3546.23
+  },
+  {
+   "text": "You're doing exactly the same computations,",
+   "start": 3546.23,
+   "end": 3548.78
+  },
+  {
+   "text": "so you only want to do that part once and work out",
+   "start": 3548.78,
+   "end": 3553.81
+  },
+  {
+   "text": "this upstream gradient or error signal that",
+   "start": 3553.81,
+   "end": 3556.9
+  },
+  {
+   "text": "is being then calculated and is then being shared.",
+   "start": 3556.9,
+   "end": 3561.17
+  },
+  {
+   "text": "So the picture that we want to have",
+   "start": 3561.17,
+   "end": 3563.23
+  },
+  {
+   "text": "is you're doing together the shared part",
+   "start": 3563.23,
+   "end": 3567.01
+  },
+  {
+   "text": "and then you're only doing separately the little bits",
+   "start": 3567.01,
+   "end": 3570.88
+  },
+  {
+   "text": "that you need to do.",
+   "start": 3570.88,
+   "end": 3573.79
+  },
+  {
+   "text": "OK.",
+   "start": 3573.79,
+   "end": 3575.41
+  },
+  {
+   "text": "Boy, I seem to have been rushing through today,",
+   "start": 3575.41,
+   "end": 3577.5499999999997
+  },
+  {
+   "text": "and I'm going to actually end early, unless anyone",
+   "start": 3577.55,
+   "end": 3580.42
+  },
+  {
+   "text": "is going to slow me down.",
+   "start": 3580.42,
+   "end": 3581.9
+  },
+  {
+   "text": "But I do have just a few more slides to go through.",
+   "start": 3581.9,
+   "end": 3586.69
+  },
+  {
+   "text": "Yeah, so the generalization of this as an algorithm",
+   "start": 3586.69,
+   "end": 3592.21
+  },
+  {
+   "text": "is in the general case--",
+   "start": 3592.21,
+   "end": 3595.75
+  },
+  {
+   "text": "so we normally have these sort of neural network layers, which",
+   "start": 3595.75,
+   "end": 3601.78
+  },
+  {
+   "text": "you can represent as vectors and matrices.",
+   "start": 3601.78,
+   "end": 3605.02
+  },
+  {
+   "text": "And it's sort of nice and clean, and it",
+   "start": 3605.02,
+   "end": 3608.65
+  },
+  {
+   "text": "looks like doing that in calculus class.",
+   "start": 3608.65,
+   "end": 3612.89
+  },
+  {
+   "text": "I mean, strictly speaking, that isn't necessary.",
+   "start": 3612.89,
+   "end": 3616.1299999999997
+  },
+  {
+   "text": "So the algorithm for forward propagation",
+   "start": 3616.13,
+   "end": 3618.64
+  },
+  {
+   "text": "and backward propagation that I've",
+   "start": 3618.64,
+   "end": 3620.83
+  },
+  {
+   "text": "outlined that you can have it work in a completely",
+   "start": 3620.83,
+   "end": 3624.94
+  },
+  {
+   "text": "arbitrary computation graph, providing it's",
+   "start": 3624.94,
+   "end": 3627.94
+  },
+  {
+   "text": "a DAG that doesn't have cycles in it.",
+   "start": 3627.94,
+   "end": 3630.61
+  },
+  {
+   "text": "So the general algorithm is, well, you've",
+   "start": 3630.61,
+   "end": 3634.28
+  },
+  {
+   "text": "got a whole bunch of variables that depend on other variables.",
+   "start": 3634.28,
+   "end": 3638.82
+  },
+  {
+   "text": "There's some way in which we can sort them",
+   "start": 3638.82,
+   "end": 3642.38
+  },
+  {
+   "text": "so that each variable only depends",
+   "start": 3642.38,
+   "end": 3644.87
+  },
+  {
+   "text": "on variables to the left of it.",
+   "start": 3644.87,
+   "end": 3646.83
+  },
+  {
+   "text": "So that's referred to as a topological sort of the outputs.",
+   "start": 3646.83,
+   "end": 3651.0
+  },
+  {
+   "text": "And so that means there's a way we can do a forward pass, where",
+   "start": 3651.0,
+   "end": 3655.76
+  },
+  {
+   "text": "we're calculating variables in terms of 1's that have already",
+   "start": 3655.76,
+   "end": 3660.98
+  },
+  {
+   "text": "been calculated.",
+   "start": 3660.98,
+   "end": 3662.16
+  },
+  {
+   "text": "But if we want to have some extra wonky arcs, so it's not",
+   "start": 3662.16,
+   "end": 3665.6299999999997
+  },
+  {
+   "text": "nice matrix multiplies or anything,",
+   "start": 3665.63,
+   "end": 3668.46
+  },
+  {
+   "text": "we're totally allowed to do that.",
+   "start": 3668.46,
+   "end": 3670.89
+  },
+  {
+   "text": "Or we can have things not fully connected, right?",
+   "start": 3670.89,
+   "end": 3673.37
+  },
+  {
+   "text": "So there's no connections across here.",
+   "start": 3673.37,
+   "end": 3676.19
+  },
+  {
+   "text": "We can have an arbitrary computation graph.",
+   "start": 3676.19,
+   "end": 3679.65
+  },
+  {
+   "text": "And so that gives us our forward propagation.",
+   "start": 3679.65,
+   "end": 3682.77
+  },
+  {
+   "text": "And then once we've done the forward propagation,",
+   "start": 3682.77,
+   "end": 3686.19
+  },
+  {
+   "text": "we can initialize the output gradient as 1,",
+   "start": 3686.19,
+   "end": 3691.41
+  },
+  {
+   "text": "and then we're going to visit the nodes in reverse order.",
+   "start": 3691.41,
+   "end": 3696.8399999999997
+  },
+  {
+   "text": "And for each node, we're going to compute a gradient",
+   "start": 3696.84,
+   "end": 3701.3
+  },
+  {
+   "text": "by using the upstream gradient and the local gradient",
+   "start": 3701.3,
+   "end": 3704.75
+  },
+  {
+   "text": "to compute the downstream gradient.",
+   "start": 3704.75,
+   "end": 3706.89
+  },
+  {
+   "text": "And so then we can head back down the computation graph",
+   "start": 3706.89,
+   "end": 3710.2999999999997
+  },
+  {
+   "text": "and work out all of the downstream gradients.",
+   "start": 3710.3,
+   "end": 3714.63
+  },
+  {
+   "text": "And so the crucial thing to notice",
+   "start": 3714.63,
+   "end": 3717.11
+  },
+  {
+   "text": "is that if you do it correctly, that working out the gradients",
+   "start": 3717.11,
+   "end": 3726.98
+  },
+  {
+   "text": "has the same Big O complexity as working out",
+   "start": 3726.98,
+   "end": 3731.33
+  },
+  {
+   "text": "the forward calculation.",
+   "start": 3731.33,
+   "end": 3733.47
+  },
+  {
+   "text": "So that if you're doing more--",
+   "start": 3733.47,
+   "end": 3737.06
+  },
+  {
+   "text": "in terms of Big O terms, you might have different functions,",
+   "start": 3737.06,
+   "end": 3740.24
+  },
+  {
+   "text": "depending on what the derivatives are.",
+   "start": 3740.24,
+   "end": 3742.08
+  },
+  {
+   "text": "But in big O terms, if you're doing more work",
+   "start": 3742.08,
+   "end": 3745.22
+  },
+  {
+   "text": "in the backward pass than you're doing in the forward pass,",
+   "start": 3745.22,
+   "end": 3748.23
+  },
+  {
+   "text": "that means that you're somehow failing",
+   "start": 3748.23,
+   "end": 3750.74
+  },
+  {
+   "text": "to do this efficient computation and that you're",
+   "start": 3750.74,
+   "end": 3755.3399999999997
+  },
+  {
+   "text": "recomputing some of your work.",
+   "start": 3755.34,
+   "end": 3758.56
+  },
+  {
+   "text": "OK, so because we have such a good algorithm here,",
+   "start": 3758.56,
+   "end": 3763.88
+  },
+  {
+   "text": "you should be able to just work out the backward pass",
+   "start": 3763.88,
+   "end": 3768.16
+  },
+  {
+   "text": "automatically, and that gets referred to as automatic",
+   "start": 3768.16,
+   "end": 3771.7599999999998
+  },
+  {
+   "text": "differentiation.",
+   "start": 3771.76,
+   "end": 3773.09
+  },
+  {
+   "text": "So if you had the symbolic form of what you're calculating",
+   "start": 3773.09,
+   "end": 3780.1
+  },
+  {
+   "text": "with your forward pass, you should just",
+   "start": 3780.1,
+   "end": 3783.67
+  },
+  {
+   "text": "be able to say, yo, computer, can you work out",
+   "start": 3783.67,
+   "end": 3787.69
+  },
+  {
+   "text": "the backward pass for me?",
+   "start": 3787.69,
+   "end": 3789.56
+  },
+  {
+   "text": "And kind of mathematical like, it",
+   "start": 3789.56,
+   "end": 3792.7599999999998
+  },
+  {
+   "text": "could look at the symbolic form of all of your functions,",
+   "start": 3792.76,
+   "end": 3796.69
+  },
+  {
+   "text": "work out their derivatives, and do the entire thing for you.",
+   "start": 3796.69,
+   "end": 3803.08
+  },
+  {
+   "text": "So early on, there was a pioneering deep learning",
+   "start": 3803.08,
+   "end": 3808.42
+  },
+  {
+   "text": "framework, Theano, principally from the University",
+   "start": 3808.42,
+   "end": 3812.59
+  },
+  {
+   "text": "of Montreal, which attempted to do precisely that.",
+   "start": 3812.59,
+   "end": 3816.835
+  },
+  {
+   "text": "That you had the entire forward pass computation started",
+   "start": 3816.835,
+   "end": 3820.85
+  },
+  {
+   "text": "in symbolic form, and it just did the entire thing for you",
+   "start": 3820.85,
+   "end": 3825.3199999999997
+  },
+  {
+   "text": "and worked out the backward pass automatically.",
+   "start": 3825.32,
+   "end": 3830.57
+  },
+  {
+   "text": "But somehow, that proved to be too heavyweight,",
+   "start": 3830.57,
+   "end": 3837.05
+  },
+  {
+   "text": "or hard to deal with different things,",
+   "start": 3837.05,
+   "end": 3840.48
+  },
+  {
+   "text": "or people just like to write their own Python",
+   "start": 3840.48,
+   "end": 3843.2
+  },
+  {
+   "text": "or whatever it is.",
+   "start": 3843.2,
+   "end": 3845.0899999999997
+  },
+  {
+   "text": "So that idea did not fully succeed.",
+   "start": 3845.09,
+   "end": 3848.73
+  },
+  {
+   "text": "And so what, in practice, all of the current main frameworks",
+   "start": 3848.73,
+   "end": 3853.7
+  },
+  {
+   "text": "have fallen back on is something that's actually",
+   "start": 3853.7,
+   "end": 3857.45
+  },
+  {
+   "text": "less automated than that.",
+   "start": 3857.45,
+   "end": 3859.62
+  },
+  {
+   "text": "So it's sort of like we've gone backwards in time,",
+   "start": 3859.62,
+   "end": 3861.99
+  },
+  {
+   "text": "but the software has gotten a lot better, really.",
+   "start": 3861.99,
+   "end": 3864.12
+  },
+  {
+   "text": "It's a lot stabler and faster.",
+   "start": 3864.12,
+   "end": 3866.93
+  },
+  {
+   "text": "So all of the modern deep learning frameworks",
+   "start": 3866.93,
+   "end": 3871.0829999999996
+  },
+  {
+   "text": "say, look, I will manage the computation graph for you,",
+   "start": 3871.083,
+   "end": 3875.63
+  },
+  {
+   "text": "and I can run the forward propagation",
+   "start": 3875.63,
+   "end": 3877.79
+  },
+  {
+   "text": "pass and the backward propagation pass,",
+   "start": 3877.79,
+   "end": 3880.41
+  },
+  {
+   "text": "but you're going to have to work out the local derivatives",
+   "start": 3880.41,
+   "end": 3884.18
+  },
+  {
+   "text": "yourself.",
+   "start": 3884.18,
+   "end": 3885.39
+  },
+  {
+   "text": "So if you're putting in a layer or putting in a function,",
+   "start": 3885.39,
+   "end": 3893.42
+  },
+  {
+   "text": "like an activation function, in a neural network, your class,",
+   "start": 3893.42,
+   "end": 3899.37
+  },
+  {
+   "text": "your Python class that represents that,",
+   "start": 3899.37,
+   "end": 3901.8599999999997
+  },
+  {
+   "text": "you're going to have to tell me what the forward computation is",
+   "start": 3901.86,
+   "end": 3906.92
+  },
+  {
+   "text": "and what the local gradient is.",
+   "start": 3906.92,
+   "end": 3909.81
+  },
+  {
+   "text": "And I'm just going to call your local gradient",
+   "start": 3909.81,
+   "end": 3912.35
+  },
+  {
+   "text": "and assume it's correct.",
+   "start": 3912.35,
+   "end": 3914.21
+  },
+  {
+   "text": "So there's a bit more that has to be done manually.",
+   "start": 3914.21,
+   "end": 3917.79
+  },
+  {
+   "text": "So the part that's automated then is that when--",
+   "start": 3917.79,
+   "end": 3925.39
+  },
+  {
+   "text": "not precisely this code, obviously,",
+   "start": 3925.39,
+   "end": 3927.87
+  },
+  {
+   "text": "but roughly inside the deep learning software,",
+   "start": 3927.87,
+   "end": 3932.48
+  },
+  {
+   "text": "it's computing with a computation graph,",
+   "start": 3932.48,
+   "end": 3935.81
+  },
+  {
+   "text": "and it's got a forward and a backward,",
+   "start": 3935.81,
+   "end": 3937.98
+  },
+  {
+   "text": "and it's doing what I presented on the pictures before.",
+   "start": 3937.98,
+   "end": 3940.8
+  },
+  {
+   "text": "So for the forward pass, it's topologically",
+   "start": 3940.8,
+   "end": 3945.83
+  },
+  {
+   "text": "sorting all the nodes of the graph",
+   "start": 3945.83,
+   "end": 3948.71
+  },
+  {
+   "text": "and then it's going through them.",
+   "start": 3948.71,
+   "end": 3950.85
+  },
+  {
+   "text": "And for each node in the graph, it's",
+   "start": 3950.85,
+   "end": 3953.27
+  },
+  {
+   "text": "calling its forward function, which",
+   "start": 3953.27,
+   "end": 3955.88
+  },
+  {
+   "text": "will be able to compute its local value in terms",
+   "start": 3955.88,
+   "end": 3960.08
+  },
+  {
+   "text": "of its inputs, which have already",
+   "start": 3960.08,
+   "end": 3961.8199999999997
+  },
+  {
+   "text": "been calculated because it's topologically sorted.",
+   "start": 3961.82,
+   "end": 3964.85
+  },
+  {
+   "text": "And then it's running the backward pass.",
+   "start": 3964.85,
+   "end": 3968.18
+  },
+  {
+   "text": "And in the backward pass, you're reversing your topological sort",
+   "start": 3968.18,
+   "end": 3972.23
+  },
+  {
+   "text": "and then you're working out the gradient, which",
+   "start": 3972.23,
+   "end": 3976.97
+  },
+  {
+   "text": "is going to be the multiplication",
+   "start": 3976.97,
+   "end": 3978.47
+  },
+  {
+   "text": "of the upstream error signal times your local gradient.",
+   "start": 3978.47,
+   "end": 3982.41
+  },
+  {
+   "text": "And so what a human being has to implement",
+   "start": 3982.41,
+   "end": 3986.72
+  },
+  {
+   "text": "is that for anything, whether it's a single gate,",
+   "start": 3986.72,
+   "end": 3990.5099999999998
+  },
+  {
+   "text": "here's a multiply gate, or a neural network layer,",
+   "start": 3990.51,
+   "end": 3994.11
+  },
+  {
+   "text": "you have to implement a forward pass and a backward pass.",
+   "start": 3994.11,
+   "end": 3998.61
+  },
+  {
+   "text": "So here, for my baby example, since we're just",
+   "start": 3998.61,
+   "end": 4001.51
+  },
+  {
+   "text": "doing multiplication, my forward pass",
+   "start": 4001.51,
+   "end": 4004.57
+  },
+  {
+   "text": "is that I just multiply the two numbers and return it.",
+   "start": 4004.57,
+   "end": 4009.17
+  },
+  {
+   "text": "So I'm specifying that for the local node.",
+   "start": 4009.17,
+   "end": 4012.29
+  },
+  {
+   "text": "And then the other part is that I have",
+   "start": 4012.29,
+   "end": 4015.19
+  },
+  {
+   "text": "to work out those gradients.",
+   "start": 4015.19,
+   "end": 4018.25
+  },
+  {
+   "text": "And well, we sort of know how to do",
+   "start": 4018.25,
+   "end": 4020.44
+  },
+  {
+   "text": "that because that's the examples that we've been doing here.",
+   "start": 4020.44,
+   "end": 4023.98
+  },
+  {
+   "text": "But notice that there's sort of a trick, right?",
+   "start": 4023.98,
+   "end": 4026.605
+  },
+  {
+   "text": "For what I've got now, you kind of",
+   "start": 4026.605,
+   "end": 4029.14
+  },
+  {
+   "text": "can't write down what the gradients",
+   "start": 4029.14,
+   "end": 4033.52
+  },
+  {
+   "text": "are because what these--",
+   "start": 4033.52,
+   "end": 4036.79
+  },
+  {
+   "text": "because backward is just taking, as an input,",
+   "start": 4036.79,
+   "end": 4040.06
+  },
+  {
+   "text": "the upstream gradient.",
+   "start": 4040.06,
+   "end": 4041.62
+  },
+  {
+   "text": "And you can't work out what the downstream gradients are going",
+   "start": 4041.62,
+   "end": 4046.0299999999997
+  },
+  {
+   "text": "to be, unless you know what function values",
+   "start": 4046.03,
+   "end": 4049.87
+  },
+  {
+   "text": "you're calculating it at.",
+   "start": 4049.87,
+   "end": 4051.79
+  },
+  {
+   "text": "So the standard trick that all--",
+   "start": 4051.79,
+   "end": 4054.48
+  },
+  {
+   "text": "which is how everyone writes this code,",
+   "start": 4054.48,
+   "end": 4056.74
+  },
+  {
+   "text": "is you're relying on the fact that the forward is being",
+   "start": 4056.74,
+   "end": 4060.0499999999997
+  },
+  {
+   "text": "calculated before the backward, and so your forward method",
+   "start": 4060.05,
+   "end": 4065.12
+  },
+  {
+   "text": "shoves into some local variables of the class what",
+   "start": 4065.12,
+   "end": 4069.62
+  },
+  {
+   "text": "the values of the inputs are, and then you",
+   "start": 4069.62,
+   "end": 4072.35
+  },
+  {
+   "text": "have them available.",
+   "start": 4072.35,
+   "end": 4074.17
+  },
+  {
+   "text": "So when you get to the backward pass,",
+   "start": 4074.17,
+   "end": 4076.77
+  },
+  {
+   "text": "you can do what we did before, that the dx is going",
+   "start": 4076.77,
+   "end": 4082.46
+  },
+  {
+   "text": "to be the upstream error signal times the opposite input,",
+   "start": 4082.46,
+   "end": 4088.49
+  },
+  {
+   "text": "and similarly for dy, and that's going to give us the answer.",
+   "start": 4088.49,
+   "end": 4093.4799999999996
+  },
+  {
+   "text": "OK, just two last things, then, to mention.",
+   "start": 4093.48,
+   "end": 4098.59
+  },
+  {
+   "text": "Yeah, so doing this, you need to write--",
+   "start": 4098.59,
+   "end": 4105.135
+  },
+  {
+   "text": "you need to get the math right for what's",
+   "start": 4105.135,
+   "end": 4107.97
+  },
+  {
+   "text": "the derivative of your function so you get",
+   "start": 4107.97,
+   "end": 4111.21
+  },
+  {
+   "text": "the right backward calculation.",
+   "start": 4111.21,
+   "end": 4114.04
+  },
+  {
+   "text": "So the standard way to check that you've",
+   "start": 4114.04,
+   "end": 4116.79
+  },
+  {
+   "text": "got the right backward calculation",
+   "start": 4116.79,
+   "end": 4119.34
+  },
+  {
+   "text": "is to do manual gradient checking with numeric gradients.",
+   "start": 4119.34,
+   "end": 4125.319
+  },
+  {
+   "text": "So the way you do that is you--",
+   "start": 4125.319,
+   "end": 4130.5
+  },
+  {
+   "text": "like for the couple of examples I",
+   "start": 4130.5,
+   "end": 4132.39
+  },
+  {
+   "text": "did when I said, let's check it by going from 1 to 1.1,",
+   "start": 4132.39,
+   "end": 4137.83
+  },
+  {
+   "text": "what should the slope be approximately?",
+   "start": 4137.83,
+   "end": 4140.14
+  },
+  {
+   "text": "We're going to do that in an automated way.",
+   "start": 4140.14,
+   "end": 4142.81
+  },
+  {
+   "text": "And so we're going to say at the value",
+   "start": 4142.81,
+   "end": 4144.569
+  },
+  {
+   "text": "x, let's estimate what the gradient should be.",
+   "start": 4144.569,
+   "end": 4148.39
+  },
+  {
+   "text": "And the way to do that is to pick a small h.",
+   "start": 4148.39,
+   "end": 4152.62
+  },
+  {
+   "text": "There isn't a magical number because it",
+   "start": 4152.62,
+   "end": 4154.54
+  },
+  {
+   "text": "depends on the function.",
+   "start": 4154.54,
+   "end": 4155.66
+  },
+  {
+   "text": "But typically, for neural networks, around 10",
+   "start": 4155.66,
+   "end": 4158.1089999999995
+  },
+  {
+   "text": "to the minus 4 is good.",
+   "start": 4158.109,
+   "end": 4160.81
+  },
+  {
+   "text": "A small h, and work out the function value,",
+   "start": 4160.81,
+   "end": 4164.38
+  },
+  {
+   "text": "either forward pass at x plus h and x minus h divided",
+   "start": 4164.38,
+   "end": 4169.96
+  },
+  {
+   "text": "by the run, which is 2h, and that should give you an estimate",
+   "start": 4169.96,
+   "end": 4175.45
+  },
+  {
+   "text": "of the slope, what the backward pass is calculating.",
+   "start": 4175.45,
+   "end": 4179.479
+  },
+  {
+   "text": "And you want those two numbers to be approximately equal,",
+   "start": 4179.479,
+   "end": 4183.989
+  },
+  {
+   "text": "within some 10 to the minus 2 of each other,",
+   "start": 4183.989,
+   "end": 4186.978999999999
+  },
+  {
+   "text": "and then probably, you're calculating the gradient right.",
+   "start": 4186.979,
+   "end": 4189.89
+  },
+  {
+   "text": "And if they aren't equal, that you probably",
+   "start": 4189.89,
+   "end": 4196.57
+  },
+  {
+   "text": "have made a mistake.",
+   "start": 4196.57,
+   "end": 4198.34
+  },
+  {
+   "text": "Yeah, so note that this formula--",
+   "start": 4198.34,
+   "end": 4201.19
+  },
+  {
+   "text": "for the version I did for my examples,",
+   "start": 4201.19,
+   "end": 4204.29
+  },
+  {
+   "text": "I just compared to x with x plus h.",
+   "start": 4204.29,
+   "end": 4209.3
+  },
+  {
+   "text": "I did a one-sided estimate, which is normally what",
+   "start": 4209.3,
+   "end": 4212.41
+  },
+  {
+   "text": "you get taught in a math class.",
+   "start": 4212.41,
+   "end": 4214.349999999999
+  },
+  {
+   "text": "If you're doing this to check your gradients numerically,",
+   "start": 4214.35,
+   "end": 4218.87
+  },
+  {
+   "text": "you're far, far better off doing this two-sided estimate",
+   "start": 4218.87,
+   "end": 4222.28
+  },
+  {
+   "text": "because it's much more accurate and stable",
+   "start": 4222.28,
+   "end": 4224.41
+  },
+  {
+   "text": "when you're doing it equally around both sides of your h.",
+   "start": 4224.41,
+   "end": 4229.09
+  },
+  {
+   "text": "Yeah, so this looks easy to do.",
+   "start": 4229.09,
+   "end": 4233.02
+  },
+  {
+   "text": "If this was just so good, why doesn't everyone",
+   "start": 4233.02,
+   "end": 4236.92
+  },
+  {
+   "text": "do this all the time and forget about calculus?",
+   "start": 4236.92,
+   "end": 4240.475
+  },
+  {
+   "text": "The reason you don't want to do this is that doing this",
+   "start": 4240.475,
+   "end": 4244.87
+  },
+  {
+   "text": "is incredibly slow, right?",
+   "start": 4244.87,
+   "end": 4247.01
+  },
+  {
+   "text": "Because you have to repeat this computation for every parameter",
+   "start": 4247.01,
+   "end": 4251.14
+  },
+  {
+   "text": "of your model, that you're not getting the speed-ups",
+   "start": 4251.14,
+   "end": 4255.16
+  },
+  {
+   "text": "you're getting from the back propagation algorithm.",
+   "start": 4255.16,
+   "end": 4259.34
+  },
+  {
+   "text": "But it's useful for checking your implementation is correct.",
+   "start": 4259.34,
+   "end": 4262.46
+  },
+  {
+   "text": "In the old days before frameworks like PyTorch,",
+   "start": 4262.46,
+   "end": 4267.07
+  },
+  {
+   "text": "we used to write everything by hand,",
+   "start": 4267.07,
+   "end": 4269.0199999999995
+  },
+  {
+   "text": "and people often got things wrong.",
+   "start": 4269.02,
+   "end": 4271.45
+  },
+  {
+   "text": "But nowadays, it's less needed, but it's",
+   "start": 4271.45,
+   "end": 4274.389999999999
+  },
+  {
+   "text": "good to check that if you've implemented",
+   "start": 4274.39,
+   "end": 4276.19
+  },
+  {
+   "text": "your own new layer that it's doing the right thing.",
+   "start": 4276.19,
+   "end": 4280.15
+  },
+  {
+   "text": "OK.",
+   "start": 4280.15,
+   "end": 4281.5599999999995
+  },
+  {
+   "text": "Yeah, so that's everything that we",
+   "start": 4281.56,
+   "end": 4283.6
+  },
+  {
+   "text": "need to know about neural nets.",
+   "start": 4283.6,
+   "end": 4285.26
+  },
+  {
+   "text": "Back propagation is the chain rule applied efficiently.",
+   "start": 4285.26,
+   "end": 4289.22
+  },
+  {
+   "text": "Forward pass is just function application.",
+   "start": 4289.22,
+   "end": 4292.39
+  },
+  {
+   "text": "Backward pass is chain rule applied inefficiently.",
+   "start": 4292.39,
+   "end": 4297.34
+  },
+  {
+   "text": "So we're going to inflict pain on our students",
+   "start": 4297.34,
+   "end": 4303.19
+  },
+  {
+   "text": "by making them do some math and calculate some of these things",
+   "start": 4303.19,
+   "end": 4307.2699999999995
+  },
+  {
+   "text": "and do the homework.",
+   "start": 4307.27,
+   "end": 4309.56
+  },
+  {
+   "text": "And I know that'll be harder for some of you than others.",
+   "start": 4309.56,
+   "end": 4312.860000000001
+  },
+  {
+   "text": "In some sense, you don't actually",
+   "start": 4316.06,
+   "end": 4317.95
+  },
+  {
+   "text": "need to know how to do this.",
+   "start": 4317.95,
+   "end": 4319.34
+  },
+  {
+   "text": "The beauty of these modern deep learning frameworks",
+   "start": 4319.34,
+   "end": 4321.58
+  },
+  {
+   "text": "is they'll do it all for you.",
+   "start": 4321.58,
+   "end": 4322.97
+  },
+  {
+   "text": "They predefine common layer types,",
+   "start": 4322.97,
+   "end": 4325.54
+  },
+  {
+   "text": "and you can just plug them together like pieces of LEGO,",
+   "start": 4325.54,
+   "end": 4328.42
+  },
+  {
+   "text": "and they'll be computed right.",
+   "start": 4328.42,
+   "end": 4330.17
+  },
+  {
+   "text": "And this is precisely the reason that high school students",
+   "start": 4330.17,
+   "end": 4333.64
+  },
+  {
+   "text": "across the country and the world can now do deep learning",
+   "start": 4333.64,
+   "end": 4336.76
+  },
+  {
+   "text": "projects for their science fairs because you don't actually have",
+   "start": 4336.76,
+   "end": 4340.39
+  },
+  {
+   "text": "to understand any of this math.",
+   "start": 4340.39,
+   "end": 4342.49
+  },
+  {
+   "text": "You can just use what's given to you.",
+   "start": 4342.49,
+   "end": 4344.889999999999
+  },
+  {
+   "text": "But we want to hope that you actually do understand something",
+   "start": 4344.89,
+   "end": 4351.49
+  },
+  {
+   "text": "about what's going on under the hood",
+   "start": 4351.49,
+   "end": 4354.07
+  },
+  {
+   "text": "and how neural networks work, so, therefore, we",
+   "start": 4354.07,
+   "end": 4356.83
+  },
+  {
+   "text": "make you suffer a little bit.",
+   "start": 4356.83,
+   "end": 4358.5199999999995
+  },
+  {
+   "text": "And, of course, if you're wanting",
+   "start": 4358.52,
+   "end": 4362.08
+  },
+  {
+   "text": "to look at and understand more complex things,",
+   "start": 4362.08,
+   "end": 4366.23
+  },
+  {
+   "text": "you need to have some sense of what's going on.",
+   "start": 4366.23,
+   "end": 4368.57
+  },
+  {
+   "text": "So later on, when we get on to recurrent neural networks,",
+   "start": 4368.57,
+   "end": 4371.389999999999
+  },
+  {
+   "text": "we'll talk a bit about things like exploding and vanishing",
+   "start": 4371.39,
+   "end": 4375.04
+  },
+  {
+   "text": "gradients.",
+   "start": 4375.04,
+   "end": 4375.8
+  },
+  {
+   "text": "And if you want to have some understanding about,",
+   "start": 4375.8,
+   "end": 4377.99
+  },
+  {
+   "text": "well, why things aren't working and things are going wrong,",
+   "start": 4377.99,
+   "end": 4381.429999999999
+  },
+  {
+   "text": "then you want to know what it's actually",
+   "start": 4381.43,
+   "end": 4384.01
+  },
+  {
+   "text": "calculating rather than just thinking",
+   "start": 4384.01,
+   "end": 4385.72
+  },
+  {
+   "text": "it's all a black box magic.",
+   "start": 4385.72,
+   "end": 4387.86
+  },
+  {
+   "text": "And so that's why we hope to have taught something",
+   "start": 4387.86,
+   "end": 4391.0
+  },
+  {
+   "text": "about that.",
+   "start": 4391.0,
+   "end": 4392.2
+  },
+  {
+   "text": "OK, I think I'm done if the audience is sufficiently",
+   "start": 4392.2,
+   "end": 4395.86
+  },
+  {
+   "text": "stunned.",
+   "start": 4395.86,
+   "end": 4396.91
+  },
+  {
+   "text": "And we can stop for today.",
+   "start": 4396.91,
+   "end": 4399.13
+  },
+  {
+   "text": "OK, thank you.",
+   "start": 4399.13,
+   "end": 4401.55
+  }
+ ]
+}

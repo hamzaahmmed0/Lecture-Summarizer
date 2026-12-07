@@ -187,9 +187,10 @@ tests/
 Keep this section current; it is the quickest way to pick the project back up.
 
 **Handover (read first).** Two people work on this repo from different computers (Hamza and
-Fareesa), each possibly with Claude Code. Current state: milestones 1–4 are done and pushed;
-**milestone 5 is next**; the lecture test set has only the dev lecture so far. Before
-starting any work: `git pull`, run `pytest` (expect 64 passed), and read this section.
+Fareesa), each possibly with Claude Code. Current state: milestones 1–5 are done and pushed;
+**milestone 6 is next** (fine-tuned DistilBERT, plan below). Lecture set: 1 dev lecture
+(MIT) + 3 test lectures (Stanford CS224N), all with draft annotations. Before starting any
+work: `git pull`, run `pytest` (expect 75 passed), and read this section.
 Setup steps and the git routine for a new computer are in README "Start here". Tell the
 other person which milestone you are taking so you don't both edit the same files.
 
@@ -216,9 +217,40 @@ other person which milestone you are taking so you don't both edit the same file
   Dev lecture mit6006_l1 (25 Qs): EM 76.0, F1 81.4, NoAns 100, recall@5 90, ts≤15s 81.2;
   TextRank R1 36.2 vs Lead 13.6 (Lead collapses on lectures: they open with admin).
 
-**Next:** M5 variants (TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison).
-**Waiting on the students:** 5–10 test lectures annotated with `eval.prepare`; review the
-draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs review).
+- M5 Variants: `summarize/centroid.py` (TF-IDF centroid), `summarize/lexrank.py` (binary
+  graph, cosine > 0.1 as in Erkan & Radev 2004, PageRank), `retrieve/tfidf.py` (TF-IDF cosine
+  over the same spaCy-normalized tokens as BM25, so only the scoring differs). `eval.run`
+  compares any methods on the same data (`--summarizers`, `--retrievers`, default all
+  summarizers + config retriever) and reports recall@1/3/5/10. Added the test set:
+  Stanford CS224N 2024 lectures 1–3 (`cs224n_l1..3`, manual captions, 26 Qs each, 5
+  unanswerable, draft annotations written from the transcript before running the system) and
+  `data/lectures/splits.json` (dev = mit6006_l1, test = cs224n_*; `eval.run --split test` is
+  the default). Results (results/20261207_185303 test, _184844 CNN/DM, _184107 dev):
+  CNN/DM 1k R1/R2/RLsum: Lead 39.8/17.2/36.2, TextRank 37.7/15.4/34.0, centroid
+  37.6/15.4/34.1, LexRank 35.9/13.4/32.3.
+  Test lectures (n=3): centroid 41.8/11.0/38.0, TextRank 41.7/10.5/37.5, LexRank
+  37.9/8.2/34.3, Lead 25.1/3.1/23.2.
+  Test QA (78 Qs): BM25 and TF-IDF both EM 67.9, F1 72.2, NoAns 86.7, ts≤15s 88.0;
+  recall@1/3/5/10 BM25 79.4/93.7/95.2/96.8, TF-IDF 81.0/92.1/93.7/96.8.
+  Outcomes (BM25): 53 correct, 10 false no-answer, 10 reader errors, 3 retrieval misses,
+  2 false answers. Dev lecture: BM25 EM 76.0/F1 81.4 vs TF-IDF 72.0/77.4.
+
+**Next: M6 fine-tuned DistilBERT.** Plan:
+1. `notebooks/finetune_distilbert_squad2.ipynb` for Colab/Kaggle GPU: `distilbert-base-uncased`
+   on SQuAD 2.0 (`rajpurkar/squad_v2`), HF `Trainer`, lr 3e-5, 2 epochs (3 if time), batch 16,
+   max_len 384, stride 128, seed 42, standard SQuAD v2 preprocessing (map answer char spans
+   to token positions; unanswerable → CLS index 0). Evaluate on SQuAD v2 dev inside the
+   notebook too. Save with `trainer.save_model` + tokenizer; push to the HF Hub (e.g.
+   `<username>/distilbert-base-uncased-squad2`) or download to `models/` (gitignored).
+2. Our `qa.py` already works with any `AutoModelForQuestionAnswering`, so plug in by setting
+   `qa.model` in a new `configs/distilbert.yaml` (copy of default). Check DistilBERT has no
+   `token_type_ids` (qa.py must not pass them; verify).
+3. Compare: `python -m eval.run --config configs/distilbert.yaml --squad 500` and the lecture
+   test set, vs the RoBERTa runs above (same seed 13 sample). Also report CPU seconds per
+   question (DistilBERT should be ~2× faster). Update README results + this log, commit, push.
+**Waiting on the students:** review the draft annotations of all 4 lectures against the
+videos (add acceptable answer variants, decided from the transcript, not from predictions);
+annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.json`.
 
 **Environment notes**
 - Hamza's laptop: Windows, 7.8 GB RAM. Don't keep the Gradio app running during heavy jobs;
@@ -234,6 +266,15 @@ draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs revie
 - Lucene IDF for BM25 (see Retrieval notes above).
 - Gradio debug panel is a Markdown table (Gradio 6 Dataframe failed on mixed-type rows).
 - Gradio analytics disabled (`GRADIO_ANALYTICS_ENABLED=False`).
+- Defaults stay TextRank + BM25 after M5: TextRank ≈ centroid (within 0.5 ROUGE, n=3), and
+  BM25 ties TF-IDF on EM/F1 with slightly better recall@3/5 and a better dev score.
+- TextRank ≈ TF-IDF centroid is expected, not a bug: on a fully connected cosine graph
+  PageRank ~ weighted degree = sum of cosines = n · (sentence · mean vector), i.e. centroid
+  similarity. They picked identical sentences on the dev lecture. LexRank's 0.1 threshold
+  breaks the equivalence (and scores lower here).
+- Dev/test split in `splits.json` so threshold calibration (M7) never sees test lectures.
+- Recall curve @1/3/5/10: recall@5 95% vs @10 97% → raising top_k would barely help;
+  the reader is the bottleneck.
 
 **Known issues / error-analysis material**
 - "What is a peak?" → "14": retrieval found the definition chunk, reader preferred an example
@@ -245,6 +286,15 @@ draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs revie
   (e.g. reader found "13 seconds" but P(null)=0.75 → threshold calibration), 2 retrieval
   misses (generic question words like "complexity"/"algorithm" are everywhere in the
   lecture), 1 reader error (extra words "this is about ..." → EM 0, F1 high).
+- Test-lecture QA errors (results/errors/20261207_185303_lectures.jsonl): the main story for
+  the report. 10 false no-answer (e.g. "Australia is to beer as France is to?" → champagne
+  was retrieved but P(null) won; the analogy demo is spoken dialogue), 10 reader errors of
+  which about half are strict-EM artefacts of draft annotations ("next Tuesday" vs gold
+  "next Tuesday before class", "5,000 years old" vs "5,000 years"), others real ("typical
+  learning rate?" → "mini batches"). 2 false answers ("GloVe objective?" in lecture 1 →
+  word2vec's "average negative log likelihood"; "When is assignment two due?" → "Tuesday").
+- CS224N captions write GELU as "jello" ("swish and jello"); kept verbatim in the gold
+  answer because an extractive system can only return caption text.
 
 ## How to work with us
 - Work one milestone at a time. At the end of each, run the code and show it working, then

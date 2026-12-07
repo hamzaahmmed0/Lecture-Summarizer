@@ -1,0 +1,26 @@
+{"question": "When is the PyTorch tutorial?", "answers": ["Friday at 3:30"], "answer_start_time": 121.6}
+{"question": "What will students learn about language structure in assignment two?", "answers": ["dependency parsing"], "answer_start_time": 78.03}
+{"question": "When was the very first implementation of a threshold neuron?", "answers": ["the 1940s", "1940s"], "answer_start_time": 514.71}
+{"question": "How is tanh related to the logistic function?", "answers": ["a rescaled logistic", "just a rescaled logistic"], "answer_start_time": 646.24}
+{"question": "Which ReLU variant has an extra parameter for the slope of the negative part?", "answers": ["parametric ReLU", "the parametric ReLU"], "answer_start_time": 830.03}
+{"question": "Which nonlinearities are used in recent transformer models?", "answers": ["swish and jello"], "answer_start_time": 851.01}
+{"question": "What does a matrix multiply of a vector compute?", "answers": ["a linear transform"], "answer_start_time": 928.16}
+{"question": "Which Stanford course teaches linear algebra and multivariate calculus?", "answers": ["math 51"], "answer_start_time": 1127.42}
+{"question": "On what page of the book is the appendix on neural networks?", "answers": ["page 697", "697"], "answer_start_time": 1193.24}
+{"question": "What is the derivative of x cubed?", "answers": ["3x squared"], "answer_start_time": 1301.78}
+{"question": "What is the gradient of a function with n inputs and m outputs called?", "answers": ["the Jacobian", "Jacobian"], "answer_start_time": 1449.02}
+{"question": "What is elementwise multiplication of two vectors called?", "answers": ["the Hadamard product", "Hadamard product"], "answer_start_time": 2082.74}
+{"question": "What is delta?", "answers": ["the upstream gradient or the error signal", "the upstream gradient"], "answer_start_time": 2208.01}
+{"question": "Which convention stores gradients in the same shape as the parameters?", "answers": ["the shape convention", "shape convention"], "answer_start_time": 2361.28}
+{"question": "What does the forward pass of a neural network do?", "answers": ["just calculates functions"], "answer_start_time": 2831.39}
+{"question": "What does the max operation do to gradients?", "answers": ["a router of gradients"], "answer_start_time": 3450.13}
+{"question": "What should you do with the gradients when a variable has outward branches?", "answers": ["sum the gradients"], "answer_start_time": 3382.21}
+{"question": "Which early deep learning framework worked out the backward pass symbolically?", "answers": ["Theano"], "answer_start_time": 3809.12}
+{"question": "Where was Theano developed?", "answers": ["University of Montreal", "the University of Montreal"], "answer_start_time": 3811.89}
+{"question": "What value of h is good for numeric gradient checking?", "answers": ["around 10 to the minus 4", "10 to the minus 4"], "answer_start_time": 4157.41}
+{"question": "Why don't people use numeric gradients instead of back propagation?", "answers": ["incredibly slow", "it is incredibly slow"], "answer_start_time": 4245.4}
+{"question": "What is the derivative of the logistic function?", "answers": [], "answer_start_time": null}
+{"question": "How does dropout prevent overfitting?", "answers": [], "answer_start_time": null}
+{"question": "How does the Adam optimizer adapt the learning rate?", "answers": [], "answer_start_time": null}
+{"question": "When is assignment two due?", "answers": [], "answer_start_time": null}
+{"question": "How do LSTMs solve the vanishing gradient problem?", "answers": [], "answer_start_time": null}

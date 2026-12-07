@@ -1,0 +1,7110 @@
+{
+ "video_id": "nBor4jfWetQ",
+ "segments": [
+  {
+   "text": "OK, I should try and get started.",
+   "start": 5.66,
+   "end": 10.17
+  },
+  {
+   "text": "So what we're going to do today is",
+   "start": 10.17,
+   "end": 12.35
+  },
+  {
+   "text": "we're going to try and do everything else that you need",
+   "start": 12.35,
+   "end": 16.309
+  },
+  {
+   "text": "to know about word vectors and start to learn",
+   "start": 16.309,
+   "end": 19.82
+  },
+  {
+   "text": "a teeny bit about neural nets.",
+   "start": 19.82,
+   "end": 22.02
+  },
+  {
+   "text": "And then we'll get much further into doing more with the math",
+   "start": 22.02,
+   "end": 26.27
+  },
+  {
+   "text": "of neural nets next week.",
+   "start": 26.27,
+   "end": 27.84
+  },
+  {
+   "text": "So this is the general plan.",
+   "start": 27.84,
+   "end": 30.62
+  },
+  {
+   "text": "So I'm going to finish up from where",
+   "start": 30.62,
+   "end": 34.31
+  },
+  {
+   "text": "I was last time with optimization basics,",
+   "start": 34.31,
+   "end": 37.26
+  },
+  {
+   "text": "then look a little bit more about word2vec and word vectors,",
+   "start": 37.26,
+   "end": 41.73
+  },
+  {
+   "text": "and then some of the variants of word2vec.",
+   "start": 41.73,
+   "end": 44.9
+  },
+  {
+   "text": "And then I'm going to briefly consider alternatives,",
+   "start": 44.9,
+   "end": 48.18
+  },
+  {
+   "text": "sort of like what can you get from just counting",
+   "start": 48.18,
+   "end": 50.39
+  },
+  {
+   "text": "words in different ways.",
+   "start": 50.39,
+   "end": 52.64
+  },
+  {
+   "text": "Then we're going to go on and talk a little bit",
+   "start": 52.64,
+   "end": 54.86
+  },
+  {
+   "text": "about the evaluation of word vectors, the topic of word",
+   "start": 54.86,
+   "end": 59.53
+  },
+  {
+   "text": "senses that already came up a couple of times last time when",
+   "start": 59.53,
+   "end": 64.09
+  },
+  {
+   "text": "people were asking questions, and then towards the end,",
+   "start": 64.09,
+   "end": 68.14
+  },
+  {
+   "text": "start to introduce the idea of classification,",
+   "start": 68.14,
+   "end": 71.42
+  },
+  {
+   "text": "doing neural classification, and what neural networks are about,",
+   "start": 71.42,
+   "end": 76.43
+  },
+  {
+   "text": "which is something that we'll then expand",
+   "start": 76.43,
+   "end": 78.55
+  },
+  {
+   "text": "on more in the second week.",
+   "start": 78.55,
+   "end": 82.0
+  },
+  {
+   "text": "Before I get into that, just notes on course organization.",
+   "start": 82.0,
+   "end": 86.53
+  },
+  {
+   "text": "So remember, the first assignment is already out",
+   "start": 86.53,
+   "end": 89.5
+  },
+  {
+   "text": "and it's due before class next Tuesday.",
+   "start": 89.5,
+   "end": 94.42
+  },
+  {
+   "text": "So then our Python review session is going to be taught",
+   "start": 94.42,
+   "end": 98.8
+  },
+  {
+   "text": "this Friday 3:30 to 4:20.",
+   "start": 98.8,
+   "end": 102.11
+  },
+  {
+   "text": "It's not going to be taught here.",
+   "start": 102.11,
+   "end": 103.58
+  },
+  {
+   "text": "It's going to be taught in gates B01, the gates basement.",
+   "start": 103.58,
+   "end": 107.17
+  },
+  {
+   "text": "I encourage everyone again to come to office hours",
+   "start": 107.17,
+   "end": 110.71
+  },
+  {
+   "text": "and help sessions.",
+   "start": 110.71,
+   "end": 112.03999999999999
+  },
+  {
+   "text": "They've already started.",
+   "start": 112.04,
+   "end": 113.81
+  },
+  {
+   "text": "They're listed on the website.",
+   "start": 113.81,
+   "end": 115.96
+  },
+  {
+   "text": "We're having these sort of offers our help",
+   "start": 115.96,
+   "end": 119.75
+  },
+  {
+   "text": "sessions in classrooms with multiple TAs.",
+   "start": 119.75,
+   "end": 123.21
+  },
+  {
+   "text": "So just turn up if you're on campus and you can be helped.",
+   "start": 123.21,
+   "end": 126.89999999999999
+  },
+  {
+   "text": "And if you are on campus, we'd like you to just turn up.",
+   "start": 126.9,
+   "end": 130.53
+  },
+  {
+   "text": "Though we do also have a Zoom option",
+   "start": 130.53,
+   "end": 132.5
+  },
+  {
+   "text": "for Stanford Online students.",
+   "start": 132.5,
+   "end": 134.813
+  },
+  {
+   "text": "And finally, I have office hours,",
+   "start": 137.51,
+   "end": 139.67999999999998
+  },
+  {
+   "text": "which I have not yet opened, but I will open sometime tonight.",
+   "start": 139.68,
+   "end": 144.11
+  },
+  {
+   "text": "They're going to be on Monday afternoons.",
+   "start": 144.11,
+   "end": 146.51
+  },
+  {
+   "text": "Now obviously, given the number of people,",
+   "start": 146.51,
+   "end": 148.59
+  },
+  {
+   "text": "not everyone can make it into my office hours.",
+   "start": 148.59,
+   "end": 151.37
+  },
+  {
+   "text": "And I'm going to do these by appointment.",
+   "start": 151.37,
+   "end": 153.42
+  },
+  {
+   "text": "So they're by 15 minute appointments on Calendly.",
+   "start": 153.42,
+   "end": 157.16
+  },
+  {
+   "text": "But I'm very happy to talk to some people.",
+   "start": 157.16,
+   "end": 161.21
+  },
+  {
+   "text": "And I put this little note at the end saying,",
+   "start": 161.21,
+   "end": 165.18
+  },
+  {
+   "text": "don't hog the slots.",
+   "start": 165.18,
+   "end": 167.06
+  },
+  {
+   "text": "Some people think it would be a really good idea if they really",
+   "start": 167.06,
+   "end": 170.39
+  },
+  {
+   "text": "work out how to sign up every week for an office hour session",
+   "start": 170.39,
+   "end": 174.47
+  },
+  {
+   "text": "with me.",
+   "start": 174.47,
+   "end": 175.35
+  },
+  {
+   "text": "And that's of a little bit anti-social.",
+   "start": 175.35,
+   "end": 178.06
+  },
+  {
+   "text": "So think about that.",
+   "start": 178.06,
+   "end": 182.63
+  },
+  {
+   "text": "So at the end of last time, I did a sort",
+   "start": 182.63,
+   "end": 185.98
+  },
+  {
+   "text": "of bad job of trying to write on slides of working out",
+   "start": 185.98,
+   "end": 190.48
+  },
+  {
+   "text": "the derivatives of word2vec.",
+   "start": 190.48,
+   "end": 194.07999999999998
+  },
+  {
+   "text": "And hopefully, you could read it much more clearly",
+   "start": 194.08,
+   "end": 196.57
+  },
+  {
+   "text": "in the version that appears on the website where I was doing it",
+   "start": 196.57,
+   "end": 200.10999999999999
+  },
+  {
+   "text": "at home more carefully.",
+   "start": 200.11,
+   "end": 202.36
+  },
+  {
+   "text": "So that was saying that we had this loss function,",
+   "start": 202.36,
+   "end": 206.03
+  },
+  {
+   "text": "and our job was to work out its derivatives, which",
+   "start": 206.03,
+   "end": 210.25
+  },
+  {
+   "text": "would tell us which direction to go to walk downhill.",
+   "start": 210.25,
+   "end": 215.2
+  },
+  {
+   "text": "And so I didn't really quite finish the loop here.",
+   "start": 215.2,
+   "end": 218.08999999999997
+  },
+  {
+   "text": "So we have some cost function that we want to minimize.",
+   "start": 218.09,
+   "end": 222.89
+  },
+  {
+   "text": "And then we work out the gradient of that function",
+   "start": 222.89,
+   "end": 227.41
+  },
+  {
+   "text": "to work out which direction is downhill.",
+   "start": 227.41,
+   "end": 230.24
+  },
+  {
+   "text": "And then the simplest algorithm is then",
+   "start": 230.24,
+   "end": 233.32
+  },
+  {
+   "text": "that we work out the direction downhill,",
+   "start": 233.32,
+   "end": 237.95999999999998
+  },
+  {
+   "text": "we walk a little bit in that direction, and then we repeat.",
+   "start": 237.96,
+   "end": 242.19
+  },
+  {
+   "text": "We work out the gradient at this point,",
+   "start": 242.19,
+   "end": 244.85999999999999
+  },
+  {
+   "text": "we walk downhill a little bit, and we keep on going,",
+   "start": 244.86,
+   "end": 248.24
+  },
+  {
+   "text": "and we'll get to the minimum.",
+   "start": 248.24,
+   "end": 249.93
+  },
+  {
+   "text": "And with a sort of a one dimensional function like this,",
+   "start": 249.93,
+   "end": 253.53
+  },
+  {
+   "text": "it's very simple.",
+   "start": 253.53,
+   "end": 254.7
+  },
+  {
+   "text": "We're just walking downhill.",
+   "start": 254.7,
+   "end": 256.44
+  },
+  {
+   "text": "But when we have a function of many, many dimensions,",
+   "start": 256.44,
+   "end": 259.649
+  },
+  {
+   "text": "when we calculate the gradient at different points,",
+   "start": 259.649,
+   "end": 262.05
+  },
+  {
+   "text": "we might be starting to walk in different directions.",
+   "start": 262.05,
+   "end": 266.13
+  },
+  {
+   "text": "And so that's why we need to do calculus and have gradients.",
+   "start": 266.13,
+   "end": 269.90999999999997
+  },
+  {
+   "text": "And so this gives us the basic algorithm of gradient descent.",
+   "start": 269.91,
+   "end": 275.33
+  },
+  {
+   "text": "And so under the gradient descent",
+   "start": 275.33,
+   "end": 278.15
+  },
+  {
+   "text": "algorithm, what we're doing is that we've",
+   "start": 278.15,
+   "end": 282.02
+  },
+  {
+   "text": "got our loss function J. We're working out its gradient.",
+   "start": 282.02,
+   "end": 289.31
+  },
+  {
+   "text": "And then we're taking a little multiplier of the gradient.",
+   "start": 289.31,
+   "end": 294.06
+  },
+  {
+   "text": "So that alpha is our step size or learning rate.",
+   "start": 294.06,
+   "end": 297.31
+  },
+  {
+   "text": "And that's normally alpha is a very small number,",
+   "start": 297.31,
+   "end": 299.96
+  },
+  {
+   "text": "something like 10 to the minus 3 or 10 to the minus 4",
+   "start": 299.96,
+   "end": 302.96
+  },
+  {
+   "text": "or maybe even 10 to the minus 5.",
+   "start": 302.96,
+   "end": 304.84999999999997
+  },
+  {
+   "text": "So we're taking a really little bit of the gradient,",
+   "start": 304.85,
+   "end": 307.91
+  },
+  {
+   "text": "and then we're subtracting it from our parameters",
+   "start": 307.91,
+   "end": 312.58
+  },
+  {
+   "text": "to get new parameters.",
+   "start": 312.58,
+   "end": 314.27
+  },
+  {
+   "text": "And as we do that, we will walk downhill.",
+   "start": 314.27,
+   "end": 317.59999999999997
+  },
+  {
+   "text": "And the reason why we want to have a small learning rate",
+   "start": 317.6,
+   "end": 320.83
+  },
+  {
+   "text": "is we don't want to walk too far.",
+   "start": 320.83,
+   "end": 322.60999999999996
+  },
+  {
+   "text": "So if from here, we worked out the gradient and said,",
+   "start": 322.61,
+   "end": 325.69
+  },
+  {
+   "text": "it's in this direction, and we just kept on walking.",
+   "start": 325.69,
+   "end": 329.39
+  },
+  {
+   "text": "We might end up way over here.",
+   "start": 329.39,
+   "end": 332.15
+  },
+  {
+   "text": "Or if we had a really big step size,",
+   "start": 332.15,
+   "end": 334.07
+  },
+  {
+   "text": "we might even end up at a worse point than we started with.",
+   "start": 334.07,
+   "end": 337.4
+  },
+  {
+   "text": "So we want to take little steps to walk downhill.",
+   "start": 337.4,
+   "end": 340.82
+  },
+  {
+   "text": "And so that's the very basic gradient descent algorithm.",
+   "start": 340.82,
+   "end": 344.69
+  },
+  {
+   "text": "Now the very basic gradient descent algorithm we never use.",
+   "start": 344.69,
+   "end": 350.03
+  },
+  {
+   "text": "What we actually use is the next thing up,",
+   "start": 350.03,
+   "end": 353.55999999999995
+  },
+  {
+   "text": "which is called stochastic gradient descent.",
+   "start": 353.56,
+   "end": 356.47
+  },
+  {
+   "text": "So the problem is for the basic gradient descent algorithm,",
+   "start": 356.47,
+   "end": 361.12
+  },
+  {
+   "text": "we've worked out, for an entire set",
+   "start": 361.12,
+   "end": 365.73
+  },
+  {
+   "text": "of data, what the objective function is",
+   "start": 365.73,
+   "end": 370.89
+  },
+  {
+   "text": "and what the slope at the point of evaluation is.",
+   "start": 370.89,
+   "end": 375.61
+  },
+  {
+   "text": "And in general, we've got a lot of data in which we're",
+   "start": 375.61,
+   "end": 381.72
+  },
+  {
+   "text": "computing models.",
+   "start": 381.72,
+   "end": 383.2
+  },
+  {
+   "text": "So simply trying to calculate our objective function over all",
+   "start": 383.2,
+   "end": 388.34999999999997
+  },
+  {
+   "text": "of our data for our model, the training data for the model,",
+   "start": 388.35,
+   "end": 392.07
+  },
+  {
+   "text": "would take us a very, very long time.",
+   "start": 392.07,
+   "end": 395.28
+  },
+  {
+   "text": "And so that's very expensive to compute.",
+   "start": 395.28,
+   "end": 399.36999999999995
+  },
+  {
+   "text": "And so we'd wait a very long time",
+   "start": 399.37,
+   "end": 400.92
+  },
+  {
+   "text": "before we make even a single step of gradient update.",
+   "start": 400.92,
+   "end": 405.06
+  },
+  {
+   "text": "So for neural nets, what you're always doing",
+   "start": 405.06,
+   "end": 407.43
+  },
+  {
+   "text": "is using this variant that's called stochastic gradient",
+   "start": 407.43,
+   "end": 410.07
+  },
+  {
+   "text": "descent.",
+   "start": 410.07,
+   "end": 410.77
+  },
+  {
+   "text": "And so for stochastic gradient descent,",
+   "start": 410.77,
+   "end": 413.29999999999995
+  },
+  {
+   "text": "what that means is we pick a very small subset of our data,",
+   "start": 413.3,
+   "end": 417.47
+  },
+  {
+   "text": "like maybe we pick 16 or 32 data items,",
+   "start": 417.47,
+   "end": 421.28
+  },
+  {
+   "text": "and we pretend that's all of our data,",
+   "start": 421.28,
+   "end": 424.66999999999996
+  },
+  {
+   "text": "and we evaluate the function J based on that small subset",
+   "start": 424.67,
+   "end": 428.5
+  },
+  {
+   "text": "and work out the gradient based on that small subset.",
+   "start": 428.5,
+   "end": 431.96
+  },
+  {
+   "text": "So it's a noisy, inaccurate estimate of the gradient.",
+   "start": 431.96,
+   "end": 434.98999999999995
+  },
+  {
+   "text": "And we use that to be the direction in which we walk.",
+   "start": 434.99,
+   "end": 440.95
+  },
+  {
+   "text": "So that's normally referred to also",
+   "start": 440.95,
+   "end": 443.38
+  },
+  {
+   "text": "as having mini batches or mini batch gradient descent.",
+   "start": 443.38,
+   "end": 448.24
+  },
+  {
+   "text": "And in theory, working out the gradient",
+   "start": 448.24,
+   "end": 452.92
+  },
+  {
+   "text": "based on this small subset is an approximation.",
+   "start": 452.92,
+   "end": 458.03
+  },
+  {
+   "text": "But one of the interesting things",
+   "start": 458.03,
+   "end": 459.90999999999997
+  },
+  {
+   "text": "in the way things have emerged in neural network land",
+   "start": 459.91,
+   "end": 463.51
+  },
+  {
+   "text": "is it turns out that neural networks actually often work",
+   "start": 463.51,
+   "end": 466.51
+  },
+  {
+   "text": "better when you throw some noise into the system",
+   "start": 466.51,
+   "end": 469.9
+  },
+  {
+   "text": "that having this noise in the system",
+   "start": 469.9,
+   "end": 472.28999999999996
+  },
+  {
+   "text": "gives you jiggle and moves things around.",
+   "start": 472.29,
+   "end": 474.94
+  },
+  {
+   "text": "And so, actually, stochastic gradient descent",
+   "start": 474.94,
+   "end": 478.68
+  },
+  {
+   "text": "not only is way, way, way faster,",
+   "start": 478.68,
+   "end": 480.88
+  },
+  {
+   "text": "but actually works better as a system for optimization",
+   "start": 480.88,
+   "end": 484.29
+  },
+  {
+   "text": "of neural networks.",
+   "start": 484.29,
+   "end": 485.25300000000004
+  },
+  {
+   "text": "So if you remember from last time for word2vec,",
+   "start": 488.18,
+   "end": 492.85
+  },
+  {
+   "text": "the idea was we started by just saying",
+   "start": 492.85,
+   "end": 495.54
+  },
+  {
+   "text": "each word has a random vector representing it.",
+   "start": 495.54,
+   "end": 500.41
+  },
+  {
+   "text": "So we will literally sort of just get random small numbers",
+   "start": 500.41,
+   "end": 504.33
+  },
+  {
+   "text": "and fill up the vectors with those random small numbers.",
+   "start": 504.33,
+   "end": 507.59999999999997
+  },
+  {
+   "text": "There's an important point there,",
+   "start": 507.6,
+   "end": 509.11
+  },
+  {
+   "text": "which is you do have to initialize your vectors",
+   "start": 509.11,
+   "end": 512.46
+  },
+  {
+   "text": "with random small numbers.",
+   "start": 512.46,
+   "end": 514.24
+  },
+  {
+   "text": "If you just leave all the vectors as 0,",
+   "start": 514.24,
+   "end": 517.09
+  },
+  {
+   "text": "then nothing works.",
+   "start": 517.09,
+   "end": 519.24
+  },
+  {
+   "text": "And that's because if everything starts off the same,",
+   "start": 519.24,
+   "end": 523.89
+  },
+  {
+   "text": "you get these false symmetries, which",
+   "start": 523.89,
+   "end": 526.89
+  },
+  {
+   "text": "means that you can't learn.",
+   "start": 526.89,
+   "end": 528.55
+  },
+  {
+   "text": "So you always do want to be initializing your vectors",
+   "start": 528.55,
+   "end": 532.24
+  },
+  {
+   "text": "with random numbers.",
+   "start": 532.24,
+   "end": 533.63
+  },
+  {
+   "text": "And then we're going to go through each position",
+   "start": 533.63,
+   "end": 535.63
+  },
+  {
+   "text": "in the corpus.",
+   "start": 535.63,
+   "end": 536.92
+  },
+  {
+   "text": "Using our estimates, we're going to try and predict",
+   "start": 536.92,
+   "end": 540.3399999999999
+  },
+  {
+   "text": "the probability of words in the context",
+   "start": 540.34,
+   "end": 542.77
+  },
+  {
+   "text": "as we talked about last time.",
+   "start": 542.77,
+   "end": 545.54
+  },
+  {
+   "text": "So that gives us an objective function from which we can then",
+   "start": 545.54,
+   "end": 549.79
+  },
+  {
+   "text": "look at our errors, look at our gradient,",
+   "start": 549.79,
+   "end": 553.24
+  },
+  {
+   "text": "and update the vectors so that they learn to predict",
+   "start": 553.24,
+   "end": 556.42
+  },
+  {
+   "text": "surrounding words better.",
+   "start": 556.42,
+   "end": 558.26
+  },
+  {
+   "text": "And so the incredible thing is that we",
+   "start": 558.26,
+   "end": 561.34
+  },
+  {
+   "text": "can do no more than that, and we end up",
+   "start": 561.34,
+   "end": 564.85
+  },
+  {
+   "text": "learning word vectors, which actually capture",
+   "start": 564.85,
+   "end": 567.82
+  },
+  {
+   "text": "quite a lot of the semantics, the meaning and relationships",
+   "start": 567.82,
+   "end": 572.68
+  },
+  {
+   "text": "between different words.",
+   "start": 572.68,
+   "end": 574.31
+  },
+  {
+   "text": "So, when this was first discovered for these algorithms,",
+   "start": 574.31,
+   "end": 581.8699999999999
+  },
+  {
+   "text": "I mean, it really feels like magic",
+   "start": 581.87,
+   "end": 583.69
+  },
+  {
+   "text": "that you can just do this simple math over a lot of text",
+   "start": 583.69,
+   "end": 589.89
+  },
+  {
+   "text": "and actually learn about the meanings of words",
+   "start": 589.89,
+   "end": 593.4
+  },
+  {
+   "text": "that it's just so surprising that something so simple",
+   "start": 593.4,
+   "end": 597.0
+  },
+  {
+   "text": "could work.",
+   "start": 597.0,
+   "end": 597.76
+  },
+  {
+   "text": "But as time has gone on, this same recipe",
+   "start": 597.76,
+   "end": 600.78
+  },
+  {
+   "text": "has then been for all kinds of learning",
+   "start": 600.78,
+   "end": 603.0
+  },
+  {
+   "text": "about the behavior of language from neural networks.",
+   "start": 603.0,
+   "end": 609.06
+  },
+  {
+   "text": "So let's just go through a sense of how that is.",
+   "start": 609.06,
+   "end": 613.75
+  },
+  {
+   "text": "But before we do that, so let me just mention--",
+   "start": 613.75,
+   "end": 618.48
+  },
+  {
+   "text": "so for our word2vec algorithms, the only parameters of the model",
+   "start": 618.48,
+   "end": 623.58
+  },
+  {
+   "text": "are these word vectors.",
+   "start": 623.58,
+   "end": 625.45
+  },
+  {
+   "text": "They're the outside word vectors and the center word vectors,",
+   "start": 625.45,
+   "end": 629.02
+  },
+  {
+   "text": "which we actually treat as disjoint,",
+   "start": 629.02,
+   "end": 631.39
+  },
+  {
+   "text": "as I mentioned last time.",
+   "start": 631.39,
+   "end": 633.43
+  },
+  {
+   "text": "And when we do the computations, we're",
+   "start": 633.43,
+   "end": 635.91
+  },
+  {
+   "text": "considering the dot product between the various possible",
+   "start": 635.91,
+   "end": 640.74
+  },
+  {
+   "text": "outside words with our center word,",
+   "start": 640.74,
+   "end": 644.68
+  },
+  {
+   "text": "and we're using those to get a probability distribution",
+   "start": 644.68,
+   "end": 648.17
+  },
+  {
+   "text": "over how likely the model thinks that different outside words",
+   "start": 648.17,
+   "end": 652.4
+  },
+  {
+   "text": "were.",
+   "start": 652.4,
+   "end": 653.16
+  },
+  {
+   "text": "And then we're comparing that to the actual outside word",
+   "start": 653.16,
+   "end": 656.51
+  },
+  {
+   "text": "in the context.",
+   "start": 656.51,
+   "end": 657.6899999999999
+  },
+  {
+   "text": "And that gives us our source of error.",
+   "start": 657.69,
+   "end": 660.03
+  },
+  {
+   "text": "So as such, this is what's referred",
+   "start": 660.03,
+   "end": 661.85
+  },
+  {
+   "text": "to in NLP as a bag of words model,",
+   "start": 661.85,
+   "end": 665.19
+  },
+  {
+   "text": "that it doesn't actually know about the structure of sentences",
+   "start": 665.19,
+   "end": 668.72
+  },
+  {
+   "text": "or even what's to the left and what's to the right.",
+   "start": 668.72,
+   "end": 671.55
+  },
+  {
+   "text": "It's predicting exactly the same probabilities at each position",
+   "start": 671.55,
+   "end": 675.74
+  },
+  {
+   "text": "to the left or right, but it's wanting",
+   "start": 675.74,
+   "end": 678.2
+  },
+  {
+   "text": "to know about what kind of words appear",
+   "start": 678.2,
+   "end": 680.3
+  },
+  {
+   "text": "in the context of the center word.",
+   "start": 680.3,
+   "end": 684.4399999999999
+  },
+  {
+   "text": "So I just wanted to stop this for a minute and--",
+   "start": 684.44,
+   "end": 690.41
+  },
+  {
+   "text": "let's see, not that one.",
+   "start": 690.41,
+   "end": 692.86
+  },
+  {
+   "text": "So let's give you some kind of a sense",
+   "start": 699.62,
+   "end": 701.96
+  },
+  {
+   "text": "that this really does work.",
+   "start": 701.96,
+   "end": 704.76
+  },
+  {
+   "text": "So this is a little Jupyter Notebook that I've got for this.",
+   "start": 704.76,
+   "end": 709.633
+  },
+  {
+   "text": "And here, I'm using a package gensim which we don't continue",
+   "start": 714.22,
+   "end": 718.77
+  },
+  {
+   "text": "to use after that really.",
+   "start": 718.77,
+   "end": 722.04
+  },
+  {
+   "text": "But it's one package that lets you load",
+   "start": 722.04,
+   "end": 725.28
+  },
+  {
+   "text": "and play with word vectors.",
+   "start": 725.28,
+   "end": 727.2099999999999
+  },
+  {
+   "text": "And the word vectors I'm going to use here",
+   "start": 727.21,
+   "end": 730.59
+  },
+  {
+   "text": "are glove word vectors.",
+   "start": 730.59,
+   "end": 733.27
+  },
+  {
+   "text": "And actually, glove was a model we built at Stanford.",
+   "start": 733.27,
+   "end": 737.14
+  },
+  {
+   "text": "And I'm going to actually talk about it a little bit later.",
+   "start": 737.14,
+   "end": 740.61
+  },
+  {
+   "text": "So strictly speaking, these aren't exactly",
+   "start": 740.61,
+   "end": 743.88
+  },
+  {
+   "text": "word for word vectors, but they behave in exactly the same way.",
+   "start": 743.88,
+   "end": 748.37
+  },
+  {
+   "text": "So now it's loaded up my word vectors",
+   "start": 751.09,
+   "end": 753.3
+  },
+  {
+   "text": "because the word vectors are a big data file.",
+   "start": 753.3,
+   "end": 755.8599999999999
+  },
+  {
+   "text": "And so as we've discussed, for a word that the representation",
+   "start": 755.86,
+   "end": 762.12
+  },
+  {
+   "text": "of any word--",
+   "start": 762.12,
+   "end": 763.26
+  },
+  {
+   "text": "here's bread is just a vector of real numbers.",
+   "start": 763.26,
+   "end": 768.29
+  },
+  {
+   "text": "So I'm using 100 dimensional word vectors",
+   "start": 768.29,
+   "end": 772.6999999999999
+  },
+  {
+   "text": "to keep things quicker for my class demo.",
+   "start": 772.7,
+   "end": 775.98
+  },
+  {
+   "text": "So this is the word bread.",
+   "start": 775.98,
+   "end": 778.46
+  },
+  {
+   "text": "And then I can say, well, what's the representation",
+   "start": 778.46,
+   "end": 781.64
+  },
+  {
+   "text": "for croissant.",
+   "start": 781.64,
+   "end": 785.3
+  },
+  {
+   "text": "And this is croissant.",
+   "start": 785.3,
+   "end": 788.2199999999999
+  },
+  {
+   "text": "And we can get a visual sense of they're at least a little",
+   "start": 788.22,
+   "end": 792.41
+  },
+  {
+   "text": "bit similar.",
+   "start": 792.41,
+   "end": 793.1999999999999
+  },
+  {
+   "text": "So the first components are both negative,",
+   "start": 793.2,
+   "end": 796.47
+  },
+  {
+   "text": "the second components are both positive,",
+   "start": 796.47,
+   "end": 798.72
+  },
+  {
+   "text": "the third components are both negative and large,",
+   "start": 798.72,
+   "end": 802.11
+  },
+  {
+   "text": "the fourth components are both positive.",
+   "start": 802.11,
+   "end": 804.72
+  },
+  {
+   "text": "They seem like they're kind of similar vectors.",
+   "start": 804.72,
+   "end": 807.99
+  },
+  {
+   "text": "So that seems kind of hopeful because that",
+   "start": 807.99,
+   "end": 810.8
+  },
+  {
+   "text": "means that it knows that bread and croissant are",
+   "start": 810.8,
+   "end": 813.9499999999999
+  },
+  {
+   "text": "a bit similar to each other.",
+   "start": 813.95,
+   "end": 817.01
+  },
+  {
+   "text": "This package has a nice simple function",
+   "start": 817.01,
+   "end": 820.4
+  },
+  {
+   "text": "where rather than doing that by hand,",
+   "start": 820.4,
+   "end": 822.37
+  },
+  {
+   "text": "you can just ask it about all the word vectors",
+   "start": 822.37,
+   "end": 825.63
+  },
+  {
+   "text": "and say which ones are most similar.",
+   "start": 825.63,
+   "end": 828.01
+  },
+  {
+   "text": "So I can ask it what words in its vocabulary",
+   "start": 828.01,
+   "end": 832.4399999999999
+  },
+  {
+   "text": "are most similar to USA.",
+   "start": 832.44,
+   "end": 834.79
+  },
+  {
+   "text": "And in this model, everything's been lowercased,",
+   "start": 834.79,
+   "end": 837.0899999999999
+  },
+  {
+   "text": "I should mention.",
+   "start": 837.09,
+   "end": 838.65
+  },
+  {
+   "text": "And so if I do that, it has Canada, America, U.S.A,",
+   "start": 838.65,
+   "end": 843.52
+  },
+  {
+   "text": "then United States, Australia.",
+   "start": 843.52,
+   "end": 845.71
+  },
+  {
+   "text": "Well, those seem a fairly reasonable list",
+   "start": 845.71,
+   "end": 848.4
+  },
+  {
+   "text": "of most similar words, though you",
+   "start": 848.4,
+   "end": 849.87
+  },
+  {
+   "text": "might think it's a little strange that Canada wins out",
+   "start": 849.87,
+   "end": 853.17
+  },
+  {
+   "text": "over the USA with dots over it.",
+   "start": 853.17,
+   "end": 855.365
+  },
+  {
+   "text": "Similarly, I can ask it what's most similar to banana.",
+   "start": 857.91,
+   "end": 860.77
+  },
+  {
+   "text": "And I get coconut, mango, bananas, potato, pineapple,",
+   "start": 860.77,
+   "end": 864.1
+  },
+  {
+   "text": "fruit, et cetera.",
+   "start": 864.1,
+   "end": 865.35
+  },
+  {
+   "text": "Again, pretty sensible.",
+   "start": 865.35,
+   "end": 866.91
+  },
+  {
+   "text": "A little bit of a bias to more tropical fruits.",
+   "start": 866.91,
+   "end": 869.8
+  },
+  {
+   "text": "Or I can go to croissant and ask what's the most similar to",
+   "start": 869.8,
+   "end": 873.5999999999999
+  },
+  {
+   "text": "croissant.",
+   "start": 873.6,
+   "end": 874.42
+  },
+  {
+   "text": "The most similar things to croissant isn't bread,",
+   "start": 874.42,
+   "end": 876.9399999999999
+  },
+  {
+   "text": "but it's things like brioche, baguette, focaccia,",
+   "start": 876.94,
+   "end": 880.02
+  },
+  {
+   "text": "which sort of basically makes sense though he is putting here.",
+   "start": 880.02,
+   "end": 885.14
+  },
+  {
+   "text": "And I've got-- wait, I'd already done--",
+   "start": 885.14,
+   "end": 887.76
+  },
+  {
+   "text": "oh, sorry.",
+   "start": 887.76,
+   "end": 888.6
+  },
+  {
+   "text": "Yeah, I remember what this is.",
+   "start": 888.6,
+   "end": 890.16
+  },
+  {
+   "text": "So with this most similar, you've got a positive word",
+   "start": 890.16,
+   "end": 894.56
+  },
+  {
+   "text": "vector and you're saying, what other words are most",
+   "start": 894.56,
+   "end": 897.65
+  },
+  {
+   "text": "similar in position to that.",
+   "start": 897.65,
+   "end": 900.0799999999999
+  },
+  {
+   "text": "There's something else you can do,",
+   "start": 900.08,
+   "end": 901.98
+  },
+  {
+   "text": "which you can say is this is let me",
+   "start": 901.98,
+   "end": 904.25
+  },
+  {
+   "text": "take the negative of that word vector",
+   "start": 904.25,
+   "end": 906.62
+  },
+  {
+   "text": "and say what's most similar to the negative of it.",
+   "start": 906.62,
+   "end": 910.26
+  },
+  {
+   "text": "And you could possibly think, oh,",
+   "start": 910.26,
+   "end": 912.66
+  },
+  {
+   "text": "that might be useful to find antonyms or something like that.",
+   "start": 912.66,
+   "end": 916.26
+  },
+  {
+   "text": "I mean, the truth is, it isn't.",
+   "start": 916.26,
+   "end": 918.27
+  },
+  {
+   "text": "If you ask for the things that are",
+   "start": 918.27,
+   "end": 920.5699999999999
+  },
+  {
+   "text": "most similar to the negative of the banana vector--",
+   "start": 920.57,
+   "end": 923.99
+  },
+  {
+   "text": "and in most other vectors, it's the same--",
+   "start": 923.99,
+   "end": 926.88
+  },
+  {
+   "text": "you get off out these weirdo things",
+   "start": 926.88,
+   "end": 929.24
+  },
+  {
+   "text": "that you're not really sure if they're words at all,",
+   "start": 929.24,
+   "end": 931.8
+  },
+  {
+   "text": "or maybe they are in some other language.",
+   "start": 931.8,
+   "end": 934.05
+  },
+  {
+   "text": "Or some of them are names--",
+   "start": 934.05,
+   "end": 935.3
+  },
+  {
+   "text": "like Shunichi is a Japanese name--",
+   "start": 935.3,
+   "end": 937.67
+  },
+  {
+   "text": "but not very useful stuff.",
+   "start": 937.67,
+   "end": 940.77
+  },
+  {
+   "text": "They don't really feel like a negative of banana.",
+   "start": 940.77,
+   "end": 944.5
+  },
+  {
+   "text": "But it turns out that from there, we get",
+   "start": 944.5,
+   "end": 948.18
+  },
+  {
+   "text": "to this powerful ability of--",
+   "start": 948.18,
+   "end": 951.78
+  },
+  {
+   "text": "there was observed for word2vec, which",
+   "start": 951.78,
+   "end": 954.39
+  },
+  {
+   "text": "is that we could isolate semantic components",
+   "start": 954.39,
+   "end": 958.1999999999999
+  },
+  {
+   "text": "and then put them together in interesting ways.",
+   "start": 958.2,
+   "end": 962.71
+  },
+  {
+   "text": "So looking at this picture, what we could do",
+   "start": 962.71,
+   "end": 966.15
+  },
+  {
+   "text": "is start with a positive vector for King,",
+   "start": 966.15,
+   "end": 969.78
+  },
+  {
+   "text": "from the origin up the King, then",
+   "start": 969.78,
+   "end": 972.06
+  },
+  {
+   "text": "we could use the negation to say subtract out the vector for man.",
+   "start": 972.06,
+   "end": 978.0699999999999
+  },
+  {
+   "text": "And then we could have another positive vector",
+   "start": 978.07,
+   "end": 980.61
+  },
+  {
+   "text": "of add on the vector for woman.",
+   "start": 980.61,
+   "end": 983.65
+  },
+  {
+   "text": "And then we can ask the model is if you're",
+   "start": 983.65,
+   "end": 986.0699999999999
+  },
+  {
+   "text": "over here in the space, what is the nearest",
+   "start": 986.07,
+   "end": 989.88
+  },
+  {
+   "text": "word to you over there.",
+   "start": 989.88,
+   "end": 992.35
+  },
+  {
+   "text": "And so that's what this next thing does.",
+   "start": 992.35,
+   "end": 996.73
+  },
+  {
+   "text": "It sort of says, positive vector for King, negative for man,",
+   "start": 996.73,
+   "end": 1001.25
+  },
+  {
+   "text": "also positive for Queen, where does that get you to.",
+   "start": 1001.25,
+   "end": 1004.91
+  },
+  {
+   "text": "And that gets you to Queen.",
+   "start": 1004.91,
+   "end": 1007.13
+  },
+  {
+   "text": "Yay!",
+   "start": 1007.13,
+   "end": 1008.53
+  },
+  {
+   "text": "And so this was the most celebrated property",
+   "start": 1008.53,
+   "end": 1012.28
+  },
+  {
+   "text": "that was discovered with these word vectors",
+   "start": 1012.28,
+   "end": 1015.16
+  },
+  {
+   "text": "that they weren't only good for meaning similarity,",
+   "start": 1015.16,
+   "end": 1018.4699999999999
+  },
+  {
+   "text": "but that they were good for doing these kind of meaning",
+   "start": 1018.47,
+   "end": 1023.68
+  },
+  {
+   "text": "components.",
+   "start": 1023.68,
+   "end": 1024.95
+  },
+  {
+   "text": "And these got referred to as analogies",
+   "start": 1024.95,
+   "end": 1027.55
+  },
+  {
+   "text": "because you can think of them as A is B is C is to what.",
+   "start": 1027.55,
+   "end": 1032.03
+  },
+  {
+   "text": "So it's sort of like woman is to King--",
+   "start": 1032.03,
+   "end": 1035.03
+  },
+  {
+   "text": "no, sorry.",
+   "start": 1035.03,
+   "end": 1036.46
+  },
+  {
+   "text": "Man is to King or King is to man as--",
+   "start": 1036.46,
+   "end": 1041.338
+  },
+  {
+   "text": "I'm saying this the wrong way around.",
+   "start": 1041.338,
+   "end": 1042.8799999999999
+  },
+  {
+   "text": "Man is to King as woman is to what in the analogies.",
+   "start": 1042.88,
+   "end": 1047.569
+  },
+  {
+   "text": "And so here, I've defined a little function",
+   "start": 1047.569,
+   "end": 1050.08
+  },
+  {
+   "text": "that is now saying this little function just automates that",
+   "start": 1050.08,
+   "end": 1054.25
+  },
+  {
+   "text": "and will compute analogies.",
+   "start": 1054.25,
+   "end": 1057.51
+  },
+  {
+   "text": "And so now, I can ask it in just this analogy format,",
+   "start": 1057.51,
+   "end": 1061.8
+  },
+  {
+   "text": "man is to King as woman is to Queen.",
+   "start": 1061.8,
+   "end": 1064.6599999999999
+  },
+  {
+   "text": "And that one was the canonical example.",
+   "start": 1064.66,
+   "end": 1069.49
+  },
+  {
+   "text": "But you can actually sort of have fun with this.",
+   "start": 1069.49,
+   "end": 1073.78
+  },
+  {
+   "text": "And I mean, this is pretty old fashioned stuff.",
+   "start": 1073.78,
+   "end": 1079.662
+  },
+  {
+   "text": "I feel like I'm, maybe like now at this point, an old guy",
+   "start": 1079.662,
+   "end": 1084.27
+  },
+  {
+   "text": "talking about how much fun we used",
+   "start": 1084.27,
+   "end": 1086.1
+  },
+  {
+   "text": "to have sitting around the radio, listening to radio",
+   "start": 1086.1,
+   "end": 1089.31
+  },
+  {
+   "text": "plays because basically no one uses this stuff anymore.",
+   "start": 1089.31,
+   "end": 1093.8799999999999
+  },
+  {
+   "text": "And there are much, much better and fancier things like ChatGPT.",
+   "start": 1093.88,
+   "end": 1097.53
+  },
+  {
+   "text": "But back in the day, when I was younger,",
+   "start": 1097.53,
+   "end": 1102.84
+  },
+  {
+   "text": "it was really stunning already just how",
+   "start": 1102.84,
+   "end": 1105.84
+  },
+  {
+   "text": "this very simple model built on very simple data",
+   "start": 1105.84,
+   "end": 1110.34
+  },
+  {
+   "text": "could just have quite good semantic understanding",
+   "start": 1110.34,
+   "end": 1115.12
+  },
+  {
+   "text": "and do quite good analogies.",
+   "start": 1115.12,
+   "end": 1117.31
+  },
+  {
+   "text": "So you can actually play with this quite a bit",
+   "start": 1117.31,
+   "end": 1120.04
+  },
+  {
+   "text": "and have a bit of fun.",
+   "start": 1120.04,
+   "end": 1122.06
+  },
+  {
+   "text": "So you can do something like analogy, Australia comma beer",
+   "start": 1122.06,
+   "end": 1129.046
+  },
+  {
+   "text": "France.",
+   "start": 1129.046,
+   "end": 1129.546
+  },
+  {
+   "text": "What do people think the answer will be?",
+   "start": 1132.07,
+   "end": 1134.32
+  },
+  {
+   "text": "Wine.",
+   "start": 1134.32,
+   "end": 1135.4299999999998
+  },
+  {
+   "text": "Close.",
+   "start": 1135.43,
+   "end": 1136.58
+  },
+  {
+   "text": "The answer gives us champagne, but that",
+   "start": 1136.58,
+   "end": 1138.34
+  },
+  {
+   "text": "seems a pretty good answer.",
+   "start": 1138.34,
+   "end": 1140.59
+  },
+  {
+   "text": "I could then put in Russia.",
+   "start": 1140.59,
+   "end": 1143.24
+  },
+  {
+   "text": "What do people think--",
+   "start": 1143.24,
+   "end": 1144.89
+  },
+  {
+   "text": "Vodka!",
+   "start": 1144.89,
+   "end": 1145.84
+  },
+  {
+   "text": "Yeah, it'll see.",
+   "start": 1145.84,
+   "end": 1147.08
+  },
+  {
+   "text": "It can get back vodka.",
+   "start": 1147.08,
+   "end": 1148.46
+  },
+  {
+   "text": "This is actually works kind of interestingly.",
+   "start": 1148.46,
+   "end": 1154.14
+  },
+  {
+   "text": "I could do a different one.",
+   "start": 1154.14,
+   "end": 1155.96
+  },
+  {
+   "text": "I can test something different.",
+   "start": 1155.96,
+   "end": 1158.42
+  },
+  {
+   "text": "I can do something like pencil is",
+   "start": 1158.42,
+   "end": 1161.77
+  },
+  {
+   "text": "to sketching as camera is to--",
+   "start": 1161.77,
+   "end": 1169.0529999999999
+  },
+  {
+   "text": "photographing.",
+   "start": 1172.3,
+   "end": 1173.26
+  },
+  {
+   "text": "Yeah, that works quite well.",
+   "start": 1173.26,
+   "end": 1175.3799999999999
+  },
+  {
+   "text": "So we built this model in 2014.",
+   "start": 1175.38,
+   "end": 1180.64
+  },
+  {
+   "text": "So it's a little bit out of date in politics.",
+   "start": 1180.64,
+   "end": 1184.27
+  },
+  {
+   "text": "So we can't do the last decade of politics,",
+   "start": 1184.27,
+   "end": 1188.23
+  },
+  {
+   "text": "which is maybe unfortunate.",
+   "start": 1188.23,
+   "end": 1190.03
+  },
+  {
+   "text": "But we could try out older politics questions.",
+   "start": 1190.03,
+   "end": 1193.66
+  },
+  {
+   "text": "So we could try Obama is to Clinton as Reagan is to--",
+   "start": 1193.66,
+   "end": 1207.54
+  },
+  {
+   "text": "if you remember your US World history class,",
+   "start": 1207.54,
+   "end": 1210.28
+  },
+  {
+   "text": "any guesses what it's going to say?",
+   "start": 1210.28,
+   "end": 1214.08
+  },
+  {
+   "text": "There's a Bush one.",
+   "start": 1214.08,
+   "end": 1215.79
+  },
+  {
+   "text": "Any other ideas?",
+   "start": 1215.79,
+   "end": 1218.46
+  },
+  {
+   "text": "Some people have different opinions of Bill Clinton?",
+   "start": 1218.46,
+   "end": 1220.965
+  },
+  {
+   "text": "Any--",
+   "start": 1220.965,
+   "end": 1221.465
+  },
+  {
+   "text": "What it answers is Nixon, which I",
+   "start": 1224.88,
+   "end": 1226.98
+  },
+  {
+   "text": "think is actually kind of fair.",
+   "start": 1226.98,
+   "end": 1228.635
+  },
+  {
+   "text": "You can also get it to do some just sort of language syntactic",
+   "start": 1232.93,
+   "end": 1238.63
+  },
+  {
+   "text": "facts.",
+   "start": 1238.63,
+   "end": 1239.24
+  },
+  {
+   "text": "So you can do something like tall is to tallest as long--",
+   "start": 1239.24,
+   "end": 1247.3
+  },
+  {
+   "text": "oops-- as long is to-- this one's easy.",
+   "start": 1247.3,
+   "end": 1255.19
+  },
+  {
+   "text": "Yeah, so with this simple method of learning,",
+   "start": 1255.19,
+   "end": 1260.02
+  },
+  {
+   "text": "with this simple bag of words model,",
+   "start": 1260.02,
+   "end": 1262.8799999999999
+  },
+  {
+   "text": "it's enough to learn a lot about the semantics of words and stuff",
+   "start": 1262.88,
+   "end": 1269.65
+  },
+  {
+   "text": "that's beyond conventional semantics",
+   "start": 1269.65,
+   "end": 1272.8
+  },
+  {
+   "text": "like our examples with Australia is",
+   "start": 1272.8,
+   "end": 1274.93
+  },
+  {
+   "text": "to beer as Russia is to vodka.",
+   "start": 1274.93,
+   "end": 1277.04
+  },
+  {
+   "text": "I mean, that's sort of cultural world knowledge, which",
+   "start": 1277.04,
+   "end": 1279.76
+  },
+  {
+   "text": "goes a little bit beyond what people normally",
+   "start": 1279.76,
+   "end": 1282.82
+  },
+  {
+   "text": "think of as word meaning semantics,",
+   "start": 1282.82,
+   "end": 1285.05
+  },
+  {
+   "text": "but it's also in there.",
+   "start": 1285.05,
+   "end": 1286.07
+  },
+  {
+   "text": "Yes.",
+   "start": 1286.07,
+   "end": 1286.96
+  },
+  {
+   "text": "If you perhaps subtract the distance from,",
+   "start": 1286.96,
+   "end": 1289.79
+  },
+  {
+   "text": "let's say like man and King, does that also",
+   "start": 1289.79,
+   "end": 1292.05
+  },
+  {
+   "text": "capture a concept of relationship between two words?",
+   "start": 1292.05,
+   "end": 1294.27
+  },
+  {
+   "text": "Would that give you back ruler or something",
+   "start": 1294.27,
+   "end": 1297.06
+  },
+  {
+   "text": "like that, where taking the distance-- the difference",
+   "start": 1297.06,
+   "end": 1299.37
+  },
+  {
+   "text": "between two vectors does capture some concept [INAUDIBLE]",
+   "start": 1299.37,
+   "end": 1303.9899999999998
+  },
+  {
+   "text": "The distance between man--",
+   "start": 1303.99,
+   "end": 1306.04
+  },
+  {
+   "text": "so man compared to King should be a ruler concept.",
+   "start": 1306.04,
+   "end": 1311.59
+  },
+  {
+   "text": "But isn't that what I'm using?",
+   "start": 1311.59,
+   "end": 1312.85
+  },
+  {
+   "text": "Because then I'm taking the distance between man",
+   "start": 1312.85,
+   "end": 1318.81
+  },
+  {
+   "text": "and King is what I'm adding on to woman to get to Queen, right?",
+   "start": 1318.81,
+   "end": 1325.03
+  },
+  {
+   "text": "[INAUDIBLE]",
+   "start": 1325.03,
+   "end": 1326.46
+  },
+  {
+   "text": "Yeah.",
+   "start": 1326.46,
+   "end": 1327.22
+  },
+  {
+   "text": "So if you think of these words, depending",
+   "start": 1327.22,
+   "end": 1331.2
+  },
+  {
+   "text": "on which thing you think of as the analogy,",
+   "start": 1331.2,
+   "end": 1334.27
+  },
+  {
+   "text": "you can think of it-- you've both got a vector, a difference",
+   "start": 1334.27,
+   "end": 1341.1
+  },
+  {
+   "text": "vector between words that gives you a gender analogy and one",
+   "start": 1341.1,
+   "end": 1345.57
+  },
+  {
+   "text": "that gives you a ruler analogy.",
+   "start": 1345.57,
+   "end": 1347.74
+  },
+  {
+   "text": "Yeah, absolutely.",
+   "start": 1347.74,
+   "end": 1350.15
+  },
+  {
+   "text": "Any other questions?",
+   "start": 1350.15,
+   "end": 1352.76
+  },
+  {
+   "text": "Yeah.",
+   "start": 1352.76,
+   "end": 1354.3799999999999
+  },
+  {
+   "text": "In the word2vec algorithm, we get two vectors",
+   "start": 1354.38,
+   "end": 1358.7
+  },
+  {
+   "text": "for each word, a U and a V. But here, you only have one vector.",
+   "start": 1358.7,
+   "end": 1362.91
+  },
+  {
+   "text": "So how do you go from two to one.",
+   "start": 1362.91,
+   "end": 1366.63
+  },
+  {
+   "text": "Yeah, good question.",
+   "start": 1366.63,
+   "end": 1367.95
+  },
+  {
+   "text": "I mean, the commonest way in practice",
+   "start": 1367.95,
+   "end": 1370.07
+  },
+  {
+   "text": "was you just average the two of them.",
+   "start": 1370.07,
+   "end": 1372.05
+  },
+  {
+   "text": "And really, you find out that they end up very close,",
+   "start": 1372.05,
+   "end": 1380.673
+  },
+  {
+   "text": "because if you think of it, since you're",
+   "start": 1380.673,
+   "end": 1382.34
+  },
+  {
+   "text": "going along every position of the text,",
+   "start": 1382.34,
+   "end": 1384.87
+  },
+  {
+   "text": "you're both going to be the case where if the text is the octopus",
+   "start": 1384.87,
+   "end": 1389.78
+  },
+  {
+   "text": "has legs--",
+   "start": 1389.78,
+   "end": 1391.16
+  },
+  {
+   "text": "you're going to have octopus in the center with legs",
+   "start": 1391.16,
+   "end": 1393.5
+  },
+  {
+   "text": "in the context, and a couple of time steps later,",
+   "start": 1393.5,
+   "end": 1395.91
+  },
+  {
+   "text": "it's going to be legs in the center with octopus",
+   "start": 1395.91,
+   "end": 1398.03
+  },
+  {
+   "text": "in the context.",
+   "start": 1398.03,
+   "end": 1399.06
+  },
+  {
+   "text": "So although they vary a bit for all the regions",
+   "start": 1399.06,
+   "end": 1402.23
+  },
+  {
+   "text": "of the neural nets vary, basically they",
+   "start": 1402.23,
+   "end": 1404.18
+  },
+  {
+   "text": "end up very similar and people normally just average them.",
+   "start": 1404.18,
+   "end": 1407.01
+  },
+  {
+   "text": "Yeah.",
+   "start": 1407.01,
+   "end": 1407.81
+  },
+  {
+   "text": "Can you nest this process--",
+   "start": 1407.81,
+   "end": 1409.75
+  },
+  {
+   "text": "So use this-- the answer of one to then",
+   "start": 1409.75,
+   "end": 1413.7
+  },
+  {
+   "text": "be placed into the analogy function of another,",
+   "start": 1413.7,
+   "end": 1416.29
+  },
+  {
+   "text": "and see how far away you can go before it starts to break down?",
+   "start": 1416.29,
+   "end": 1421.2
+  },
+  {
+   "text": "I think you can.",
+   "start": 1421.2,
+   "end": 1423.45
+  },
+  {
+   "text": "So you're wanting to--",
+   "start": 1423.45,
+   "end": 1426.3
+  },
+  {
+   "text": "How distant a relation between two words",
+   "start": 1426.3,
+   "end": 1428.73
+  },
+  {
+   "text": "can you do before it starts providing",
+   "start": 1428.73,
+   "end": 1431.04
+  },
+  {
+   "text": "incorrect relationships between words?",
+   "start": 1431.04,
+   "end": 1433.99
+  },
+  {
+   "text": "Are you wanting to make two steps from somewhere or--",
+   "start": 1436.89,
+   "end": 1440.43
+  },
+  {
+   "text": "Yeah, two steps or three steps or how far-- how many steps can",
+   "start": 1440.43,
+   "end": 1444.42
+  },
+  {
+   "text": "you go away from King before it starts failing?",
+   "start": 1444.42,
+   "end": 1450.36
+  },
+  {
+   "text": "So it doesn't always work.",
+   "start": 1450.36,
+   "end": 1451.84
+  },
+  {
+   "text": "I mean, there are certainly examples that are fail.",
+   "start": 1451.84,
+   "end": 1454.98
+  },
+  {
+   "text": "I'm sort of shy to try that now because I don't",
+   "start": 1454.98,
+   "end": 1458.28
+  },
+  {
+   "text": "have a predefined function that did it,",
+   "start": 1458.28,
+   "end": 1460.1499999999999
+  },
+  {
+   "text": "and that might take me too long.",
+   "start": 1460.15,
+   "end": 1462.16
+  },
+  {
+   "text": "But you could play with it at home",
+   "start": 1462.16,
+   "end": 1463.98
+  },
+  {
+   "text": "and see how it works for you.",
+   "start": 1463.98,
+   "end": 1465.935
+  },
+  {
+   "text": "Curious, as the qualification, why",
+   "start": 1468.53,
+   "end": 1471.6499999999999
+  },
+  {
+   "text": "is it that we use two separate sets of vectors for word2vec?",
+   "start": 1471.65,
+   "end": 1474.86
+  },
+  {
+   "text": "Is it just to get more parameters,",
+   "start": 1474.86,
+   "end": 1476.52
+  },
+  {
+   "text": "or is there [INAUDIBLE]?",
+   "start": 1476.52,
+   "end": 1478.22
+  },
+  {
+   "text": "I'll get back to that.",
+   "start": 1478.22,
+   "end": 1480.14
+  },
+  {
+   "text": "Maybe I should go on at this point.",
+   "start": 1480.14,
+   "end": 1483.17
+  },
+  {
+   "text": "Let me move on and kind just get through some more details",
+   "start": 1483.17,
+   "end": 1487.07
+  },
+  {
+   "text": "of the word2vec algorithm.",
+   "start": 1487.07,
+   "end": 1489.8899999999999
+  },
+  {
+   "text": "So just a technical point on this class",
+   "start": 1489.89,
+   "end": 1494.34
+  },
+  {
+   "text": "so you don't make any big mistakes and waste your weekend.",
+   "start": 1494.34,
+   "end": 1498.0
+  },
+  {
+   "text": "I mean, for most instances of 224N we've actually had people",
+   "start": 1498.0,
+   "end": 1502.91
+  },
+  {
+   "text": "implement from scratch word2vec as assignment 2.",
+   "start": 1502.91,
+   "end": 1507.35
+  },
+  {
+   "text": "But for this quarter, doing it in spring quarter--",
+   "start": 1507.35,
+   "end": 1512.1299999999999
+  },
+  {
+   "text": "as you probably know, spring quarter is actually",
+   "start": 1512.13,
+   "end": 1514.31
+  },
+  {
+   "text": "a little shorter than the other two quarters--",
+   "start": 1514.31,
+   "end": 1517.07
+  },
+  {
+   "text": "we decided to skip having people implement word2vec.",
+   "start": 1517.07,
+   "end": 1521.0
+  },
+  {
+   "text": "So don't look at the old assignment",
+   "start": 1521.0,
+   "end": 1522.62
+  },
+  {
+   "text": "2 that says, implement word2vec, or else you'll",
+   "start": 1522.62,
+   "end": 1525.3899999999999
+  },
+  {
+   "text": "be spending your time.",
+   "start": 1525.39,
+   "end": 1526.98
+  },
+  {
+   "text": "Wait for the newest assignment 2 to come out.",
+   "start": 1526.98,
+   "end": 1530.58
+  },
+  {
+   "text": "But despite that, let me just say a little bit more",
+   "start": 1530.58,
+   "end": 1535.5
+  },
+  {
+   "text": "about some of the details.",
+   "start": 1535.5,
+   "end": 1537.75
+  },
+  {
+   "text": "So why two vectors?",
+   "start": 1537.75,
+   "end": 1540.09
+  },
+  {
+   "text": "So the two vectors is it just makes",
+   "start": 1540.09,
+   "end": 1543.6599999999999
+  },
+  {
+   "text": "the math a little bit easier.",
+   "start": 1543.66,
+   "end": 1545.55
+  },
+  {
+   "text": "So if you think about the math, if you have the same vectors",
+   "start": 1545.55,
+   "end": 1551.9099999999999
+  },
+  {
+   "text": "for the center word and for the outside words,",
+   "start": 1551.91,
+   "end": 1555.16
+  },
+  {
+   "text": "well, for whatever the center word is,",
+   "start": 1555.16,
+   "end": 1558.07
+  },
+  {
+   "text": "let's say it's octopus, that when you're going through the",
+   "start": 1558.07,
+   "end": 1562.23
+  },
+  {
+   "text": "trying out every possible context",
+   "start": 1562.23,
+   "end": 1565.14
+  },
+  {
+   "text": "word for the normalization, at some point,",
+   "start": 1565.14,
+   "end": 1567.99
+  },
+  {
+   "text": "you'll hit octopus again.",
+   "start": 1567.99,
+   "end": 1569.77
+  },
+  {
+   "text": "And so at that point, you'll have a quadratic term.",
+   "start": 1569.77,
+   "end": 1573.3
+  },
+  {
+   "text": "You'll have the x squared of the octopus vector.",
+   "start": 1573.3,
+   "end": 1576.04
+  },
+  {
+   "text": "And that kind of messes up--",
+   "start": 1576.04,
+   "end": 1578.43
+  },
+  {
+   "text": "I mean you're clever people could work out the math of it,",
+   "start": 1578.43,
+   "end": 1582.01
+  },
+  {
+   "text": "but it makes the math more of a mess,",
+   "start": 1582.01,
+   "end": 1584.763
+  },
+  {
+   "text": "because every other term, it's something",
+   "start": 1584.763,
+   "end": 1586.4299999999998
+  },
+  {
+   "text": "different and it's just like ax.",
+   "start": 1586.43,
+   "end": 1588.93
+  },
+  {
+   "text": "And then at one position, you've got an x squared.",
+   "start": 1588.93,
+   "end": 1591.92
+  },
+  {
+   "text": "So it just makes the math messier.",
+   "start": 1591.92,
+   "end": 1594.54
+  },
+  {
+   "text": "And so they kept it really simple by just having",
+   "start": 1594.54,
+   "end": 1597.86
+  },
+  {
+   "text": "them be disjoint vectors.",
+   "start": 1597.86,
+   "end": 1599.6399999999999
+  },
+  {
+   "text": "But it doesn't make it better.",
+   "start": 1599.64,
+   "end": 1601.92
+  },
+  {
+   "text": "I mean, it actually turns out it works a fraction better",
+   "start": 1601.92,
+   "end": 1604.97
+  },
+  {
+   "text": "if you do it right.",
+   "start": 1604.97,
+   "end": 1607.46
+  },
+  {
+   "text": "But in practice, people have usually just estimated",
+   "start": 1607.46,
+   "end": 1611.45
+  },
+  {
+   "text": "them separately and then average them at the end.",
+   "start": 1611.45,
+   "end": 1615.27
+  },
+  {
+   "text": "If you actually look at the paper, here's Mikolov et Al.",
+   "start": 1615.27,
+   "end": 1618.81
+  },
+  {
+   "text": "You can find the 2013 paper.",
+   "start": 1618.81,
+   "end": 1622.1599999999999
+  },
+  {
+   "text": "There's actually sort of a family of methods",
+   "start": 1622.16,
+   "end": 1624.98
+  },
+  {
+   "text": "that they describe.",
+   "start": 1624.98,
+   "end": 1626.75
+  },
+  {
+   "text": "So they describe two methods, one",
+   "start": 1626.75,
+   "end": 1629.9
+  },
+  {
+   "text": "of which was that you have an inside word that's predicting",
+   "start": 1629.9,
+   "end": 1634.4
+  },
+  {
+   "text": "the words around it, and then the other one tried",
+   "start": 1634.4,
+   "end": 1637.73
+  },
+  {
+   "text": "to predict the center word from all",
+   "start": 1637.73,
+   "end": 1639.53
+  },
+  {
+   "text": "the words in the context, which was",
+   "start": 1639.53,
+   "end": 1641.24
+  },
+  {
+   "text": "called continuous bag of words in their paper.",
+   "start": 1641.24,
+   "end": 1644.14
+  },
+  {
+   "text": "The one that I've described as skip-grams,",
+   "start": 1644.14,
+   "end": 1646.64
+  },
+  {
+   "text": "which is simpler and works just great.",
+   "start": 1646.64,
+   "end": 1650.38
+  },
+  {
+   "text": "But then the other part of it is for working out",
+   "start": 1650.38,
+   "end": 1656.68
+  },
+  {
+   "text": "what loss function to be used for training.",
+   "start": 1656.68,
+   "end": 1659.78
+  },
+  {
+   "text": "And what I've presented so far is naive softmax,",
+   "start": 1659.78,
+   "end": 1666.17
+  },
+  {
+   "text": "where we just consider every possible choice of a context",
+   "start": 1666.17,
+   "end": 1669.58
+  },
+  {
+   "text": "word and just run all the math.",
+   "start": 1669.58,
+   "end": 1672.76
+  },
+  {
+   "text": "That's totally doable.",
+   "start": 1672.76,
+   "end": 1675.02
+  },
+  {
+   "text": "And with our modern super fast computers,",
+   "start": 1675.02,
+   "end": 1677.27
+  },
+  {
+   "text": "it's not even that unreasonable to do.",
+   "start": 1677.27,
+   "end": 1679.34
+  },
+  {
+   "text": "We do things like this all the time.",
+   "start": 1679.34,
+   "end": 1681.59
+  },
+  {
+   "text": "But at least at the time that they wrote their paper,",
+   "start": 1681.59,
+   "end": 1685.07
+  },
+  {
+   "text": "this seemed kind of expensive.",
+   "start": 1685.07,
+   "end": 1686.96
+  },
+  {
+   "text": "And they considered other alternatives",
+   "start": 1686.96,
+   "end": 1689.47
+  },
+  {
+   "text": "like a hierarchical softmax, which I'm not",
+   "start": 1689.47,
+   "end": 1691.78
+  },
+  {
+   "text": "going to explain right now, but I do just",
+   "start": 1691.78,
+   "end": 1694.24
+  },
+  {
+   "text": "want to explain negative sampling.",
+   "start": 1694.24,
+   "end": 1698.11
+  },
+  {
+   "text": "So this is just to see a bit of a different way of doing things.",
+   "start": 1698.11,
+   "end": 1702.31
+  },
+  {
+   "text": "So for what we did last time, we had",
+   "start": 1702.31,
+   "end": 1705.78
+  },
+  {
+   "text": "this sort of straightforward softmax equation.",
+   "start": 1705.78,
+   "end": 1709.3899999999999
+  },
+  {
+   "text": "And so in the denominator, you're",
+   "start": 1709.39,
+   "end": 1711.54
+  },
+  {
+   "text": "summing over every word in the vocabulary.",
+   "start": 1711.54,
+   "end": 1715.17
+  },
+  {
+   "text": "And so if you might have 400,000 words in your vocabulary--",
+   "start": 1715.17,
+   "end": 1719.02
+  },
+  {
+   "text": "a lot of words in human languages--",
+   "start": 1719.02,
+   "end": 1721.41
+  },
+  {
+   "text": "that's kind of a big sum, especially when",
+   "start": 1721.41,
+   "end": 1725.01
+  },
+  {
+   "text": "for each element of the sum, you're",
+   "start": 1725.01,
+   "end": 1726.81
+  },
+  {
+   "text": "taking a dot product between 100 dimensional or 300",
+   "start": 1726.81,
+   "end": 1730.95
+  },
+  {
+   "text": "dimensional vectors and then exponentiating it.",
+   "start": 1730.95,
+   "end": 1733.33
+  },
+  {
+   "text": "A lot of math going on somewhere in there.",
+   "start": 1733.33,
+   "end": 1737.1299999999999
+  },
+  {
+   "text": "So maybe we could short circuit that.",
+   "start": 1737.13,
+   "end": 1741.55
+  },
+  {
+   "text": "And so the idea of the negative sampling",
+   "start": 1741.55,
+   "end": 1744.12
+  },
+  {
+   "text": "was to say, well, rather than evaluating it",
+   "start": 1744.12,
+   "end": 1747.33
+  },
+  {
+   "text": "for every single possible word, maybe we could just sort of",
+   "start": 1747.33,
+   "end": 1752.28
+  },
+  {
+   "text": "train some simple logistic regressions",
+   "start": 1752.28,
+   "end": 1756.09
+  },
+  {
+   "text": "where they're going to say, you should like the true word",
+   "start": 1756.09,
+   "end": 1760.27
+  },
+  {
+   "text": "that's in the context.",
+   "start": 1760.27,
+   "end": 1761.9
+  },
+  {
+   "text": "And if we randomly pick a few other words,",
+   "start": 1761.9,
+   "end": 1764.66
+  },
+  {
+   "text": "you shouldn't like them very much.",
+   "start": 1764.66,
+   "end": 1767.23
+  },
+  {
+   "text": "And that's skip-gram negative sampling.",
+   "start": 1767.23,
+   "end": 1769.94
+  },
+  {
+   "text": "So that's what this looks like as an equation.",
+   "start": 1769.94,
+   "end": 1773.53
+  },
+  {
+   "text": "So we've got our center word and our actual context word.",
+   "start": 1773.53,
+   "end": 1779.12
+  },
+  {
+   "text": "And we're saying, well, let's work out",
+   "start": 1779.12,
+   "end": 1783.1299999999999
+  },
+  {
+   "text": "the term for the actual center word.",
+   "start": 1783.13,
+   "end": 1786.41
+  },
+  {
+   "text": "We'd like this to be high probability.",
+   "start": 1786.41,
+   "end": 1792.07
+  },
+  {
+   "text": "So since we're minimizing, we're going",
+   "start": 1792.07,
+   "end": 1794.08
+  },
+  {
+   "text": "to negate that and have it go down.",
+   "start": 1794.08,
+   "end": 1796.46
+  },
+  {
+   "text": "And then we're going to sample some other words,",
+   "start": 1796.46,
+   "end": 1798.92
+  },
+  {
+   "text": "and we'd like this to be the opposite.",
+   "start": 1798.92,
+   "end": 1801.34
+  },
+  {
+   "text": "But the other thing that we've changed here",
+   "start": 1801.34,
+   "end": 1803.9499999999998
+  },
+  {
+   "text": "is now we're not using the softmax anymore.",
+   "start": 1803.95,
+   "end": 1807.62
+  },
+  {
+   "text": "We're using this sigma which stands",
+   "start": 1807.62,
+   "end": 1810.6399999999999
+  },
+  {
+   "text": "for the logistic function, which is often called the sigmoid.",
+   "start": 1810.64,
+   "end": 1815.02
+  },
+  {
+   "text": "Sigmoid just means s-shaped.",
+   "start": 1815.02,
+   "end": 1817.01
+  },
+  {
+   "text": "But you could actually have an infinity of s-shaped functions.",
+   "start": 1817.01,
+   "end": 1821.19
+  },
+  {
+   "text": "And the one that we actually use is the logistic function.",
+   "start": 1821.19,
+   "end": 1824.76
+  },
+  {
+   "text": "So the logistic function has this form and maps",
+   "start": 1824.76,
+   "end": 1829.52
+  },
+  {
+   "text": "from any real number to a probability between 0 and 1.",
+   "start": 1829.52,
+   "end": 1835.55
+  },
+  {
+   "text": "So what we're wanting to say at that point",
+   "start": 1835.55,
+   "end": 1838.6399999999999
+  },
+  {
+   "text": "is for the real outside world, we're",
+   "start": 1838.64,
+   "end": 1842.99
+  },
+  {
+   "text": "hoping that this dot product is large",
+   "start": 1842.99,
+   "end": 1845.72
+  },
+  {
+   "text": "so its probability is near 1.",
+   "start": 1845.72,
+   "end": 1848.69
+  },
+  {
+   "text": "And so that will then help with the minimization.",
+   "start": 1848.69,
+   "end": 1852.93
+  },
+  {
+   "text": "And for the other words, we'd like their probability",
+   "start": 1852.93,
+   "end": 1856.52
+  },
+  {
+   "text": "to be small.",
+   "start": 1856.52,
+   "end": 1858.8
+  },
+  {
+   "text": "So we'd like them to appear sort of over here.",
+   "start": 1858.8,
+   "end": 1863.84
+  },
+  {
+   "text": "And that's what this is calculating.",
+   "start": 1863.84,
+   "end": 1866.1899999999998
+  },
+  {
+   "text": "But as written, it's sort of sticking the minus",
+   "start": 1866.19,
+   "end": 1868.76
+  },
+  {
+   "text": "sign on the inside there, which works because this is symmetric.",
+   "start": 1868.76,
+   "end": 1873.39
+  },
+  {
+   "text": "So you're wanting to be over here,",
+   "start": 1873.39,
+   "end": 1876.48
+  },
+  {
+   "text": "which means that if you negate it,",
+   "start": 1876.48,
+   "end": 1878.45
+  },
+  {
+   "text": "you'll be on this side, which will be large.",
+   "start": 1878.45,
+   "end": 1880.683
+  },
+  {
+   "text": "And so then the final bit of this, which is the asterisk,",
+   "start": 1888.16,
+   "end": 1891.7
+  },
+  {
+   "text": "is--",
+   "start": 1891.7,
+   "end": 1892.22
+  },
+  {
+   "text": "so we're going to pick a few words.",
+   "start": 1892.22,
+   "end": 1894.79
+  },
+  {
+   "text": "It might only be five or 10 that are our negative samples.",
+   "start": 1894.79,
+   "end": 1899.29
+  },
+  {
+   "text": "But for picking those words, what works well is not just",
+   "start": 1899.29,
+   "end": 1904.99
+  },
+  {
+   "text": "to pick sort of randomly uniformly from all the 400,000",
+   "start": 1904.99,
+   "end": 1910.36
+  },
+  {
+   "text": "words in our vocab.",
+   "start": 1910.36,
+   "end": 1912.11
+  },
+  {
+   "text": "What you basically want to do is be paying attention",
+   "start": 1912.11,
+   "end": 1915.9099999999999
+  },
+  {
+   "text": "to how common the words are.",
+   "start": 1915.91,
+   "end": 1917.69
+  },
+  {
+   "text": "So something like that is a really common word.",
+   "start": 1917.69,
+   "end": 1920.57
+  },
+  {
+   "text": "And so we refer to that as the unigram distribution.",
+   "start": 1920.57,
+   "end": 1924.028
+  },
+  {
+   "text": "That means you're sort of just taking",
+   "start": 1924.028,
+   "end": 1925.57
+  },
+  {
+   "text": "individual words independently how commonly they are.",
+   "start": 1925.57,
+   "end": 1929.1499999999999
+  },
+  {
+   "text": "So about 10% of the time, you'd be choosing the.",
+   "start": 1929.15,
+   "end": 1932.86
+  },
+  {
+   "text": "But so that's sort of roughly what",
+   "start": 1932.86,
+   "end": 1935.4099999999999
+  },
+  {
+   "text": "you want to do for sampling, but people",
+   "start": 1935.41,
+   "end": 1937.71
+  },
+  {
+   "text": "have found that you can actually do even a bit better than that.",
+   "start": 1937.71,
+   "end": 1941.2
+  },
+  {
+   "text": "So the standard thing that they presented for word2vec is",
+   "start": 1941.2,
+   "end": 1945.24
+  },
+  {
+   "text": "you're taking the unigram probability of the word",
+   "start": 1945.24,
+   "end": 1948.78
+  },
+  {
+   "text": "and raising it to the power 3/4.",
+   "start": 1948.78,
+   "end": 1952.44
+  },
+  {
+   "text": "What does that end up doing--",
+   "start": 1952.44,
+   "end": 1956.67
+  },
+  {
+   "text": "question for the audience--",
+   "start": 1956.67,
+   "end": 1958.62
+  },
+  {
+   "text": "if I take probabilities and raise them to the 3/4?",
+   "start": 1958.62,
+   "end": 1963.6
+  },
+  {
+   "text": "[INAUDIBLE] less frequent words just become sampling more.",
+   "start": 1963.6,
+   "end": 1969.0
+  },
+  {
+   "text": "Correct.",
+   "start": 1969.0,
+   "end": 1970.0
+  },
+  {
+   "text": "Yeah, so raising it to the 3/4 means that you're sort",
+   "start": 1970.0,
+   "end": 1975.54
+  },
+  {
+   "text": "of somewhat upping the probability of the less frequent",
+   "start": 1975.54,
+   "end": 1980.73
+  },
+  {
+   "text": "word.",
+   "start": 1980.73,
+   "end": 1981.4
+  },
+  {
+   "text": "So you're sort of in between having every word uniform",
+   "start": 1981.4,
+   "end": 1986.97
+  },
+  {
+   "text": "and exactly using their relative frequencies in the text.",
+   "start": 1986.97,
+   "end": 1990.97
+  },
+  {
+   "text": "You're sort of moving a little bit in the direction of uniform.",
+   "start": 1990.97,
+   "end": 1994.21
+  },
+  {
+   "text": "And so you get better results by going somewhat in the distance",
+   "start": 1994.21,
+   "end": 1998.53
+  },
+  {
+   "text": "of sampling more uniformly, but you don't want to go all the way",
+   "start": 1998.53,
+   "end": 2002.67
+  },
+  {
+   "text": "there, which would correspond to, I guess,",
+   "start": 2002.67,
+   "end": 2005.5
+  },
+  {
+   "text": "putting a 0 in there rather than a 3/4.",
+   "start": 2005.5,
+   "end": 2008.673
+  },
+  {
+   "text": "Let's see.",
+   "start": 2016.14,
+   "end": 2016.96
+  },
+  {
+   "text": "I had an aside here, but time rushes along.",
+   "start": 2016.96,
+   "end": 2020.56
+  },
+  {
+   "text": "So let's not bother with this side.",
+   "start": 2020.56,
+   "end": 2022.1499999999999
+  },
+  {
+   "text": "It's not that important.",
+   "start": 2022.15,
+   "end": 2023.88
+  },
+  {
+   "text": "So that's the word2vec algorithm that we've seen",
+   "start": 2023.88,
+   "end": 2028.95
+  },
+  {
+   "text": "all of in its different forms.",
+   "start": 2028.95,
+   "end": 2034.38
+  },
+  {
+   "text": "A reasonable wonder that you could have at this point",
+   "start": 2034.38,
+   "end": 2039.21
+  },
+  {
+   "text": "is, this seems a kind of a weird way of doing",
+   "start": 2039.21,
+   "end": 2045.33
+  },
+  {
+   "text": "what we're wanting to do.",
+   "start": 2045.33,
+   "end": 2047.01
+  },
+  {
+   "text": "The idea is, look, we have this text, we have words,",
+   "start": 2047.01,
+   "end": 2052.42
+  },
+  {
+   "text": "and we have words in the context of words.",
+   "start": 2052.42,
+   "end": 2055.65
+  },
+  {
+   "text": "It sort of seems like an obvious thing to do would be to say,",
+   "start": 2055.65,
+   "end": 2059.46
+  },
+  {
+   "text": "let's just count some statistics.",
+   "start": 2059.46,
+   "end": 2061.739
+  },
+  {
+   "text": "We have words and there are other words",
+   "start": 2061.739,
+   "end": 2063.679
+  },
+  {
+   "text": "that occur in their context.",
+   "start": 2063.679,
+   "end": 2065.19
+  },
+  {
+   "text": "So let's just see how often the word swim",
+   "start": 2065.19,
+   "end": 2068.36
+  },
+  {
+   "text": "occurs next to octopus, and how often the word fish occurs next",
+   "start": 2068.36,
+   "end": 2072.739
+  },
+  {
+   "text": "to octopus.",
+   "start": 2072.739,
+   "end": 2073.65
+  },
+  {
+   "text": "Let's get some counts and see how often words occur",
+   "start": 2073.65,
+   "end": 2078.199
+  },
+  {
+   "text": "in the context of other words.",
+   "start": 2078.199,
+   "end": 2079.98
+  },
+  {
+   "text": "And maybe we could use that to calculate",
+   "start": 2079.98,
+   "end": 2083.719
+  },
+  {
+   "text": "some form of word vectors.",
+   "start": 2083.719,
+   "end": 2086.63
+  },
+  {
+   "text": "And so that's something that people have already",
+   "start": 2086.63,
+   "end": 2089.719
+  },
+  {
+   "text": "also considered.",
+   "start": 2089.719,
+   "end": 2091.08
+  },
+  {
+   "text": "So if we use the same kind of idea of a context window,",
+   "start": 2091.08,
+   "end": 2095.04
+  },
+  {
+   "text": "we could just make a matrix of how often words occur",
+   "start": 2095.04,
+   "end": 2098.63
+  },
+  {
+   "text": "in the context of other words.",
+   "start": 2098.63,
+   "end": 2100.5
+  },
+  {
+   "text": "And so here's a baby example.",
+   "start": 2100.5,
+   "end": 2103.02
+  },
+  {
+   "text": "My corpus is I like deep learning, I like NLP,",
+   "start": 2103.02,
+   "end": 2106.53
+  },
+  {
+   "text": "I enjoy flying.",
+   "start": 2106.53,
+   "end": 2108.56
+  },
+  {
+   "text": "And my context window I'm using is just one word",
+   "start": 2108.56,
+   "end": 2111.9
+  },
+  {
+   "text": "to the left and the right.",
+   "start": 2111.9,
+   "end": 2113.38
+  },
+  {
+   "text": "And then I can make this kind of co-occurrence count matrix",
+   "start": 2113.38,
+   "end": 2118.92
+  },
+  {
+   "text": "where I'm putting in the counts of different words",
+   "start": 2118.92,
+   "end": 2122.01
+  },
+  {
+   "text": "in every context.",
+   "start": 2122.01,
+   "end": 2123.4
+  },
+  {
+   "text": "And because my corpus is so small, everything in the matrix",
+   "start": 2123.4,
+   "end": 2129.21
+  },
+  {
+   "text": "is a 0 or 1, except for right here where I've got the twos,",
+   "start": 2129.21,
+   "end": 2132.52
+  },
+  {
+   "text": "because I have I like twice.",
+   "start": 2132.52,
+   "end": 2134.68
+  },
+  {
+   "text": "But in principle, I've got a matrix",
+   "start": 2134.68,
+   "end": 2136.8599999999997
+  },
+  {
+   "text": "of counts for all the different counts here.",
+   "start": 2136.86,
+   "end": 2140.7
+  },
+  {
+   "text": "So maybe this gives me a word vector.",
+   "start": 2140.7,
+   "end": 2146.16
+  },
+  {
+   "text": "Here's a word vector for deep.",
+   "start": 2146.16,
+   "end": 2148.89
+  },
+  {
+   "text": "It's this long vector here.",
+   "start": 2148.89,
+   "end": 2150.8799999999997
+  },
+  {
+   "text": "And I could just say that is my word vector.",
+   "start": 2150.88,
+   "end": 2153.82
+  },
+  {
+   "text": "And indeed, sometimes people have done that,",
+   "start": 2153.82,
+   "end": 2156.73
+  },
+  {
+   "text": "but they're kind of ungainly word vectors because if we have",
+   "start": 2156.73,
+   "end": 2161.79
+  },
+  {
+   "text": "400,000 words in our vocabulary, the size of this matrix is",
+   "start": 2161.79,
+   "end": 2166.32
+  },
+  {
+   "text": "400,000 by 400,000, which is a lot worse than our word vectors,",
+   "start": 2166.32,
+   "end": 2172.54
+  },
+  {
+   "text": "because if we're making them only 100 dimensional",
+   "start": 2172.54,
+   "end": 2174.97
+  },
+  {
+   "text": "and we've only got 400,000 by 100,",
+   "start": 2174.97,
+   "end": 2178.72
+  },
+  {
+   "text": "which is still a big number, but it's a lot smaller than 400,000",
+   "start": 2178.72,
+   "end": 2182.43
+  },
+  {
+   "text": "times 400,000.",
+   "start": 2182.43,
+   "end": 2183.94
+  },
+  {
+   "text": "So that's inconvenient.",
+   "start": 2183.94,
+   "end": 2185.62
+  },
+  {
+   "text": "So when people have started with these kind",
+   "start": 2185.62,
+   "end": 2188.97
+  },
+  {
+   "text": "of co-occurrence matrix, the general thing",
+   "start": 2188.97,
+   "end": 2192.48
+  },
+  {
+   "text": "that people have done is to say, well,",
+   "start": 2192.48,
+   "end": 2195.43
+  },
+  {
+   "text": "somehow we want to reduce the dimensionality of that matrix",
+   "start": 2195.43,
+   "end": 2199.9199999999996
+  },
+  {
+   "text": "so that we have a smaller matrix to deal with.",
+   "start": 2199.92,
+   "end": 2204.69
+  },
+  {
+   "text": "And so then how can we reduce the dimensionality",
+   "start": 2204.69,
+   "end": 2208.38
+  },
+  {
+   "text": "of the matrix?",
+   "start": 2208.38,
+   "end": 2209.62
+  },
+  {
+   "text": "And at this point, if you remember your linear algebra",
+   "start": 2209.62,
+   "end": 2213.15
+  },
+  {
+   "text": "and stuff like that, you should be thinking of things like PCA.",
+   "start": 2213.15,
+   "end": 2217.05
+  },
+  {
+   "text": "And in particular, if you want it",
+   "start": 2217.05,
+   "end": 2218.52
+  },
+  {
+   "text": "to work for any matrix of any shape,",
+   "start": 2218.52,
+   "end": 2220.93
+  },
+  {
+   "text": "there's the singular value decomposition.",
+   "start": 2220.93,
+   "end": 2224.44
+  },
+  {
+   "text": "So there's the classic singular value decomposition",
+   "start": 2224.44,
+   "end": 2227.85
+  },
+  {
+   "text": "for any matrix, you can rewrite it",
+   "start": 2227.85,
+   "end": 2230.86
+  },
+  {
+   "text": "as a product of three matrices, a U and a V",
+   "start": 2230.86,
+   "end": 2235.0
+  },
+  {
+   "text": "which are both orthonormal, which",
+   "start": 2235.0,
+   "end": 2237.85
+  },
+  {
+   "text": "means that you get these independent vectors,",
+   "start": 2237.85,
+   "end": 2246.5499999999997
+  },
+  {
+   "text": "they're orthogonal to each other.",
+   "start": 2246.55,
+   "end": 2249.64
+  },
+  {
+   "text": "And then in the middle, we have the singular vectors,",
+   "start": 2249.64,
+   "end": 2254.15
+  },
+  {
+   "text": "which are ordered in size.",
+   "start": 2254.15,
+   "end": 2255.98
+  },
+  {
+   "text": "This is the most important singular vector.",
+   "start": 2255.98,
+   "end": 2258.23
+  },
+  {
+   "text": "And these are sort of waiting terms",
+   "start": 2258.23,
+   "end": 2260.35
+  },
+  {
+   "text": "on the different number of the different dimensions.",
+   "start": 2260.35,
+   "end": 2264.89
+  },
+  {
+   "text": "And so this is of the full SVD decomposition.",
+   "start": 2264.89,
+   "end": 2269.35
+  },
+  {
+   "text": "But part of it is irrelevant because if I've",
+   "start": 2269.35,
+   "end": 2272.7999999999997
+  },
+  {
+   "text": "got this picture, nothing is happening in the part that's",
+   "start": 2272.8,
+   "end": 2276.58
+  },
+  {
+   "text": "shown in yellow there.",
+   "start": 2276.58,
+   "end": 2278.86
+  },
+  {
+   "text": "But if you want--",
+   "start": 2278.86,
+   "end": 2280.9
+  },
+  {
+   "text": "at the moment, this is just a full decomposition.",
+   "start": 2280.9,
+   "end": 2287.48
+  },
+  {
+   "text": "But if we're wanting to have smaller low dimensional vectors,",
+   "start": 2287.48,
+   "end": 2291.3
+  },
+  {
+   "text": "well, the next trick we pull is we",
+   "start": 2291.3,
+   "end": 2293.72
+  },
+  {
+   "text": "say, well, we know where the smallest singular vectors are.",
+   "start": 2293.72,
+   "end": 2297.45
+  },
+  {
+   "text": "So we could just set them to zero.",
+   "start": 2297.45,
+   "end": 2300.0
+  },
+  {
+   "text": "And if we did that, then more of this goes away,",
+   "start": 2300.0,
+   "end": 2303.56
+  },
+  {
+   "text": "and we end up with two dimensional representations",
+   "start": 2303.56,
+   "end": 2307.88
+  },
+  {
+   "text": "of our words.",
+   "start": 2307.88,
+   "end": 2309.69
+  },
+  {
+   "text": "And so that gives us another way of forming low dimensional word",
+   "start": 2309.69,
+   "end": 2315.83
+  },
+  {
+   "text": "representations.",
+   "start": 2315.83,
+   "end": 2317.9
+  },
+  {
+   "text": "And this had actually been explored",
+   "start": 2317.9,
+   "end": 2320.39
+  },
+  {
+   "text": "before modern neural word vectors",
+   "start": 2320.39,
+   "end": 2323.25
+  },
+  {
+   "text": "and using algorithms such as latent semantic analysis.",
+   "start": 2323.25,
+   "end": 2327.47
+  },
+  {
+   "text": "And it is sort of half worked, but it never worked very well.",
+   "start": 2327.47,
+   "end": 2334.5899999999997
+  },
+  {
+   "text": "But some people, especially in psychology,",
+   "start": 2334.59,
+   "end": 2337.53
+  },
+  {
+   "text": "had kept on working on it.",
+   "start": 2337.53,
+   "end": 2339.83
+  },
+  {
+   "text": "And among other people in the early 2000,",
+   "start": 2339.83,
+   "end": 2343.7999999999997
+  },
+  {
+   "text": "there was this grad student, Doug Rohde,",
+   "start": 2343.8,
+   "end": 2346.76
+  },
+  {
+   "text": "who kept on working on it, and he came up with an algorithm",
+   "start": 2346.76,
+   "end": 2351.76
+  },
+  {
+   "text": "that he called COALS.",
+   "start": 2351.76,
+   "end": 2354.17
+  },
+  {
+   "text": "And he'd known as other people before him",
+   "start": 2354.17,
+   "end": 2358.75
+  },
+  {
+   "text": "had known that just sort of doing an SVD on raw count",
+   "start": 2358.75,
+   "end": 2362.5
+  },
+  {
+   "text": "didn't seem to give you word vectors that worked very well.",
+   "start": 2362.5,
+   "end": 2366.28
+  },
+  {
+   "text": "But he had some ideas to do better than that.",
+   "start": 2366.28,
+   "end": 2369.16
+  },
+  {
+   "text": "So one thing that helps a lot is if you log the frequencies.",
+   "start": 2369.16,
+   "end": 2373.79
+  },
+  {
+   "text": "So you can put log frequencies in the cells.",
+   "start": 2373.79,
+   "end": 2377.5
+  },
+  {
+   "text": "But then he sort of used some other ideas, some of which",
+   "start": 2377.5,
+   "end": 2382.12
+  },
+  {
+   "text": "were also picked up in word2vec, one of which",
+   "start": 2382.12,
+   "end": 2385.0299999999997
+  },
+  {
+   "text": "is ramping the windows so that you count closer words more",
+   "start": 2385.03,
+   "end": 2388.57
+  },
+  {
+   "text": "than further away words.",
+   "start": 2388.57,
+   "end": 2391.24
+  },
+  {
+   "text": "He used Pearson correlations instead of counts, et cetera,",
+   "start": 2391.24,
+   "end": 2394.9399999999996
+  },
+  {
+   "text": "but he ended up coming up with a low dimensional version of word",
+   "start": 2394.94,
+   "end": 2399.52
+  },
+  {
+   "text": "vectors that are sort of ultimately",
+   "start": 2399.52,
+   "end": 2401.53
+  },
+  {
+   "text": "still based on an SVD.",
+   "start": 2401.53,
+   "end": 2404.56
+  },
+  {
+   "text": "And he got out these word vectors.",
+   "start": 2404.56,
+   "end": 2407.25
+  },
+  {
+   "text": "And interestingly, sort of no one really noticed at the time.",
+   "start": 2407.25,
+   "end": 2411.93
+  },
+  {
+   "text": "But Doug Rohde in his dissertation",
+   "start": 2411.93,
+   "end": 2414.77
+  },
+  {
+   "text": "effectively discovered this same property",
+   "start": 2414.77,
+   "end": 2417.89
+  },
+  {
+   "text": "of having linear semantic components.",
+   "start": 2417.89,
+   "end": 2420.48
+  },
+  {
+   "text": "So look, here we go.",
+   "start": 2420.48,
+   "end": 2421.908
+  },
+  {
+   "text": "Here's one of them.",
+   "start": 2421.908,
+   "end": 2422.7
+  },
+  {
+   "text": "So this is actually a picture from his dissertation.",
+   "start": 2422.7,
+   "end": 2425.8799999999997
+  },
+  {
+   "text": "And look here, we've got this meaning component,",
+   "start": 2425.88,
+   "end": 2429.15
+  },
+  {
+   "text": "which is doer of an event.",
+   "start": 2429.15,
+   "end": 2430.98
+  },
+  {
+   "text": "And he's essentially shown with the way he's processed his word",
+   "start": 2430.98,
+   "end": 2434.51
+  },
+  {
+   "text": "vectors, that the doer of an event",
+   "start": 2434.51,
+   "end": 2437.42
+  },
+  {
+   "text": "is a linear meaning component that you",
+   "start": 2437.42,
+   "end": 2439.88
+  },
+  {
+   "text": "can use to move between a verb and the doer of the verb.",
+   "start": 2439.88,
+   "end": 2444.6
+  },
+  {
+   "text": "Kind of cool.",
+   "start": 2444.6,
+   "end": 2445.89
+  },
+  {
+   "text": "But he didn't become famous because no one",
+   "start": 2445.89,
+   "end": 2448.31
+  },
+  {
+   "text": "was paying attention to what he had come up with.",
+   "start": 2448.31,
+   "end": 2451.92
+  },
+  {
+   "text": "So once word2vec became popular, that",
+   "start": 2451.92,
+   "end": 2456.92
+  },
+  {
+   "text": "was something that I was kind of interested in.",
+   "start": 2456.92,
+   "end": 2461.01
+  },
+  {
+   "text": "And so working together with a postdoc, Jeffrey Pennington,",
+   "start": 2461.01,
+   "end": 2466.48
+  },
+  {
+   "text": "we thought that there was interest",
+   "start": 2466.48,
+   "end": 2470.95
+  },
+  {
+   "text": "in this space of having doing things with matrices of counts,",
+   "start": 2470.95,
+   "end": 2476.3599999999997
+  },
+  {
+   "text": "and how do you then get them to work well",
+   "start": 2476.36,
+   "end": 2479.38
+  },
+  {
+   "text": "as word vectors in the same way that word2vec worked well",
+   "start": 2479.38,
+   "end": 2482.71
+  },
+  {
+   "text": "as word vectors.",
+   "start": 2482.71,
+   "end": 2483.92
+  },
+  {
+   "text": "And so that's what led into the GloVe algorithm.",
+   "start": 2483.92,
+   "end": 2488.09
+  },
+  {
+   "text": "That was what I was actually showing you.",
+   "start": 2488.09,
+   "end": 2490.25
+  },
+  {
+   "text": "And so what we wanted was to say, look,",
+   "start": 2490.25,
+   "end": 2495.5
+  },
+  {
+   "text": "we want a model in which linear components adding or subtracting",
+   "start": 2495.5,
+   "end": 2502.09
+  },
+  {
+   "text": "a vector and a vector space correspond to a meaning",
+   "start": 2502.09,
+   "end": 2506.23
+  },
+  {
+   "text": "difference, how can we do that.",
+   "start": 2506.23,
+   "end": 2509.86
+  },
+  {
+   "text": "And Geoffrey did good thinking and math",
+   "start": 2509.86,
+   "end": 2515.35
+  },
+  {
+   "text": "and thought about that for a bit.",
+   "start": 2515.35,
+   "end": 2518.21
+  },
+  {
+   "text": "And his solution was to say, well,",
+   "start": 2518.21,
+   "end": 2521.45
+  },
+  {
+   "text": "if we think of the ratios of co-occurrence probabilities can",
+   "start": 2521.45,
+   "end": 2527.24
+  },
+  {
+   "text": "encode meaning components-- so if we can make",
+   "start": 2527.24,
+   "end": 2530.2099999999996
+  },
+  {
+   "text": "a ratio of co-occurrence probabilities",
+   "start": 2530.21,
+   "end": 2532.85
+  },
+  {
+   "text": "into something linear in the vector space,",
+   "start": 2532.85,
+   "end": 2535.68
+  },
+  {
+   "text": "we'll get the kind of result that word2vec or Doug Rohde got.",
+   "start": 2535.68,
+   "end": 2540.71
+  },
+  {
+   "text": "So what does that mean?",
+   "start": 2540.71,
+   "end": 2542.52
+  },
+  {
+   "text": "Well, so if you start thinking of words occurring",
+   "start": 2542.52,
+   "end": 2545.93
+  },
+  {
+   "text": "in the context of ice, you might think",
+   "start": 2545.93,
+   "end": 2548.69
+  },
+  {
+   "text": "that sort of solid and water are likely to occur",
+   "start": 2548.69,
+   "end": 2551.33
+  },
+  {
+   "text": "near ice and gas or random word like random aren't",
+   "start": 2551.33,
+   "end": 2556.49
+  },
+  {
+   "text": "likely to occur near ice.",
+   "start": 2556.49,
+   "end": 2558.7999999999997
+  },
+  {
+   "text": "And similarly for steam, you'd expect",
+   "start": 2558.8,
+   "end": 2563.42
+  },
+  {
+   "text": "that gas and water are likely to occur near steam,",
+   "start": 2563.42,
+   "end": 2567.9
+  },
+  {
+   "text": "but probably not solid or random.",
+   "start": 2567.9,
+   "end": 2570.54
+  },
+  {
+   "text": "And, well, if you're just looking at one of these",
+   "start": 2570.54,
+   "end": 2573.32
+  },
+  {
+   "text": "don't really get meaning components",
+   "start": 2573.32,
+   "end": 2575.45
+  },
+  {
+   "text": "because you get something that's large here or large here.",
+   "start": 2575.45,
+   "end": 2579.75
+  },
+  {
+   "text": "But if you then look at the ratio of two",
+   "start": 2579.75,
+   "end": 2583.33
+  },
+  {
+   "text": "of these co-occurrence probabilities,",
+   "start": 2583.33,
+   "end": 2585.86
+  },
+  {
+   "text": "then what you get out is that for solid, it's",
+   "start": 2585.86,
+   "end": 2589.75
+  },
+  {
+   "text": "going to be large, and for gas, it's going to be small.",
+   "start": 2589.75,
+   "end": 2595.76
+  },
+  {
+   "text": "And so you're getting a direction",
+   "start": 2595.76,
+   "end": 2598.42
+  },
+  {
+   "text": "in the space, which will correspond",
+   "start": 2598.42,
+   "end": 2600.46
+  },
+  {
+   "text": "to the solid, liquid, gas dimension of physics.",
+   "start": 2600.46,
+   "end": 2605.5
+  },
+  {
+   "text": "Whereas for the other words, it will be about one.",
+   "start": 2605.5,
+   "end": 2608.92
+  },
+  {
+   "text": "This is just the wave your hands.",
+   "start": 2608.92,
+   "end": 2612.68
+  },
+  {
+   "text": "This was the conception of the idea.",
+   "start": 2612.68,
+   "end": 2614.8399999999997
+  },
+  {
+   "text": "But if you actually do the counts, this actually works out.",
+   "start": 2614.84,
+   "end": 2617.63
+  },
+  {
+   "text": "So using real data, this is what you get for co-occurrence.",
+   "start": 2617.63,
+   "end": 2622.22
+  },
+  {
+   "text": "And indeed, you kind of get these sort of factors of 10",
+   "start": 2622.22,
+   "end": 2626.5899999999997
+  },
+  {
+   "text": "in both of these directions of these two",
+   "start": 2626.59,
+   "end": 2628.99
+  },
+  {
+   "text": "and the numbers over there are approximately one.",
+   "start": 2628.99,
+   "end": 2633.25
+  },
+  {
+   "text": "So Jeffrey's idea was, well, we're",
+   "start": 2633.25,
+   "end": 2636.91
+  },
+  {
+   "text": "going to start with a co-occurrence count matrix,",
+   "start": 2636.91,
+   "end": 2641.0499999999997
+  },
+  {
+   "text": "and we want to make this turn into a linear component.",
+   "start": 2641.05,
+   "end": 2647.49
+  },
+  {
+   "text": "Well, how do you do that?",
+   "start": 2647.49,
+   "end": 2648.9399999999996
+  },
+  {
+   "text": "Well, first of all, it sort of makes sense",
+   "start": 2648.94,
+   "end": 2651.24
+  },
+  {
+   "text": "immediately that you should be putting a log in,",
+   "start": 2651.24,
+   "end": 2653.74
+  },
+  {
+   "text": "because once you put a log in, this ratio will",
+   "start": 2653.74,
+   "end": 2656.9399999999996
+  },
+  {
+   "text": "be being turned into something that's subtracted.",
+   "start": 2656.94,
+   "end": 2660.51
+  },
+  {
+   "text": "And so simply, all you have to do",
+   "start": 2660.51,
+   "end": 2663.39
+  },
+  {
+   "text": "is have a log bilinear model where",
+   "start": 2663.39,
+   "end": 2666.2999999999997
+  },
+  {
+   "text": "the dot product of two word vectors models",
+   "start": 2666.3,
+   "end": 2670.74
+  },
+  {
+   "text": "this conditional probability.",
+   "start": 2670.74,
+   "end": 2672.85
+  },
+  {
+   "text": "And then the difference between two vectors",
+   "start": 2672.85,
+   "end": 2676.23
+  },
+  {
+   "text": "will be corresponding to this log",
+   "start": 2676.23,
+   "end": 2678.45
+  },
+  {
+   "text": "of the ratio of their co-occurrence probabilities.",
+   "start": 2678.45,
+   "end": 2682.5
+  },
+  {
+   "text": "So that was basically the glove model.",
+   "start": 2682.5,
+   "end": 2686.28
+  },
+  {
+   "text": "So you're wanting to model this dot product such",
+   "start": 2686.28,
+   "end": 2693.39
+  },
+  {
+   "text": "that it's being close to the log of the co-occurrence",
+   "start": 2693.39,
+   "end": 2697.2999999999997
+  },
+  {
+   "text": "probability, but you do a little bit of extra work",
+   "start": 2697.3,
+   "end": 2700.69
+  },
+  {
+   "text": "to have some bias terms and some frequency thresholds which",
+   "start": 2700.69,
+   "end": 2705.25
+  },
+  {
+   "text": "aren't very important.",
+   "start": 2705.25,
+   "end": 2707.11
+  },
+  {
+   "text": "So I'm going to skip past them.",
+   "start": 2707.11,
+   "end": 2708.95
+  },
+  {
+   "text": "But I think that basic intuition as to what's the important thing",
+   "start": 2708.95,
+   "end": 2714.0099999999998
+  },
+  {
+   "text": "to get linear meaning components is a good one to know about.",
+   "start": 2714.01,
+   "end": 2717.7050000000004
+  },
+  {
+   "text": "Is everyone good to there?",
+   "start": 2721.27,
+   "end": 2723.94
+  },
+  {
+   "text": "Cool.",
+   "start": 2723.94,
+   "end": 2725.59
+  },
+  {
+   "text": "Yes.",
+   "start": 2725.59,
+   "end": 2726.7
+  },
+  {
+   "text": "I noticed the original x matrix you showed",
+   "start": 2726.7,
+   "end": 2730.0899999999997
+  },
+  {
+   "text": "was like 3 by 5 or something.",
+   "start": 2730.09,
+   "end": 2732.02
+  },
+  {
+   "text": "Shouldn't it be square?",
+   "start": 2732.02,
+   "end": 2733.31
+  },
+  {
+   "text": "So yeah, I mean, if you're doing--",
+   "start": 2733.31,
+   "end": 2735.65
+  },
+  {
+   "text": "sorry, yeah.",
+   "start": 2735.65,
+   "end": 2736.7
+  },
+  {
+   "text": "I maybe should have just shown you a square one.",
+   "start": 2736.7,
+   "end": 2739.21
+  },
+  {
+   "text": "If you were just doing vocabulary to vocabulary,",
+   "start": 2739.21,
+   "end": 2741.8
+  },
+  {
+   "text": "yes, it should be square.",
+   "start": 2741.8,
+   "end": 2743.71
+  },
+  {
+   "text": "But there was a bit in the slides",
+   "start": 2743.71,
+   "end": 2745.153
+  },
+  {
+   "text": "that I didn't mention that there was another way you could do it",
+   "start": 2745.153,
+   "end": 2747.8199999999997
+  },
+  {
+   "text": "where you did it words versus documents",
+   "start": 2747.82,
+   "end": 2750.41
+  },
+  {
+   "text": "and then it would be non-square.",
+   "start": 2750.41,
+   "end": 2752.1099999999997
+  },
+  {
+   "text": "But yeah, you're right.",
+   "start": 2752.11,
+   "end": 2753.32
+  },
+  {
+   "text": "So we can just consider the square case.",
+   "start": 2753.32,
+   "end": 2758.405
+  },
+  {
+   "text": "Hey, I showed you that demo of the glove vectors,",
+   "start": 2762.86,
+   "end": 2765.58
+  },
+  {
+   "text": "and they work great, didn't they?",
+   "start": 2765.58,
+   "end": 2768.69
+  },
+  {
+   "text": "So these are good vectors.",
+   "start": 2768.69,
+   "end": 2771.0
+  },
+  {
+   "text": "But in general, in NLP, we'd like",
+   "start": 2771.0,
+   "end": 2774.03
+  },
+  {
+   "text": "to have things that we can evaluate and know",
+   "start": 2774.03,
+   "end": 2777.42
+  },
+  {
+   "text": "whether things are really good.",
+   "start": 2777.42,
+   "end": 2779.61
+  },
+  {
+   "text": "And so everywhere through the course,",
+   "start": 2779.61,
+   "end": 2783.55
+  },
+  {
+   "text": "we're going to want to evaluate things and work out",
+   "start": 2783.55,
+   "end": 2785.82
+  },
+  {
+   "text": "how good they are and what's better and what's worse.",
+   "start": 2785.82,
+   "end": 2789.81
+  },
+  {
+   "text": "And so one of the fundamental notions of evaluation",
+   "start": 2789.81,
+   "end": 2793.44
+  },
+  {
+   "text": "that will come up again and again",
+   "start": 2793.44,
+   "end": 2794.97
+  },
+  {
+   "text": "is intrinsic and extrinsic evaluations.",
+   "start": 2794.97,
+   "end": 2798.1
+  },
+  {
+   "text": "So an intrinsic valuation is where",
+   "start": 2798.1,
+   "end": 2801.12
+  },
+  {
+   "text": "you are doing a very specific internal subtask",
+   "start": 2801.12,
+   "end": 2806.38
+  },
+  {
+   "text": "and you just try and score whether it's good or bad.",
+   "start": 2806.38,
+   "end": 2809.23
+  },
+  {
+   "text": "So normally, intrinsic evaluations",
+   "start": 2809.23,
+   "end": 2811.86
+  },
+  {
+   "text": "are fast to compute, help you understand the components",
+   "start": 2811.86,
+   "end": 2815.37
+  },
+  {
+   "text": "component you're building, but they",
+   "start": 2815.37,
+   "end": 2817.5699999999997
+  },
+  {
+   "text": "are sort of distant from your downstream task",
+   "start": 2817.57,
+   "end": 2820.79
+  },
+  {
+   "text": "and improving the numbers internally may or may not",
+   "start": 2820.79,
+   "end": 2823.54
+  },
+  {
+   "text": "help you.",
+   "start": 2823.54,
+   "end": 2825.07
+  },
+  {
+   "text": "And that's the contrast with an extrinsic evaluation, which",
+   "start": 2825.07,
+   "end": 2830.38
+  },
+  {
+   "text": "is that you've got some real task you want",
+   "start": 2830.38,
+   "end": 2833.11
+  },
+  {
+   "text": "to do question answering or document summarization",
+   "start": 2833.11,
+   "end": 2836.74
+  },
+  {
+   "text": "or machine translation.",
+   "start": 2836.74,
+   "end": 2839.1099999999997
+  },
+  {
+   "text": "And you want to know whether some clever bit",
+   "start": 2839.11,
+   "end": 2842.02
+  },
+  {
+   "text": "of internal modeling will help you on that task.",
+   "start": 2842.02,
+   "end": 2846.53
+  },
+  {
+   "text": "So then you have to run an entire system",
+   "start": 2846.53,
+   "end": 2849.55
+  },
+  {
+   "text": "and work out downstream accuracies",
+   "start": 2849.55,
+   "end": 2852.88
+  },
+  {
+   "text": "and find out whether it actually helps you at the end of the day.",
+   "start": 2852.88,
+   "end": 2856.63
+  },
+  {
+   "text": "But that often means it's indirect.",
+   "start": 2856.63,
+   "end": 2859.82
+  },
+  {
+   "text": "So hard to see exactly what's happening in your task.",
+   "start": 2859.82,
+   "end": 2863.17
+  },
+  {
+   "text": "So for something like word vectors, if we just",
+   "start": 2863.17,
+   "end": 2867.46
+  },
+  {
+   "text": "sort of measure, are they modeling word similarity, well,",
+   "start": 2867.46,
+   "end": 2870.95
+  },
+  {
+   "text": "that's an intrinsic evaluation.",
+   "start": 2870.95,
+   "end": 2874.33
+  },
+  {
+   "text": "But we'd probably like to know whether a model words similarity",
+   "start": 2874.33,
+   "end": 2880.33
+  },
+  {
+   "text": "well for some downstream task, which might be doing web search.",
+   "start": 2880.33,
+   "end": 2887.13
+  },
+  {
+   "text": "When you say, cell phone or mobile phone",
+   "start": 2887.13,
+   "end": 2890.28
+  },
+  {
+   "text": "that it comes out at about the same,",
+   "start": 2890.28,
+   "end": 2892.71
+  },
+  {
+   "text": "so that would then be web search might",
+   "start": 2892.71,
+   "end": 2894.9
+  },
+  {
+   "text": "be our extrinsic evaluation.",
+   "start": 2894.9,
+   "end": 2897.93
+  },
+  {
+   "text": "So for word vectors, two intrinsic evaluations",
+   "start": 2897.93,
+   "end": 2905.3399999999997
+  },
+  {
+   "text": "are the ones we've already seen.",
+   "start": 2905.34,
+   "end": 2907.18
+  },
+  {
+   "text": "So there's the word vector analogies.",
+   "start": 2907.18,
+   "end": 2910.8599999999997
+  },
+  {
+   "text": "I cheated.",
+   "start": 2910.86,
+   "end": 2912.63
+  },
+  {
+   "text": "When I showed you the GloVe demo,",
+   "start": 2912.63,
+   "end": 2914.62
+  },
+  {
+   "text": "I only showed you ones that work.",
+   "start": 2914.62,
+   "end": 2916.66
+  },
+  {
+   "text": "But if you play for it yourself, you",
+   "start": 2916.66,
+   "end": 2918.48
+  },
+  {
+   "text": "can find some that don't work.",
+   "start": 2918.48,
+   "end": 2920.76
+  },
+  {
+   "text": "So what we can do is have a set of word analogies",
+   "start": 2920.76,
+   "end": 2927.21
+  },
+  {
+   "text": "and find out which ones work.",
+   "start": 2927.21,
+   "end": 2929.68
+  },
+  {
+   "text": "Now in general, GloVe does work.",
+   "start": 2929.68,
+   "end": 2931.75
+  },
+  {
+   "text": "Here's a set of word vectors showing you",
+   "start": 2931.75,
+   "end": 2936.05
+  },
+  {
+   "text": "the sort of male female distinction.",
+   "start": 2936.05,
+   "end": 2938.76
+  },
+  {
+   "text": "It's kind of good and linear.",
+   "start": 2938.76,
+   "end": 2940.65
+  },
+  {
+   "text": "But in general, for different ones, it's going to work",
+   "start": 2940.65,
+   "end": 2943.79
+  },
+  {
+   "text": "and it's not work, and you're going",
+   "start": 2943.79,
+   "end": 2945.2599999999998
+  },
+  {
+   "text": "to be able to score what percentage of the time it works.",
+   "start": 2945.26,
+   "end": 2949.28
+  },
+  {
+   "text": "Or we can do word similarity.",
+   "start": 2949.28,
+   "end": 2952.5
+  },
+  {
+   "text": "How we do word similarity is we actually",
+   "start": 2952.5,
+   "end": 2955.67
+  },
+  {
+   "text": "use human judgments of similarity.",
+   "start": 2955.67,
+   "end": 2958.26
+  },
+  {
+   "text": "So psychologists ask undergrads and they say, here is the word",
+   "start": 2958.26,
+   "end": 2964.37
+  },
+  {
+   "text": "plane and car.",
+   "start": 2964.37,
+   "end": 2965.85
+  },
+  {
+   "text": "How similar are they on a scale of 1 to 10-- or 0 to 10 maybe.",
+   "start": 2965.85,
+   "end": 2970.92
+  },
+  {
+   "text": "Actually, I think it's 0 to 10 here-- on a scale of 0 to 10.",
+   "start": 2970.92,
+   "end": 2975.06
+  },
+  {
+   "text": "And the person says, 7.",
+   "start": 2975.06,
+   "end": 2977.85
+  },
+  {
+   "text": "And then they ask another person,",
+   "start": 2977.85,
+   "end": 2980.5699999999997
+  },
+  {
+   "text": "and they average what the undergrads say,",
+   "start": 2980.57,
+   "end": 2984.6
+  },
+  {
+   "text": "and they come out with these numbers.",
+   "start": 2984.6,
+   "end": 2986.3399999999997
+  },
+  {
+   "text": "So tiger tiger gets 10, book and paper got an average of 7.46,",
+   "start": 2986.34,
+   "end": 2993.18
+  },
+  {
+   "text": "plane and car got 5.77, stock and phone got 1.62,",
+   "start": 2993.18,
+   "end": 2999.06
+  },
+  {
+   "text": "and stock and jaguar got 0.92.",
+   "start": 2999.06,
+   "end": 3002.27
+  },
+  {
+   "text": "Noisy process, but you roughly get",
+   "start": 3002.27,
+   "end": 3004.43
+  },
+  {
+   "text": "to see how similar people think words are.",
+   "start": 3004.43,
+   "end": 3006.96
+  },
+  {
+   "text": "And so then we ask our models to also score how similar they",
+   "start": 3006.96,
+   "end": 3012.26
+  },
+  {
+   "text": "think words are.",
+   "start": 3012.26,
+   "end": 3013.74
+  },
+  {
+   "text": "And then we get models of how well the scores are",
+   "start": 3013.74,
+   "end": 3018.4399999999996
+  },
+  {
+   "text": "correlated between human judgments and our models",
+   "start": 3018.44,
+   "end": 3023.81
+  },
+  {
+   "text": "judgments.",
+   "start": 3023.81,
+   "end": 3025.49
+  },
+  {
+   "text": "And so here are sort of a big table of numbers that we don't",
+   "start": 3025.49,
+   "end": 3029.99
+  },
+  {
+   "text": "need to go through all of.",
+   "start": 3029.99,
+   "end": 3031.2599999999998
+  },
+  {
+   "text": "But it shows that a plain SVD works terribly.",
+   "start": 3031.26,
+   "end": 3035.88
+  },
+  {
+   "text": "Simply doing SVD over log counts already",
+   "start": 3035.88,
+   "end": 3039.11
+  },
+  {
+   "text": "starts to work reasonably.",
+   "start": 3039.11,
+   "end": 3041.54
+  },
+  {
+   "text": "And then here's the two word2vec algorithms CBOW and skip-gram,",
+   "start": 3041.54,
+   "end": 3047.7599999999998
+  },
+  {
+   "text": "and here are numbers from our glove vectors.",
+   "start": 3047.76,
+   "end": 3050.42
+  },
+  {
+   "text": "And so you get these kind of scores",
+   "start": 3050.42,
+   "end": 3052.33
+  },
+  {
+   "text": "that you can then score different models",
+   "start": 3052.33,
+   "end": 3054.52
+  },
+  {
+   "text": "as to how good they are.",
+   "start": 3054.52,
+   "end": 3056.86
+  },
+  {
+   "text": "And well then you can also-- oh, sorry.",
+   "start": 3056.86,
+   "end": 3059.42
+  },
+  {
+   "text": "Yeah, that's the only thing I have there.",
+   "start": 3059.42,
+   "end": 3062.09
+  },
+  {
+   "text": "But what can you do for downstream evaluation?",
+   "start": 3062.09,
+   "end": 3067.07
+  },
+  {
+   "text": "Well, then you want to pick some downstream task.",
+   "start": 3067.07,
+   "end": 3070.34
+  },
+  {
+   "text": "And so a simple downstream task that's been used a lot in NLP",
+   "start": 3070.34,
+   "end": 3075.67
+  },
+  {
+   "text": "is what's called named entity recognition.",
+   "start": 3075.67,
+   "end": 3078.77
+  },
+  {
+   "text": "And so that's recognizing names of things",
+   "start": 3078.77,
+   "end": 3082.42
+  },
+  {
+   "text": "and what type they are.",
+   "start": 3082.42,
+   "end": 3084.28
+  },
+  {
+   "text": "So if the sentence is Chris Manning lives in Palo Alto,",
+   "start": 3084.28,
+   "end": 3087.8
+  },
+  {
+   "text": "you want to say, Chris and Manning, that's",
+   "start": 3087.8,
+   "end": 3090.55
+  },
+  {
+   "text": "the name of a person, and Palo and Alto, that's",
+   "start": 3090.55,
+   "end": 3094.21
+  },
+  {
+   "text": "the name of a place.",
+   "start": 3094.21,
+   "end": 3096.16
+  },
+  {
+   "text": "So that can be the task.",
+   "start": 3096.16,
+   "end": 3098.54
+  },
+  {
+   "text": "And, well, that's the kind of task",
+   "start": 3098.54,
+   "end": 3100.27
+  },
+  {
+   "text": "which you might think word vectors would help you with.",
+   "start": 3100.27,
+   "end": 3103.54
+  },
+  {
+   "text": "And it's indeed the case.",
+   "start": 3103.54,
+   "end": 3106.07
+  },
+  {
+   "text": "So what's label is discrete was the baseline symbolic,",
+   "start": 3106.07,
+   "end": 3111.29
+  },
+  {
+   "text": "probabilistic, named entity recognition task.",
+   "start": 3111.29,
+   "end": 3115.68
+  },
+  {
+   "text": "And by putting word vectors into it,",
+   "start": 3115.68,
+   "end": 3118.2
+  },
+  {
+   "text": "you could make them the numbers go up.",
+   "start": 3118.2,
+   "end": 3120.75
+  },
+  {
+   "text": "So these numbers for GloVe are higher than the ones",
+   "start": 3120.75,
+   "end": 3123.92
+  },
+  {
+   "text": "on the first line.",
+   "start": 3123.92,
+   "end": 3125.43
+  },
+  {
+   "text": "And so I'm getting substantial improvements",
+   "start": 3125.43,
+   "end": 3128.75
+  },
+  {
+   "text": "from adding word vectors to my system.",
+   "start": 3128.75,
+   "end": 3131.386
+  },
+  {
+   "text": "Yay.",
+   "start": 3131.386,
+   "end": 3131.886
+  },
+  {
+   "text": "I'll pile ahead into the next thing.",
+   "start": 3138.98,
+   "end": 3141.45
+  },
+  {
+   "text": "This next one I think is interesting",
+   "start": 3141.45,
+   "end": 3143.24
+  },
+  {
+   "text": "and we should spend a minute on.",
+   "start": 3143.24,
+   "end": 3145.1699999999996
+  },
+  {
+   "text": "And it came up in your questions last time--",
+   "start": 3145.17,
+   "end": 3147.75
+  },
+  {
+   "text": "words have lots of meanings.",
+   "start": 3147.75,
+   "end": 3151.11
+  },
+  {
+   "text": "Most words have a whole bunch of meanings.",
+   "start": 3151.11,
+   "end": 3156.3
+  },
+  {
+   "text": "Words that don't have a lot of different meanings",
+   "start": 3156.3,
+   "end": 3159.2
+  },
+  {
+   "text": "are only some very specialized scientific words.",
+   "start": 3159.2,
+   "end": 3163.1099999999997
+  },
+  {
+   "text": "So my example of word with multiple meanings",
+   "start": 3163.11,
+   "end": 3166.19
+  },
+  {
+   "text": "is probably not the first one you think of all the time.",
+   "start": 3166.19,
+   "end": 3169.3
+  },
+  {
+   "text": "The most famous example of a word with a lot of meanings",
+   "start": 3169.3,
+   "end": 3171.67
+  },
+  {
+   "text": "is bank, which already came up last time.",
+   "start": 3171.67,
+   "end": 3174.32
+  },
+  {
+   "text": "And I use star, which is another one.",
+   "start": 3174.32,
+   "end": 3176.39
+  },
+  {
+   "text": "Here's a word that you probably don't use that often,",
+   "start": 3176.39,
+   "end": 3179.02
+  },
+  {
+   "text": "but it still has lots of meanings.",
+   "start": 3179.02,
+   "end": 3181.25
+  },
+  {
+   "text": "So the word pike--",
+   "start": 3181.25,
+   "end": 3182.51
+  },
+  {
+   "text": "what are some things that the word pike can mean?",
+   "start": 3182.51,
+   "end": 3186.4
+  },
+  {
+   "text": "A fish.",
+   "start": 3186.4,
+   "end": 3187.25
+  },
+  {
+   "text": "Yes, it's a kind of fish.",
+   "start": 3187.25,
+   "end": 3188.66
+  },
+  {
+   "text": "OK, we've got one.",
+   "start": 3188.66,
+   "end": 3190.04
+  },
+  {
+   "text": "What else can a pike be?",
+   "start": 3190.04,
+   "end": 3191.6
+  },
+  {
+   "text": "Yeah.",
+   "start": 3191.6,
+   "end": 3192.2799999999997
+  },
+  {
+   "text": "A spear.",
+   "start": 3192.28,
+   "end": 3193.24
+  },
+  {
+   "text": "A spear, yeah.",
+   "start": 3193.24,
+   "end": 3194.27
+  },
+  {
+   "text": "For the Dungeons and Dragons crowd.",
+   "start": 3194.27,
+   "end": 3195.89
+  },
+  {
+   "text": "Yeah, it's a long arm.",
+   "start": 3195.89,
+   "end": 3197.99
+  },
+  {
+   "text": "Yep, that's another one.",
+   "start": 3197.99,
+   "end": 3199.2799999999997
+  },
+  {
+   "text": "Yeah.",
+   "start": 3199.28,
+   "end": 3200.77
+  },
+  {
+   "text": "A road, right.",
+   "start": 3200.77,
+   "end": 3201.89
+  },
+  {
+   "text": "Yeah, so pike is used as a shorthand--",
+   "start": 3201.89,
+   "end": 3205.06
+  },
+  {
+   "text": "well, a shorthand for a turnpike.",
+   "start": 3205.06,
+   "end": 3207.16
+  },
+  {
+   "text": "Why it's called a turnpike whereas,",
+   "start": 3207.16,
+   "end": 3208.93
+  },
+  {
+   "text": "yeah, originally you had the scary looking thing",
+   "start": 3208.93,
+   "end": 3212.77
+  },
+  {
+   "text": "at the start of it that's sort of count people.",
+   "start": 3212.77,
+   "end": 3215.14
+  },
+  {
+   "text": "We've got three.",
+   "start": 3215.14,
+   "end": 3215.92
+  },
+  {
+   "text": "Other meanings for pike?",
+   "start": 3215.92,
+   "end": 3217.61
+  },
+  {
+   "text": "Yes.",
+   "start": 3217.61,
+   "end": 3218.11
+  },
+  {
+   "text": "It's also a frat.",
+   "start": 3218.11,
+   "end": 3219.76
+  },
+  {
+   "text": "Like a fraternity, like the name of a fraternity.",
+   "start": 3219.76,
+   "end": 3224.26
+  },
+  {
+   "text": "I'll believe you.",
+   "start": 3224.26,
+   "end": 3225.26
+  },
+  {
+   "text": "I can't say I know that one.",
+   "start": 3225.26,
+   "end": 3226.67
+  },
+  {
+   "text": "Other pikes?",
+   "start": 3229.47,
+   "end": 3232.29
+  },
+  {
+   "text": "Could be sharp like a needle.",
+   "start": 3232.29,
+   "end": 3234.81
+  },
+  {
+   "text": "Something sharp.",
+   "start": 3234.81,
+   "end": 3237.21
+  },
+  {
+   "text": "Maybe.",
+   "start": 3237.21,
+   "end": 3237.85
+  },
+  {
+   "text": "I mean, I think it's really the sort of pike as the weapon.",
+   "start": 3237.85,
+   "end": 3240.323
+  },
+  {
+   "text": "Any other scratching your heads?",
+   "start": 3243.42,
+   "end": 3246.45
+  },
+  {
+   "text": "One that I think a lot of you will have",
+   "start": 3246.45,
+   "end": 3248.58
+  },
+  {
+   "text": "seen in diving and swimming.",
+   "start": 3248.58,
+   "end": 3251.77
+  },
+  {
+   "text": "You can do a pike.",
+   "start": 3251.77,
+   "end": 3254.7
+  },
+  {
+   "text": "Olympics-- if you see Olympic diving, there are pikes.",
+   "start": 3254.7,
+   "end": 3258.43
+  },
+  {
+   "text": "Anyone seen those?",
+   "start": 3258.43,
+   "end": 3259.355
+  },
+  {
+   "text": "Trust me, there's a pike.",
+   "start": 3262.17,
+   "end": 3264.78
+  },
+  {
+   "text": "And so we've sort of been doing the noun uses.",
+   "start": 3264.78,
+   "end": 3270.13
+  },
+  {
+   "text": "But you can also use pike as a verb.",
+   "start": 3270.13,
+   "end": 3273.79
+  },
+  {
+   "text": "Once you've got your medieval weapon, you can pike somebody,",
+   "start": 3273.79,
+   "end": 3279.0
+  },
+  {
+   "text": "and that's a usage of pike.",
+   "start": 3279.0,
+   "end": 3283.23
+  },
+  {
+   "text": "And you can do other ones.",
+   "start": 3283.23,
+   "end": 3284.53
+  },
+  {
+   "text": "So here we go.",
+   "start": 3284.53,
+   "end": 3286.07
+  },
+  {
+   "text": "Here's ones I got from a dictionary.",
+   "start": 3286.07,
+   "end": 3291.53
+  },
+  {
+   "text": "We got most of those.",
+   "start": 3291.53,
+   "end": 3293.18
+  },
+  {
+   "text": "There are sort of weirder usages,",
+   "start": 3293.18,
+   "end": 3294.9199999999996
+  },
+  {
+   "text": "like coming down the pike.",
+   "start": 3294.92,
+   "end": 3296.27
+  },
+  {
+   "text": "That's kind of a metaphorical use that",
+   "start": 3296.27,
+   "end": 3298.21
+  },
+  {
+   "text": "comes from the road sense, but it sort of",
+   "start": 3298.21,
+   "end": 3302.23
+  },
+  {
+   "text": "ends up meaning the future.",
+   "start": 3302.23,
+   "end": 3304.75
+  },
+  {
+   "text": "Yeah.",
+   "start": 3304.75,
+   "end": 3306.28
+  },
+  {
+   "text": "In Australia, we also use pike to mean sort of chicken",
+   "start": 3306.28,
+   "end": 3310.81
+  },
+  {
+   "text": "out of doing something, but I don't think that usage is really",
+   "start": 3310.81,
+   "end": 3314.65
+  },
+  {
+   "text": "used in the US.",
+   "start": 3314.65,
+   "end": 3315.49
+  },
+  {
+   "text": "Anyway, words have lots of meanings.",
+   "start": 3315.49,
+   "end": 3317.39
+  },
+  {
+   "text": "So how can you deal with that?",
+   "start": 3317.39,
+   "end": 3319.49
+  },
+  {
+   "text": "Well, one way you could deal with it is to say,",
+   "start": 3319.49,
+   "end": 3322.1899999999996
+  },
+  {
+   "text": "OK, words have several meanings.",
+   "start": 3322.19,
+   "end": 3326.81
+  },
+  {
+   "text": "And so we're just going to say words have several meanings.",
+   "start": 3326.81,
+   "end": 3330.98
+  },
+  {
+   "text": "And then we're going to take instances of words in text.",
+   "start": 3330.98,
+   "end": 3334.85
+  },
+  {
+   "text": "We're going to cluster them based",
+   "start": 3334.85,
+   "end": 3336.91
+  },
+  {
+   "text": "on their similarity of occurrence",
+   "start": 3336.91,
+   "end": 3338.68
+  },
+  {
+   "text": "to decide which sense of the word to regard each token as.",
+   "start": 3338.68,
+   "end": 3344.56
+  },
+  {
+   "text": "And then we're going to learn word vectors",
+   "start": 3344.56,
+   "end": 3347.37
+  },
+  {
+   "text": "for those token clusters which are our sensors.",
+   "start": 3347.37,
+   "end": 3352.0899999999997
+  },
+  {
+   "text": "And you can do that.",
+   "start": 3352.09,
+   "end": 3353.61
+  },
+  {
+   "text": "We did it in 2012 before word2vec came out.",
+   "start": 3353.61,
+   "end": 3358.71
+  },
+  {
+   "text": "So you see here, we have bank 1.",
+   "start": 3358.71,
+   "end": 3361.18
+  },
+  {
+   "text": "And somewhere over, here we have bank 2.",
+   "start": 3361.18,
+   "end": 3365.68
+  },
+  {
+   "text": "And here we have jaguar 1, jaguar 2, jaguar 3, jaguar 4.",
+   "start": 3365.68,
+   "end": 3372.5499999999997
+  },
+  {
+   "text": "And this really works out great right.",
+   "start": 3372.55,
+   "end": 3375.82
+  },
+  {
+   "text": "So jaguar 1 picks out the sense of the kind of car.",
+   "start": 3375.82,
+   "end": 3381.88
+  },
+  {
+   "text": "And it's close to luxury and convertible.",
+   "start": 3381.88,
+   "end": 3384.85
+  },
+  {
+   "text": "Jaguar 2 comes right close to software and Microsoft.",
+   "start": 3384.85,
+   "end": 3389.62
+  },
+  {
+   "text": "And this one's a bit of an historical one,",
+   "start": 3389.62,
+   "end": 3392.29
+  },
+  {
+   "text": "but that's when most of you were five or whatever.",
+   "start": 3392.29,
+   "end": 3397.69
+  },
+  {
+   "text": "You might remember, Apple used to use large cats",
+   "start": 3397.69,
+   "end": 3402.43
+  },
+  {
+   "text": "for versions of Mac OS.",
+   "start": 3402.43,
+   "end": 3406.2799999999997
+  },
+  {
+   "text": "So sort of Mac OS 10.3 or something",
+   "start": 3406.28,
+   "end": 3409.84
+  },
+  {
+   "text": "like that a long time ago was called Jaguar.",
+   "start": 3409.84,
+   "end": 3413.14
+  },
+  {
+   "text": "So it's software close to Microsoft.",
+   "start": 3413.14,
+   "end": 3416.3799999999997
+  },
+  {
+   "text": "Jaguar 3, string keyboard, solo musical, drum bass.",
+   "start": 3416.38,
+   "end": 3423.59
+  },
+  {
+   "text": "That's because there's a Jaguar keyboard.",
+   "start": 3423.59,
+   "end": 3427.12
+  },
+  {
+   "text": "And then finally, what we think of as the basic sense,",
+   "start": 3427.12,
+   "end": 3432.38
+  },
+  {
+   "text": "but turns up rather less in text corpora normally,",
+   "start": 3432.38,
+   "end": 3437.59
+  },
+  {
+   "text": "jaguar next to hunter is the animal.",
+   "start": 3437.59,
+   "end": 3439.9
+  },
+  {
+   "text": "So it's done a good job at learning the different senses.",
+   "start": 3439.9,
+   "end": 3443.36
+  },
+  {
+   "text": "But that's not what's actually usually done these days.",
+   "start": 3443.36,
+   "end": 3448.61
+  },
+  {
+   "text": "And instead, what's usually done is you do only",
+   "start": 3448.61,
+   "end": 3452.53
+  },
+  {
+   "text": "have one vector for jaguar.",
+   "start": 3452.53,
+   "end": 3455.0
+  },
+  {
+   "text": "And when you do that, or pike here,",
+   "start": 3455.0,
+   "end": 3459.11
+  },
+  {
+   "text": "the one vector you learn is a weighted average of the vectors",
+   "start": 3459.11,
+   "end": 3467.4
+  },
+  {
+   "text": "that you would have learnt for the sensors.",
+   "start": 3467.4,
+   "end": 3470.67
+  },
+  {
+   "text": "It's often referred to as a superposition",
+   "start": 3470.67,
+   "end": 3474.33
+  },
+  {
+   "text": "because somehow, neural net math people",
+   "start": 3474.33,
+   "end": 3477.5099999999998
+  },
+  {
+   "text": "like to use physics terms.",
+   "start": 3477.51,
+   "end": 3479.79
+  },
+  {
+   "text": "And so they call it a superposition.",
+   "start": 3479.79,
+   "end": 3483.43
+  },
+  {
+   "text": "But it's a weighted average.",
+   "start": 3483.43,
+   "end": 3485.0499999999997
+  },
+  {
+   "text": "So you're taking the relative frequency",
+   "start": 3485.05,
+   "end": 3487.32
+  },
+  {
+   "text": "of the different sensors and multiplying",
+   "start": 3487.32,
+   "end": 3489.713
+  },
+  {
+   "text": "the vectors you would have learned",
+   "start": 3489.713,
+   "end": 3491.13
+  },
+  {
+   "text": "if you'd had sense vectors.",
+   "start": 3491.13,
+   "end": 3492.82
+  },
+  {
+   "text": "And that's what you get as the representation as a whole.",
+   "start": 3492.82,
+   "end": 3498.6
+  },
+  {
+   "text": "And I can make a sort of a linguistic argument",
+   "start": 3498.6,
+   "end": 3504.12
+  },
+  {
+   "text": "as to why you might want to do that, which",
+   "start": 3504.12,
+   "end": 3507.0899999999997
+  },
+  {
+   "text": "is although this model of words have sensors is",
+   "start": 3507.09,
+   "end": 3512.76
+  },
+  {
+   "text": "very long standing and common--",
+   "start": 3512.76,
+   "end": 3516.52
+  },
+  {
+   "text": "I mean, it's essentially the way dictionaries are built.",
+   "start": 3516.52,
+   "end": 3519.17
+  },
+  {
+   "text": "You look up a word in the dictionary",
+   "start": 3519.17,
+   "end": 3520.76
+  },
+  {
+   "text": "and it says sense 1, sense 2, sense 3,",
+   "start": 3520.76,
+   "end": 3523.74
+  },
+  {
+   "text": "and you get them for things like bank or jaguar",
+   "start": 3523.74,
+   "end": 3526.6699999999996
+  },
+  {
+   "text": "as we're talking about.",
+   "start": 3526.67,
+   "end": 3528.15
+  },
+  {
+   "text": "I mean, it's really a broken model",
+   "start": 3528.15,
+   "end": 3531.89
+  },
+  {
+   "text": "that word meanings have a lot of nuance.",
+   "start": 3531.89,
+   "end": 3537.42
+  },
+  {
+   "text": "They're used in a lot of different contexts.",
+   "start": 3537.42,
+   "end": 3540.15
+  },
+  {
+   "text": "They're extreme examples like bank, wherever",
+   "start": 3540.15,
+   "end": 3543.74
+  },
+  {
+   "text": "it was, where we have finance bank and bank of a river",
+   "start": 3543.74,
+   "end": 3547.25
+  },
+  {
+   "text": "bank over here where it seems like the senses are this",
+   "start": 3547.25,
+   "end": 3550.67
+  },
+  {
+   "text": "far apart.",
+   "start": 3550.67,
+   "end": 3551.85
+  },
+  {
+   "text": "But most words have different meanings,",
+   "start": 3551.85,
+   "end": 3555.39
+  },
+  {
+   "text": "but they're not actually that far apart.",
+   "start": 3555.39,
+   "end": 3557.4
+  },
+  {
+   "text": "And trying to cut them into senses",
+   "start": 3557.4,
+   "end": 3559.85
+  },
+  {
+   "text": "seems actually very artificial.",
+   "start": 3559.85,
+   "end": 3562.41
+  },
+  {
+   "text": "And if you look up five different dictionaries",
+   "start": 3562.41,
+   "end": 3567.2
+  },
+  {
+   "text": "and you say, how many senses does this word have,",
+   "start": 3567.2,
+   "end": 3570.21
+  },
+  {
+   "text": "pretty much everyone will give you a different answer.",
+   "start": 3570.21,
+   "end": 3573.36
+  },
+  {
+   "text": "So the kind of situation you have is a word like field.",
+   "start": 3573.36,
+   "end": 3578.26
+  },
+  {
+   "text": "Well, a field can be used for a place where you grow a crop.",
+   "start": 3578.26,
+   "end": 3583.35
+  },
+  {
+   "text": "It can be used for sort of natural things",
+   "start": 3583.35,
+   "end": 3586.5
+  },
+  {
+   "text": "like a rock field or an ice field.",
+   "start": 3586.5,
+   "end": 3590.59
+  },
+  {
+   "text": "It can be used for a sporting field.",
+   "start": 3590.59,
+   "end": 3593.88
+  },
+  {
+   "text": "There's the mathematical sense of field.",
+   "start": 3593.88,
+   "end": 3596.44
+  },
+  {
+   "text": "Now, all of these things have something to do with each other.",
+   "start": 3596.44,
+   "end": 3600.058
+  },
+  {
+   "text": "I mean, the math one is further away,",
+   "start": 3600.058,
+   "end": 3601.6
+  },
+  {
+   "text": "but the physical ones are sort of flat spaces.",
+   "start": 3601.6,
+   "end": 3605.61
+  },
+  {
+   "text": "But the sense of it being a sporting field",
+   "start": 3605.61,
+   "end": 3610.38
+  },
+  {
+   "text": "is clearly kind of different from the sense of it",
+   "start": 3610.38,
+   "end": 3612.84
+  },
+  {
+   "text": "being an ice field.",
+   "start": 3612.84,
+   "end": 3615.43
+  },
+  {
+   "text": "Is the ice field and the rock field different,",
+   "start": 3615.43,
+   "end": 3618.6099999999997
+  },
+  {
+   "text": "or am I just modifying them, are they different senses?",
+   "start": 3618.61,
+   "end": 3621.94
+  },
+  {
+   "text": "So really have a kind of what a math person say",
+   "start": 3621.94,
+   "end": 3628.71
+  },
+  {
+   "text": "is some probability density distribution over things",
+   "start": 3628.71,
+   "end": 3632.91
+  },
+  {
+   "text": "that can be meant by the meaning of a word.",
+   "start": 3632.91,
+   "end": 3635.0499999999997
+  },
+  {
+   "text": "So it's sort of maybe makes sense",
+   "start": 3635.05,
+   "end": 3636.83
+  },
+  {
+   "text": "to more use this model where you're just actually saying,",
+   "start": 3636.83,
+   "end": 3640.08
+  },
+  {
+   "text": "we have a vector that's an average of all the contexts.",
+   "start": 3640.08,
+   "end": 3643.95
+  },
+  {
+   "text": "And we'll see more of that when we get to contextual",
+   "start": 3643.95,
+   "end": 3646.46
+  },
+  {
+   "text": "word vectors later on.",
+   "start": 3646.46,
+   "end": 3649.46
+  },
+  {
+   "text": "But one more surprising result on this",
+   "start": 3649.46,
+   "end": 3652.82
+  },
+  {
+   "text": "is since you have the vector for pike overall being",
+   "start": 3652.82,
+   "end": 3661.4
+  },
+  {
+   "text": "the sum of these different sense vectors,",
+   "start": 3661.4,
+   "end": 3666.99
+  },
+  {
+   "text": "standard math would tell you that if you just",
+   "start": 3666.99,
+   "end": 3670.91
+  },
+  {
+   "text": "have the single vector, there's no way",
+   "start": 3670.91,
+   "end": 3673.64
+  },
+  {
+   "text": "that you can recover the individual sense vectors.",
+   "start": 3673.64,
+   "end": 3677.04
+  },
+  {
+   "text": "But higher math tells you that actually, these vector spaces",
+   "start": 3677.04,
+   "end": 3685.64
+  },
+  {
+   "text": "are so high dimensional and sparse that you can use ideas",
+   "start": 3685.64,
+   "end": 3691.1299999999997
+  },
+  {
+   "text": "from sparse coding theory to reconstruct the sense vectors",
+   "start": 3691.13,
+   "end": 3696.42
+  },
+  {
+   "text": "out of the whole vector.",
+   "start": 3696.42,
+   "end": 3698.23
+  },
+  {
+   "text": "And if you actually want to understand this, some",
+   "start": 3698.23,
+   "end": 3702.18
+  },
+  {
+   "text": "of the people in statistics--",
+   "start": 3702.18,
+   "end": 3703.72
+  },
+  {
+   "text": "David Donoho, I think, is one of them--",
+   "start": 3703.72,
+   "end": 3705.6
+  },
+  {
+   "text": "teach courses on sparse coding theory.",
+   "start": 3705.6,
+   "end": 3708.93
+  },
+  {
+   "text": "But I'm not going to try and teach that.",
+   "start": 3708.93,
+   "end": 3711.91
+  },
+  {
+   "text": "But here's an example from this paper, the Sanjeev Arora et",
+   "start": 3711.91,
+   "end": 3716.46
+  },
+  {
+   "text": "Al where one of the et Als is Tim [INAUDIBLE] who's",
+   "start": 3716.46,
+   "end": 3719.52
+  },
+  {
+   "text": "now a faculty in computer science",
+   "start": 3719.52,
+   "end": 3721.98
+  },
+  {
+   "text": "here, where they are starting off with the word vector",
+   "start": 3721.98,
+   "end": 3726.54
+  },
+  {
+   "text": "and using sparse coding to divide out sense",
+   "start": 3726.54,
+   "end": 3731.13
+  },
+  {
+   "text": "vectors from one word vector.",
+   "start": 3731.13,
+   "end": 3733.75
+  },
+  {
+   "text": "And they work pretty well.",
+   "start": 3733.75,
+   "end": 3735.13
+  },
+  {
+   "text": "So here's one sense of tie, which is a piece of clothing,",
+   "start": 3735.13,
+   "end": 3739.09
+  },
+  {
+   "text": "another sense of tie, which is tie in a game.",
+   "start": 3739.09,
+   "end": 3743.52
+  },
+  {
+   "text": "This one is similar to that one, I'll admit,",
+   "start": 3743.52,
+   "end": 3746.68
+  },
+  {
+   "text": "but this sense of tie here is then a tie",
+   "start": 3746.68,
+   "end": 3749.64
+  },
+  {
+   "text": "as you put on your electrical cables.",
+   "start": 3749.64,
+   "end": 3753.5
+  },
+  {
+   "text": "Then you have the musical sense of tie.",
+   "start": 3753.5,
+   "end": 3756.23
+  },
+  {
+   "text": "At least four out of five.",
+   "start": 3756.23,
+   "end": 3757.89
+  },
+  {
+   "text": "They've done a pretty good job of getting sensors out",
+   "start": 3757.89,
+   "end": 3760.67
+  },
+  {
+   "text": "of this single word vector by sparse coding.",
+   "start": 3760.67,
+   "end": 3764.55
+  },
+  {
+   "text": "So sparse coding must be cool if you",
+   "start": 3764.55,
+   "end": 3766.685
+  },
+  {
+   "text": "want to go off and learn more about it.",
+   "start": 3766.685,
+   "end": 3768.31
+  },
+  {
+   "text": "So that's everything I was going to say about word vectors",
+   "start": 3774.83,
+   "end": 3778.58
+  },
+  {
+   "text": "and word senses.",
+   "start": 3778.58,
+   "end": 3780.77
+  },
+  {
+   "text": "Is everyone good till there?",
+   "start": 3780.77,
+   "end": 3782.39
+  },
+  {
+   "text": "Any questions?",
+   "start": 3782.39,
+   "end": 3783.4559999999997
+  },
+  {
+   "text": "I'll rush ahead for the last two pieces.",
+   "start": 3786.47,
+   "end": 3789.7799999999997
+  },
+  {
+   "text": "So I just wanted to start to introduce, in the last 15",
+   "start": 3789.78,
+   "end": 3793.73
+  },
+  {
+   "text": "minutes, the ideas of how we can build neural classifiers",
+   "start": 3793.73,
+   "end": 3801.41
+  },
+  {
+   "text": "and how we start to build, in general, neural networks.",
+   "start": 3801.41,
+   "end": 3806.43
+  },
+  {
+   "text": "I mean, in a sense, we've already",
+   "start": 3806.43,
+   "end": 3808.79
+  },
+  {
+   "text": "built a very simple neural classifier",
+   "start": 3808.79,
+   "end": 3812.93
+  },
+  {
+   "text": "because our word2vec model is predicting",
+   "start": 3812.93,
+   "end": 3815.95
+  },
+  {
+   "text": "what words are likely to occur in the context of another word,",
+   "start": 3815.95,
+   "end": 3820.87
+  },
+  {
+   "text": "and you can think of that as a classifier.",
+   "start": 3820.87,
+   "end": 3822.65
+  },
+  {
+   "text": "But let's look at a simple classifier",
+   "start": 3822.65,
+   "end": 3824.38
+  },
+  {
+   "text": "like our named entity recognizer that I mentioned before.",
+   "start": 3824.38,
+   "end": 3827.93
+  },
+  {
+   "text": "So for the named entity recognizer,",
+   "start": 3827.93,
+   "end": 3829.7799999999997
+  },
+  {
+   "text": "we want to label words with their class.",
+   "start": 3829.78,
+   "end": 3832.85
+  },
+  {
+   "text": "So we want to say, these two words are a person,",
+   "start": 3832.85,
+   "end": 3836.6
+  },
+  {
+   "text": "but the same words, Paris and Hilton,",
+   "start": 3836.6,
+   "end": 3839.71
+  },
+  {
+   "text": "are then locations in this second sentence.",
+   "start": 3839.71,
+   "end": 3843.44
+  },
+  {
+   "text": "So words can be ambiguous as to what their class is.",
+   "start": 3843.44,
+   "end": 3848.26
+  },
+  {
+   "text": "And the other state is that they're not",
+   "start": 3848.26,
+   "end": 3851.59
+  },
+  {
+   "text": "a named entity at all.",
+   "start": 3851.59,
+   "end": 3853.28
+  },
+  {
+   "text": "They're just a word that is some other word.",
+   "start": 3853.28,
+   "end": 3856.31
+  },
+  {
+   "text": "And this is something that's used in lots of places",
+   "start": 3856.31,
+   "end": 3860.14
+  },
+  {
+   "text": "as a bit of understanding.",
+   "start": 3860.14,
+   "end": 3863.0299999999997
+  },
+  {
+   "text": "So if you've seen any of those web pages",
+   "start": 3863.03,
+   "end": 3865.84
+  },
+  {
+   "text": "where they've tagged company names with the stock ticker",
+   "start": 3865.84,
+   "end": 3869.68
+  },
+  {
+   "text": "or there's links on a Wikipedia page to a Wikipedia page",
+   "start": 3869.68,
+   "end": 3875.12
+  },
+  {
+   "text": "or something like that, you've got named entities",
+   "start": 3875.12,
+   "end": 3878.75
+  },
+  {
+   "text": "where commonly, after finding the named entities,",
+   "start": 3878.75,
+   "end": 3882.11
+  },
+  {
+   "text": "you're doing this second stage of entity linking,",
+   "start": 3882.11,
+   "end": 3885.422
+  },
+  {
+   "text": "where you're then linking the named",
+   "start": 3885.422,
+   "end": 3886.88
+  },
+  {
+   "text": "entity to some canonical form of it, like a Wikipedia page.",
+   "start": 3886.88,
+   "end": 3891.39
+  },
+  {
+   "text": "But we're not going to talk about the second part of it",
+   "start": 3891.39,
+   "end": 3894.02
+  },
+  {
+   "text": "for the rest of the day.",
+   "start": 3894.02,
+   "end": 3897.02
+  },
+  {
+   "text": "And so we could say that building with our word vectors,",
+   "start": 3897.02,
+   "end": 3903.45
+  },
+  {
+   "text": "we've got this simple task where what we're going to do",
+   "start": 3903.45,
+   "end": 3907.37
+  },
+  {
+   "text": "is we're going to look at a word in context--",
+   "start": 3907.37,
+   "end": 3909.93
+  },
+  {
+   "text": "because sometimes Paris is a name of a person,",
+   "start": 3909.93,
+   "end": 3912.93
+  },
+  {
+   "text": "and sometimes it's a location.",
+   "start": 3912.93,
+   "end": 3914.94
+  },
+  {
+   "text": "And so we're going to want to look at this word in its context",
+   "start": 3914.94,
+   "end": 3918.86
+  },
+  {
+   "text": "and say, this is the name of a location in this instance.",
+   "start": 3918.86,
+   "end": 3923.88
+  },
+  {
+   "text": "And so the way that we're going to do it is we're",
+   "start": 3923.88,
+   "end": 3927.38
+  },
+  {
+   "text": "going to form a window classifier.",
+   "start": 3927.38,
+   "end": 3931.88
+  },
+  {
+   "text": "So we're going to take a word with a couple of words",
+   "start": 3931.88,
+   "end": 3934.18
+  },
+  {
+   "text": "of context on each side.",
+   "start": 3934.18,
+   "end": 3936.3199999999997
+  },
+  {
+   "text": "And for the words in our context window,",
+   "start": 3936.32,
+   "end": 3939.59
+  },
+  {
+   "text": "we're going to use our word vectors",
+   "start": 3939.59,
+   "end": 3941.17
+  },
+  {
+   "text": "because we want to show they're useful for something.",
+   "start": 3941.17,
+   "end": 3943.49
+  },
+  {
+   "text": "And then we want to feed this into something",
+   "start": 3943.49,
+   "end": 3946.54
+  },
+  {
+   "text": "that is a classifier.",
+   "start": 3946.54,
+   "end": 3948.38
+  },
+  {
+   "text": "And our classifier, it's actually",
+   "start": 3948.38,
+   "end": 3951.28
+  },
+  {
+   "text": "going to be a really simple classifier.",
+   "start": 3951.28,
+   "end": 3954.02
+  },
+  {
+   "text": "We're only here going to do location or not a location.",
+   "start": 3954.02,
+   "end": 3958.52
+  },
+  {
+   "text": "So this one here, we're wanting to say for this window here,",
+   "start": 3958.52,
+   "end": 3963.47
+  },
+  {
+   "text": "yes, it's a location.",
+   "start": 3963.47,
+   "end": 3967.12
+  },
+  {
+   "text": "Whereas if it had been I love Paris Hilton greatly,",
+   "start": 3967.12,
+   "end": 3973.2999999999997
+  },
+  {
+   "text": "then we'd be saying no because Paris,",
+   "start": 3973.3,
+   "end": 3976.4
+  },
+  {
+   "text": "the word in the middle of the context, then isn't a location.",
+   "start": 3976.4,
+   "end": 3981.5
+  },
+  {
+   "text": "So that's the idea of a classification or classifier.",
+   "start": 3981.5,
+   "end": 3985.7
+  },
+  {
+   "text": "We're assigning some set of classes to things.",
+   "start": 3985.7,
+   "end": 3992.18
+  },
+  {
+   "text": "So in general, for classifiers, we",
+   "start": 3992.18,
+   "end": 3995.39
+  },
+  {
+   "text": "do supervised learning, which means",
+   "start": 3995.39,
+   "end": 3997.64
+  },
+  {
+   "text": "we have some labeled examples our training data set.",
+   "start": 3997.64,
+   "end": 4001.8799999999997
+  },
+  {
+   "text": "So we have input items x I. And for each one,",
+   "start": 4001.88,
+   "end": 4005.62
+  },
+  {
+   "text": "we've got a class y I. So I had, for my example,",
+   "start": 4005.62,
+   "end": 4011.0299999999997
+  },
+  {
+   "text": "training examples ones like I love Paris Hilton greatly.",
+   "start": 4011.03,
+   "end": 4015.74
+  },
+  {
+   "text": "That was negative, not a location.",
+   "start": 4015.74,
+   "end": 4020.0
+  },
+  {
+   "text": "And I visit Paris every spring.",
+   "start": 4020.0,
+   "end": 4022.97
+  },
+  {
+   "text": "That's positive.",
+   "start": 4022.97,
+   "end": 4023.9599999999996
+  },
+  {
+   "text": "That is a location where I'm actually",
+   "start": 4023.96,
+   "end": 4025.63
+  },
+  {
+   "text": "classifying the middle word.",
+   "start": 4025.63,
+   "end": 4028.07
+  },
+  {
+   "text": "So inputs labels.",
+   "start": 4028.07,
+   "end": 4030.2
+  },
+  {
+   "text": "And in general, we've got labels that are a set of classes.",
+   "start": 4030.2,
+   "end": 4034.1
+  },
+  {
+   "text": "So my set here is simply location not a location.",
+   "start": 4034.1,
+   "end": 4037.8199999999997
+  },
+  {
+   "text": "But I could get fancier and I could say,",
+   "start": 4037.82,
+   "end": 4040.9
+  },
+  {
+   "text": "I've got five classes.",
+   "start": 4040.9,
+   "end": 4042.46
+  },
+  {
+   "text": "I've got location, person, name--",
+   "start": 4042.46,
+   "end": 4047.22
+  },
+  {
+   "text": "whatever other ones there are--",
+   "start": 4047.22,
+   "end": 4049.6499999999996
+  },
+  {
+   "text": "company name, drug name.",
+   "start": 4049.65,
+   "end": 4051.73
+  },
+  {
+   "text": "I could be assigning a bunch of or other not a name and a bunch",
+   "start": 4051.73,
+   "end": 4056.55
+  },
+  {
+   "text": "of different classes.",
+   "start": 4056.55,
+   "end": 4057.58
+  },
+  {
+   "text": "But I'm going to be doing it with only two",
+   "start": 4057.58,
+   "end": 4059.91
+  },
+  {
+   "text": "because I'm using this example on next Tuesday's lecture",
+   "start": 4059.91,
+   "end": 4063.81
+  },
+  {
+   "text": "as well.",
+   "start": 4063.81,
+   "end": 4064.75
+  },
+  {
+   "text": "And I'm wanting to keep it simple.",
+   "start": 4064.75,
+   "end": 4067.11
+  },
+  {
+   "text": "So that's what we're going to do.",
+   "start": 4067.11,
+   "end": 4069.75
+  },
+  {
+   "text": "And so what we're going to be using in our class",
+   "start": 4069.75,
+   "end": 4074.04
+  },
+  {
+   "text": "is neural classifiers.",
+   "start": 4074.04,
+   "end": 4076.72
+  },
+  {
+   "text": "And so I just wanted to just go through quickly just for food",
+   "start": 4076.72,
+   "end": 4083.7
+  },
+  {
+   "text": "for thought as we go into it.",
+   "start": 4083.7,
+   "end": 4085.4199999999996
+  },
+  {
+   "text": "So for a typical stats machine learning classifier,",
+   "start": 4085.42,
+   "end": 4091.21
+  },
+  {
+   "text": "you can build classifiers like logistic regression or softmax",
+   "start": 4091.21,
+   "end": 4095.37
+  },
+  {
+   "text": "classifiers or other ones like support vector machines or Naive",
+   "start": 4095.37,
+   "end": 4100.1089999999995
+  },
+  {
+   "text": "Bayes or whatever else you might have seen.",
+   "start": 4100.109,
+   "end": 4104.13
+  },
+  {
+   "text": "The vast majority of these classifiers",
+   "start": 4104.13,
+   "end": 4107.17
+  },
+  {
+   "text": "are linear classifiers, meaning that they have a linear decision",
+   "start": 4107.17,
+   "end": 4111.04
+  },
+  {
+   "text": "boundary.",
+   "start": 4111.04,
+   "end": 4111.979
+  },
+  {
+   "text": "And when we're learning these classifiers,",
+   "start": 4111.979,
+   "end": 4114.74
+  },
+  {
+   "text": "we're learning parameters here W.",
+   "start": 4114.74,
+   "end": 4117.91
+  },
+  {
+   "text": "But our inputs are fixed, that our inputs are represented",
+   "start": 4117.91,
+   "end": 4121.87
+  },
+  {
+   "text": "by symbols or quantities.",
+   "start": 4121.87,
+   "end": 4125.599999999999
+  },
+  {
+   "text": "So we have fixed inputs.",
+   "start": 4125.6,
+   "end": 4127.04
+  },
+  {
+   "text": "We learn parameters as weights that are",
+   "start": 4127.04,
+   "end": 4130.21
+  },
+  {
+   "text": "used to multiply the inputs.",
+   "start": 4130.21,
+   "end": 4133.25
+  },
+  {
+   "text": "And then we use a linear decision boundary.",
+   "start": 4133.25,
+   "end": 4136.04
+  },
+  {
+   "text": "So when we have our neural classifier,",
+   "start": 4136.04,
+   "end": 4139.21
+  },
+  {
+   "text": "we're kind of getting some more power.",
+   "start": 4139.21,
+   "end": 4142.45
+  },
+  {
+   "text": "So first of all, we're not only learning",
+   "start": 4142.45,
+   "end": 4145.12
+  },
+  {
+   "text": "weights W for our classifier, we're",
+   "start": 4145.12,
+   "end": 4147.7
+  },
+  {
+   "text": "also learning distributed representations for our words.",
+   "start": 4147.7,
+   "end": 4151.76
+  },
+  {
+   "text": "So our words can re-represent--",
+   "start": 4151.76,
+   "end": 4155.95
+  },
+  {
+   "text": "our word vectors represent the actual words as symbols",
+   "start": 4155.95,
+   "end": 4159.849999999999
+  },
+  {
+   "text": "and can move them around in the space",
+   "start": 4159.85,
+   "end": 4162.67
+  },
+  {
+   "text": "so that in terms of the original space,",
+   "start": 4162.67,
+   "end": 4166.359
+  },
+  {
+   "text": "we've got a nonlinear classifier that can represent much more",
+   "start": 4166.359,
+   "end": 4170.04
+  },
+  {
+   "text": "complex functions, but we will then",
+   "start": 4170.04,
+   "end": 4174.0
+  },
+  {
+   "text": "use the word vectors to re-represent those words to do",
+   "start": 4174.0,
+   "end": 4179.609
+  },
+  {
+   "text": "a final classification.",
+   "start": 4179.609,
+   "end": 4181.42
+  },
+  {
+   "text": "So at the end of our deep network, which",
+   "start": 4181.42,
+   "end": 4184.71
+  },
+  {
+   "text": "we're about to build, we will have a linear classifier",
+   "start": 4184.71,
+   "end": 4188.34
+  },
+  {
+   "text": "in terms of our rerepresented vectors,",
+   "start": 4188.34,
+   "end": 4191.38
+  },
+  {
+   "text": "but not in terms of our original space.",
+   "start": 4191.38,
+   "end": 4193.84
+  },
+  {
+   "text": "Let me try and be concrete about that.",
+   "start": 4193.84,
+   "end": 4196.59
+  },
+  {
+   "text": "So here's what I'm going to use.",
+   "start": 4196.59,
+   "end": 4198.88
+  },
+  {
+   "text": "And we'll use again next Tuesday as my little neural network.",
+   "start": 4198.88,
+   "end": 4205.23
+  },
+  {
+   "text": "And so I start with some words, Museums and Paris are amazing.",
+   "start": 4205.23,
+   "end": 4210.6759999999995
+  },
+  {
+   "text": "I first of all come up with the word embedding",
+   "start": 4210.676,
+   "end": 4215.1
+  },
+  {
+   "text": "of those using my word vectors.",
+   "start": 4215.1,
+   "end": 4217.36
+  },
+  {
+   "text": "So now I've got this sort of high dimensional vector, which",
+   "start": 4217.36,
+   "end": 4221.73
+  },
+  {
+   "text": "is just a concatenation of five word vectors.",
+   "start": 4221.73,
+   "end": 4224.679999999999
+  },
+  {
+   "text": "So if I have 100 dimensional word vectors,",
+   "start": 4224.68,
+   "end": 4226.68
+  },
+  {
+   "text": "this is 500 dimensional.",
+   "start": 4226.68,
+   "end": 4228.64
+  },
+  {
+   "text": "And then I'm going to put it through a neural network",
+   "start": 4228.64,
+   "end": 4231.6
+  },
+  {
+   "text": "layer, which is simply multiplying",
+   "start": 4231.6,
+   "end": 4234.81
+  },
+  {
+   "text": "that vector by a matrix and adding on a bias vector.",
+   "start": 4234.81,
+   "end": 4239.89
+  },
+  {
+   "text": "And then I'm going to put it through some non-linearity,",
+   "start": 4239.89,
+   "end": 4243.46
+  },
+  {
+   "text": "which might be, for example, the logistic function",
+   "start": 4243.46,
+   "end": 4246.09
+  },
+  {
+   "text": "that we've already seen.",
+   "start": 4246.09,
+   "end": 4247.51
+  },
+  {
+   "text": "So that will give me a new representation.",
+   "start": 4247.51,
+   "end": 4250.69
+  },
+  {
+   "text": "And in particular, if the W is, say, 8 by 500,",
+   "start": 4250.69,
+   "end": 4257.98
+  },
+  {
+   "text": "I'll be reducing it to a much--",
+   "start": 4257.98,
+   "end": 4261.089999999999
+  },
+  {
+   "text": "yeah, 8 by 500, I'll be reducing it to a much smaller vector.",
+   "start": 4261.09,
+   "end": 4265.99
+  },
+  {
+   "text": "So then I can do, after that, I can multiply",
+   "start": 4265.99,
+   "end": 4270.45
+  },
+  {
+   "text": "my hidden representation in the middle of my neural network",
+   "start": 4270.45,
+   "end": 4274.26
+  },
+  {
+   "text": "by another vector.",
+   "start": 4274.26,
+   "end": 4275.8
+  },
+  {
+   "text": "And that will give me a score.",
+   "start": 4275.8,
+   "end": 4277.72
+  },
+  {
+   "text": "And I'm going to put the score into the logistic function",
+   "start": 4277.72,
+   "end": 4280.86
+  },
+  {
+   "text": "that we saw earlier to say, what's the probability this",
+   "start": 4280.86,
+   "end": 4283.62
+  },
+  {
+   "text": "is the location.",
+   "start": 4283.62,
+   "end": 4285.04
+  },
+  {
+   "text": "So at this point, my classifier is",
+   "start": 4285.04,
+   "end": 4289.53
+  },
+  {
+   "text": "going to be a linear classifier in terms",
+   "start": 4289.53,
+   "end": 4292.95
+  },
+  {
+   "text": "of this internal representation that's used right at the end.",
+   "start": 4292.95,
+   "end": 4296.679999999999
+  },
+  {
+   "text": "But it's going to be a nonlinear classifier in terms of my word",
+   "start": 4296.68,
+   "end": 4300.483
+  },
+  {
+   "text": "vectors.",
+   "start": 4300.483,
+   "end": 4300.983
+  },
+  {
+   "text": "Great.",
+   "start": 4309.6,
+   "end": 4311.04
+  },
+  {
+   "text": "Here's one other thing.",
+   "start": 4311.04,
+   "end": 4313.54
+  },
+  {
+   "text": "This is just sort of a note for learn ahead",
+   "start": 4313.54,
+   "end": 4318.63
+  },
+  {
+   "text": "since you want to know this when we start",
+   "start": 4318.63,
+   "end": 4320.49
+  },
+  {
+   "text": "doing the next assignments.",
+   "start": 4320.49,
+   "end": 4322.21
+  },
+  {
+   "text": "I mean, up until now, I've presented everything",
+   "start": 4322.21,
+   "end": 4324.94
+  },
+  {
+   "text": "as doing log likelihood and negative log likelihood",
+   "start": 4324.94,
+   "end": 4330.33
+  },
+  {
+   "text": "for building our models.",
+   "start": 4330.33,
+   "end": 4332.64
+  },
+  {
+   "text": "Very soon now, assignment 2, we're",
+   "start": 4332.64,
+   "end": 4335.94
+  },
+  {
+   "text": "going to be starting to do things with PyTorch.",
+   "start": 4335.94,
+   "end": 4339.759999999999
+  },
+  {
+   "text": "And when you start working out your losses with PyTorch,",
+   "start": 4339.76,
+   "end": 4346.1
+  },
+  {
+   "text": "what you're going to be wanting to use is cross entropy loss.",
+   "start": 4346.1,
+   "end": 4350.34
+  },
+  {
+   "text": "And so just let me quickly say what cross entropy loss is.",
+   "start": 4350.34,
+   "end": 4354.66
+  },
+  {
+   "text": "So cross entropy is from information theory.",
+   "start": 4354.66,
+   "end": 4358.23
+  },
+  {
+   "text": "So if you have a true probability distribution p",
+   "start": 4358.23,
+   "end": 4362.2699999999995
+  },
+  {
+   "text": "and you're computing a probability distribution q,",
+   "start": 4362.27,
+   "end": 4366.15
+  },
+  {
+   "text": "your cross entropy loss is like this.",
+   "start": 4366.15,
+   "end": 4369.799999999999
+  },
+  {
+   "text": "So it's the log of your model probability,",
+   "start": 4369.8,
+   "end": 4376.49
+  },
+  {
+   "text": "the expectation of that under your true probability",
+   "start": 4376.49,
+   "end": 4380.57
+  },
+  {
+   "text": "distribution.",
+   "start": 4380.57,
+   "end": 4381.78
+  },
+  {
+   "text": "But there's sort of a special case",
+   "start": 4381.78,
+   "end": 4383.969999999999
+  },
+  {
+   "text": "whereas if you have ground truth or gold or target data where",
+   "start": 4383.97,
+   "end": 4389.99
+  },
+  {
+   "text": "things are labeled 1, 0--",
+   "start": 4389.99,
+   "end": 4393.03
+  },
+  {
+   "text": "so like for examples of I love Paris when warm,",
+   "start": 4393.03,
+   "end": 4401.25
+  },
+  {
+   "text": "I'm just labeling it 1 for location.",
+   "start": 4401.25,
+   "end": 4404.22
+  },
+  {
+   "text": "Probability 1, it's a location, probability 0,",
+   "start": 4404.22,
+   "end": 4407.71
+  },
+  {
+   "text": "it's not a location.",
+   "start": 4407.71,
+   "end": 4409.27
+  },
+  {
+   "text": "So if you're just labeling the right class as probability 1,",
+   "start": 4409.27,
+   "end": 4413.68
+  },
+  {
+   "text": "then in this summation, every other term goes to 0.",
+   "start": 4413.68,
+   "end": 4419.14
+  },
+  {
+   "text": "And the only thing you're left with",
+   "start": 4419.14,
+   "end": 4421.17
+  },
+  {
+   "text": "is what probability is my model--",
+   "start": 4421.17,
+   "end": 4424.75
+  },
+  {
+   "text": "what log probability is my model giving to the right class.",
+   "start": 4424.75,
+   "end": 4430.15
+  },
+  {
+   "text": "And so that then is your log likelihood",
+   "start": 4430.15,
+   "end": 4433.83
+  },
+  {
+   "text": "which we can use for the negative log likelihood.",
+   "start": 4433.83,
+   "end": 4440.55
+  },
+  {
+   "text": "A little bit of a complication here.",
+   "start": 4440.55,
+   "end": 4442.57
+  },
+  {
+   "text": "Just remember that you'll want to use cross entropy",
+   "start": 4442.57,
+   "end": 4444.75
+  },
+  {
+   "text": "loss in PyTorch when building the model.",
+   "start": 4444.75,
+   "end": 4449.7
+  },
+  {
+   "text": "Before we end today, here is my obligatory one picture",
+   "start": 4449.7,
+   "end": 4454.8
+  },
+  {
+   "text": "of human neurons.",
+   "start": 4454.8,
+   "end": 4456.31
+  },
+  {
+   "text": "Don't miss it because I'm not going to show any more of these.",
+   "start": 4456.31,
+   "end": 4459.92
+  },
+  {
+   "text": "These are human neurons.",
+   "start": 4459.92,
+   "end": 4462.77
+  },
+  {
+   "text": "Human neurons were the inspiration for neural networks.",
+   "start": 4462.77,
+   "end": 4469.74
+  },
+  {
+   "text": "So human neurons have a single output,",
+   "start": 4469.74,
+   "end": 4473.82
+  },
+  {
+   "text": "which comes down this axon.",
+   "start": 4473.82,
+   "end": 4476.719999999999
+  },
+  {
+   "text": "And then when you have these outputs,",
+   "start": 4476.72,
+   "end": 4483.35
+  },
+  {
+   "text": "they then feed into other neurons.",
+   "start": 4483.35,
+   "end": 4487.8
+  },
+  {
+   "text": "I guess I don't really have an example here.",
+   "start": 4487.8,
+   "end": 4490.08
+  },
+  {
+   "text": "But in general, one output can feed",
+   "start": 4490.08,
+   "end": 4492.59
+  },
+  {
+   "text": "into multiple different neurons.",
+   "start": 4492.59,
+   "end": 4494.28
+  },
+  {
+   "text": "You can see the different things hanging into it.",
+   "start": 4494.28,
+   "end": 4496.469999999999
+  },
+  {
+   "text": "So you have the output connecting to the input.",
+   "start": 4496.47,
+   "end": 4499.67
+  },
+  {
+   "text": "And sort of where you make this connection,",
+   "start": 4499.67,
+   "end": 4502.5
+  },
+  {
+   "text": "that's the synapses that people talk about.",
+   "start": 4502.5,
+   "end": 4505.65
+  },
+  {
+   "text": "And so one neuron will normally have many, many inputs where",
+   "start": 4505.65,
+   "end": 4510.589999999999
+  },
+  {
+   "text": "it picks things up from other neurons,",
+   "start": 4510.59,
+   "end": 4512.93
+  },
+  {
+   "text": "and they all go into the nucleus of the cell,",
+   "start": 4512.93,
+   "end": 4516.92
+  },
+  {
+   "text": "and the nucleus combines together all those inputs.",
+   "start": 4516.92,
+   "end": 4521.33
+  },
+  {
+   "text": "And kind of what happens is, if there's",
+   "start": 4521.33,
+   "end": 4523.6
+  },
+  {
+   "text": "enough positive activation from all of these inputs,",
+   "start": 4523.6,
+   "end": 4529.67
+  },
+  {
+   "text": "it then sends signals down its output.",
+   "start": 4529.67,
+   "end": 4533.6
+  },
+  {
+   "text": "Now, strictly how neurons work is that they send spikes.",
+   "start": 4533.6,
+   "end": 4538.88
+  },
+  {
+   "text": "So the level of activation of a neuron is its rate of spiking.",
+   "start": 4538.88,
+   "end": 4544.18
+  },
+  {
+   "text": "But that immediately got turned in artificial neural networks",
+   "start": 4544.18,
+   "end": 4548.11
+  },
+  {
+   "text": "into just a real value as to what is its level of activation.",
+   "start": 4548.11,
+   "end": 4553.45
+  },
+  {
+   "text": "And so it does this.",
+   "start": 4553.45,
+   "end": 4555.17
+  },
+  {
+   "text": "So this was kind of the genuine inspiration",
+   "start": 4555.17,
+   "end": 4558.43
+  },
+  {
+   "text": "of all of our neural networks.",
+   "start": 4558.43,
+   "end": 4560.39
+  },
+  {
+   "text": "So a binary logistic regression is kind of",
+   "start": 4560.39,
+   "end": 4564.64
+  },
+  {
+   "text": "a bit similar to a neuron.",
+   "start": 4564.64,
+   "end": 4566.33
+  },
+  {
+   "text": "It has multiple inputs.",
+   "start": 4566.33,
+   "end": 4569.15
+  },
+  {
+   "text": "You're working out your total level of excitation",
+   "start": 4569.15,
+   "end": 4574.3099999999995
+  },
+  {
+   "text": "where, in particular, you can have inputs",
+   "start": 4574.31,
+   "end": 4577.37
+  },
+  {
+   "text": "that are both exciting positive inputs and inputs that",
+   "start": 4577.37,
+   "end": 4581.42
+  },
+  {
+   "text": "are negative, which are then inhibitory inputs.",
+   "start": 4581.42,
+   "end": 4586.47
+  },
+  {
+   "text": "You combine them all together and you",
+   "start": 4586.47,
+   "end": 4588.41
+  },
+  {
+   "text": "get an output that's your level of excitation.",
+   "start": 4588.41,
+   "end": 4593.22
+  },
+  {
+   "text": "And you're then converting that through some non-linearity.",
+   "start": 4593.22,
+   "end": 4597.18
+  },
+  {
+   "text": "And so this was proposed as a very simple model",
+   "start": 4597.18,
+   "end": 4601.22
+  },
+  {
+   "text": "of human neurons.",
+   "start": 4601.22,
+   "end": 4602.67
+  },
+  {
+   "text": "Now human neurons are way more complex than this.",
+   "start": 4602.67,
+   "end": 4606.38
+  },
+  {
+   "text": "And some people, like neuroscientists,",
+   "start": 4606.38,
+   "end": 4608.94
+  },
+  {
+   "text": "think we maybe should be doing a better",
+   "start": 4608.94,
+   "end": 4610.73
+  },
+  {
+   "text": "model of actual human neurons.",
+   "start": 4610.73,
+   "end": 4614.07
+  },
+  {
+   "text": "But in terms of what's being done",
+   "start": 4614.07,
+   "end": 4617.2699999999995
+  },
+  {
+   "text": "in the current neural networks eat the world revolution,",
+   "start": 4617.27,
+   "end": 4620.76
+  },
+  {
+   "text": "everyone's forgotten about that.",
+   "start": 4620.76,
+   "end": 4622.53
+  },
+  {
+   "text": "And it's just sticking with this very, very simple model, which",
+   "start": 4622.53,
+   "end": 4627.53
+  },
+  {
+   "text": "conveniently turns into linear algebra in a very simple way.",
+   "start": 4627.53,
+   "end": 4632.74
+  },
+  {
+   "text": "So this gives us sort of like a single neuron,",
+   "start": 4632.74,
+   "end": 4637.9
+  },
+  {
+   "text": "but then precise--",
+   "start": 4637.9,
+   "end": 4639.5
+  },
+  {
+   "text": "so this single neuron, if you use the logistic function",
+   "start": 4639.5,
+   "end": 4644.89
+  },
+  {
+   "text": "is identical to logistic regression,",
+   "start": 4644.89,
+   "end": 4647.51
+  },
+  {
+   "text": "which you've probably seen in some stats class or something.",
+   "start": 4647.51,
+   "end": 4650.57
+  },
+  {
+   "text": "But the difference is that for neural networks,",
+   "start": 4650.57,
+   "end": 4653.59
+  },
+  {
+   "text": "we don't just have one logistic regression.",
+   "start": 4653.59,
+   "end": 4656.9
+  },
+  {
+   "text": "We have a bunch of logistic regressions at once.",
+   "start": 4656.9,
+   "end": 4662.12
+  },
+  {
+   "text": "And well, that'd be tricky if we had",
+   "start": 4662.12,
+   "end": 4664.12
+  },
+  {
+   "text": "to define what each of these logistic regressions",
+   "start": 4664.12,
+   "end": 4667.36
+  },
+  {
+   "text": "was calculating.",
+   "start": 4667.36,
+   "end": 4668.9
+  },
+  {
+   "text": "But what we do is we just feed them",
+   "start": 4668.9,
+   "end": 4673.42
+  },
+  {
+   "text": "into another logistic regression.",
+   "start": 4673.42,
+   "end": 4676.64
+  },
+  {
+   "text": "And so we have some eventual output",
+   "start": 4676.64,
+   "end": 4680.71
+  },
+  {
+   "text": "that we want to be something, like we want it to say,",
+   "start": 4680.71,
+   "end": 4684.76
+  },
+  {
+   "text": "this is or isn't a location.",
+   "start": 4684.76,
+   "end": 4687.05
+  },
+  {
+   "text": "But then what will happen is, by our machine",
+   "start": 4687.05,
+   "end": 4690.7
+  },
+  {
+   "text": "learning, these intermediate logistic regressions will",
+   "start": 4690.7,
+   "end": 4694.849999999999
+  },
+  {
+   "text": "figure out all by themselves something useful to do.",
+   "start": 4694.85,
+   "end": 4698.28
+  },
+  {
+   "text": "That's the magic.",
+   "start": 4698.28,
+   "end": 4700.82
+  },
+  {
+   "text": "So you get this sort of self-learning property",
+   "start": 4700.82,
+   "end": 4705.23
+  },
+  {
+   "text": "where the model has a lot of parameters",
+   "start": 4705.23,
+   "end": 4708.139999999999
+  },
+  {
+   "text": "and internally will work out useful things to do.",
+   "start": 4708.14,
+   "end": 4711.96
+  },
+  {
+   "text": "So in general, we can get more magic",
+   "start": 4711.96,
+   "end": 4714.08
+  },
+  {
+   "text": "by having more layers in the neural network,",
+   "start": 4714.08,
+   "end": 4716.94
+  },
+  {
+   "text": "and that we will build up functions.",
+   "start": 4716.94,
+   "end": 4720.599999999999
+  },
+  {
+   "text": "So effectively, these intermediate layers",
+   "start": 4720.6,
+   "end": 4723.72
+  },
+  {
+   "text": "let us learn a model that represents the input",
+   "start": 4723.72,
+   "end": 4727.73
+  },
+  {
+   "text": "data in ways that will make it easier to classify",
+   "start": 4727.73,
+   "end": 4732.0599999999995
+  },
+  {
+   "text": "or easier to interpret and do things with downstream",
+   "start": 4732.06,
+   "end": 4736.25
+  },
+  {
+   "text": "in our neural network.",
+   "start": 4736.25,
+   "end": 4739.88
+  },
+  {
+   "text": "And it's time.",
+   "start": 4739.88,
+   "end": 4741.06
+  },
+  {
+   "text": "So I should stop there.",
+   "start": 4741.06,
+   "end": 4742.82
+  },
+  {
+   "text": "Thank you.",
+   "start": 4742.82,
+   "end": 4744.94
+  }
+ ]
+}

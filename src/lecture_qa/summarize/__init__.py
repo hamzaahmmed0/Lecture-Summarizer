@@ -47,4 +47,4 @@ def summarize(
 
 
 # Import implementations so they register themselves.
-from lecture_qa.summarize import lead, textrank  # noqa: E402, F401
+from lecture_qa.summarize import centroid, lead, lexrank, textrank  # noqa: E402, F401

@@ -1,0 +1,13 @@
+# Reference key points, one per line (lines starting with # are ignored).
+# DRAFT written from the transcript; review against the video before using as gold.
+The course teaches the foundations and current methods of deep learning for NLP, an understanding of human languages and why they are hard for computers, and how to build NLP systems.
+The grade comes from four assignments, which make up almost half of it, a default or custom final project, and a few percent for participation.
+Language allowed humans to communicate and to achieve a higher level of thought, and writing, only about 5,000 years old, let knowledge be shared across time and space.
+Neural machine translation started around 2014, and large language models such as GPT-2 in 2019 could generate fluent text one word at a time.
+The traditional solution for word meaning was WordNet, a thesaurus of word relations that misses nuance and is incomplete.
+Representing words as one hot vectors gives no natural notion of similarity, because any two different words have orthogonal vectors.
+Distributional semantics represents a word's meaning by the context words that appear around it.
+Word vectors, also called embeddings, are dense vectors of a few hundred dimensions in which similar words have a large dot product.
+Word2vec, introduced by Mikolov and colleagues at Google in 2013, goes through each position in a corpus and predicts the outside words in a window around the center word.
+The word2vec objective is the average negative log likelihood, and the probability of an outside word given a center word is a softmax over dot products of their vectors.
+Each word has a center vector and an outside vector, which start random and are learned by gradient descent; the gradient for the center vector is the observed outside vector minus the expected one.

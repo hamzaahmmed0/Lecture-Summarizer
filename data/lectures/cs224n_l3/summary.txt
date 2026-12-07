@@ -1,0 +1,15 @@
+# Reference key points, one per line (lines starting with # are ignored).
+# DRAFT written from the transcript; review against the video before using as gold.
+Assignment two covers the math of neural networks, dependency parsing, and getting started with PyTorch.
+A neural network layer multiplies its inputs by a weight matrix, adds a bias, and applies a nonlinearity to each element.
+Threshold units have no slope and so no gradient, so neural networks use activation functions such as the sigmoid and tanh, which is just a rescaled logistic.
+The rectified linear unit is zero for negative inputs and y equals x for positive ones, and it became the default; variants such as leaky ReLU and parametric ReLU avoid being dead for negative inputs.
+Nonlinearities are needed because several matrix multiplies compose into a single linear transform, which gives no extra representational power.
+Matrix calculus is like single variable calculus with matrices, and a function with n inputs and m outputs has a Jacobian matrix of partial derivatives.
+The chain rule for composed layers multiplies Jacobians, and the Jacobian of an elementwise activation function is diagonal.
+The upstream gradient or error signal delta is shared by the gradients for the weights and the bias, so it is computed once and reused.
+Following the shape convention, the gradient with respect to the weight matrix is the outer product of delta and the input, so it has the same shape as the weights.
+Back propagation is just the chain rule plus storing intermediate results, where the downstream gradient equals the upstream gradient times the local gradient.
+When a variable feeds into several operations the gradients are summed, and plus distributes the gradient while max routes it to one input.
+Modern frameworks such as PyTorch manage the computation graph, and each layer implements a forward pass and a backward pass with its local gradient.
+Gradients can be checked numerically with a two-sided estimate using a small h around 10 to the minus 4, but this is far too slow for training.

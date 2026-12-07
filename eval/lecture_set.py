@@ -4,6 +4,7 @@ data/lectures/<id>/transcript.json   {"video_id": ..., "segments": [{"text", "st
 data/lectures/<id>/summary.txt       reference key points, one per line
 data/lectures/<id>/qa.jsonl          {"question", "answers": [...], "answer_start_time"}
                                      per line; empty "answers" = unanswerable
+data/lectures/splits.json            {"dev": [ids], "test": [ids]}: tune on dev, report on test
 """
 
 from __future__ import annotations
@@ -93,9 +94,21 @@ def load_lecture_dir(folder: Path) -> LectureExample:
     return LectureExample(folder.name, segments, video_id, summary, qa)
 
 
-def load_lecture_set(root: Path = LECTURES_DIR) -> list[LectureExample]:
-    """Every sub-folder of `root` that has a transcript.json, sorted by id."""
+def load_lecture_set(root: Path = LECTURES_DIR, split: str = "all") -> list[LectureExample]:
+    """Lecture folders under `root` (those with a transcript.json), sorted by id.
+
+    split="dev" or "test" keeps only the ids listed for it in root/splits.json, so the
+    lecture used for tuning thresholds never leaks into the reported test numbers.
+    """
     folders = sorted(p.parent for p in root.glob("*/transcript.json"))
+    if split != "all":
+        splits = json.loads((root / "splits.json").read_text(encoding="utf-8"))
+        if split not in splits:
+            raise ValueError(f"unknown split {split!r}; splits.json has {sorted(splits)}")
+        missing = set(splits[split]) - {f.name for f in folders}
+        if missing:
+            raise FileNotFoundError(f"splits.json lists lectures without a folder: {missing}")
+        folders = [f for f in folders if f.name in set(splits[split])]
     return [load_lecture_dir(f) for f in folders]
 
 

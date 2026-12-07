@@ -1,0 +1,26 @@
+{"question": "When was the word2vec algorithm introduced?", "answers": ["2013"], "answer_start_time": 101.6}
+{"question": "When is the first assignment due?", "answers": ["next Tuesday before class"], "answer_start_time": 225.8}
+{"question": "What is the first tutorial about?", "answers": ["Python and NumPy"], "answer_start_time": 250.05}
+{"question": "Which software package is introduced in assignment 2?", "answers": ["PyTorch"], "answer_start_time": 568.87}
+{"question": "Which cloud service is used for assignments 3 and 4?", "answers": ["Google Cloud"], "answer_start_time": 587.73}
+{"question": "How many late days do students get?", "answers": ["Six", "Six late days"], "answer_start_time": 454.06}
+{"question": "How old is writing?", "answers": ["about 5,000 years old", "5,000 years"], "answer_start_time": 894.96}
+{"question": "When did neural machine translation start?", "answers": ["about 2014", "2014"], "answer_start_time": 1110.88}
+{"question": "Which language model excited NLP researchers in 2019 because it could generate fluent text?", "answers": ["GPT-2"], "answer_start_time": 1308.39}
+{"question": "What is WordNet?", "answers": ["a fancy thesaurus that showed word relations", "a fancy thesaurus"], "answer_start_time": 1816.25}
+{"question": "Which word does WordNet list as a synonym for good?", "answers": ["proficient"], "answer_start_time": 1847.12}
+{"question": "What is the dot product of two different one hot vectors?", "answers": ["0"], "answer_start_time": 2008.43}
+{"question": "What are representations called where each word is represented in one place?", "answers": ["localist representations"], "answer_start_time": 2073.05}
+{"question": "Who said you shall know a word by the company it keeps?", "answers": ["J.R. Firth"], "answer_start_time": 2104.44}
+{"question": "What is it called when a word's meaning is represented by the context in which it appears?", "answers": ["distributional semantics"], "answer_start_time": 2131.75}
+{"question": "Which method was used to reduce the word vectors to two dimensions for the pictures?", "answers": ["t-SNE"], "answer_start_time": 2616.74}
+{"question": "Who thought up word2vec?", "answers": ["Tomas Mikolov and colleagues at Google", "Tomas Mikolov"], "answer_start_time": 2836.46}
+{"question": "What is the plural of corpus?", "answers": ["corpora"], "answer_start_time": 2921.86}
+{"question": "Which function turns the dot products into a probability distribution?", "answers": ["the softmax function", "softmax"], "answer_start_time": 3515.48}
+{"question": "How many parameters are there with 400,000 words and 100 dimensional vectors?", "answers": ["80 million parameters", "80 million"], "answer_start_time": 3802.4}
+{"question": "What objective function does word2vec minimize?", "answers": ["the average negative log likelihood", "average negative log likelihood"], "answer_start_time": 3271.19}
+{"question": "What is the GloVe objective function?", "answers": [], "answer_start_time": null}
+{"question": "How does negative sampling make word2vec faster?", "answers": [], "answer_start_time": null}
+{"question": "When is the midterm exam?", "answers": [], "answer_start_time": null}
+{"question": "What learning rate should be used for gradient descent?", "answers": [], "answer_start_time": null}
+{"question": "When is the final project proposal due?", "answers": [], "answer_start_time": null}

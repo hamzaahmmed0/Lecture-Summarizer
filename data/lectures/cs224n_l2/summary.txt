@@ -1,0 +1,14 @@
+# Reference key points, one per line (lines starting with # are ignored).
+# DRAFT written from the transcript; review against the video before using as gold.
+Gradient descent repeatedly works out the gradient of the loss and takes a small step, scaled by the learning rate, in the downhill direction.
+In practice neural networks use stochastic gradient descent, which estimates the gradient on mini batches of 16 or 32 examples and is both much faster and often better.
+Word vectors must be initialized with small random numbers, because if all vectors start at zero nothing can be learned.
+Word2vec vectors capture analogies, so king minus man plus woman gives queen.
+Word2vec uses separate center and outside vectors only to keep the math simple, and the two are usually averaged at the end.
+The word2vec paper describes skip-gram and continuous bag of words, and negative sampling replaces the expensive softmax with logistic regressions that score the true context word high and a few sampled words low.
+Negative samples are drawn from the unigram distribution raised to the power 3/4, which samples less frequent words more often.
+Count-based methods build a word co-occurrence matrix and reduce its dimensionality with singular value decomposition, as in latent semantic analysis and Doug Rohde's COALS.
+GloVe makes the dot product of two word vectors model the log of their co-occurrence probability, so ratios of co-occurrence probabilities become linear meaning components.
+Word vectors are evaluated intrinsically with analogies and human word similarity judgments, and extrinsically on downstream tasks such as named entity recognition.
+A word with several senses gets a single vector that is a weighted average of its sense vectors, and sparse coding can recover the individual senses.
+A neural window classifier feeds concatenated word vectors through a layer with a nonlinearity, and in PyTorch it is trained with cross entropy loss.

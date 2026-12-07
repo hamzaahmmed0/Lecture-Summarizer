@@ -1,3 +1,5 @@
+import pytest
+
 from lecture_qa.summarize import default_k, summarize
 from lecture_qa.types import Sentence
 
@@ -22,19 +24,29 @@ def test_default_k_scales_and_clamps():
     assert default_k(2000) == 15
 
 
-def test_textrank_returns_chronological_central_sentences():
-    out = summarize(_sents(), k=3, method="textrank")
+CONTENT_METHODS = ["textrank", "lexrank", "tfidf_centroid"]
+
+
+@pytest.mark.parametrize("method", CONTENT_METHODS)
+def test_returns_chronological_central_sentences(method):
+    out = summarize(_sents(), k=3, method=method)
     assert len(out) == 3
     assert [s.idx for s in out] == sorted(s.idx for s in out)
     assert 0 not in {s.idx for s in out}  # short sentence filtered
     assert 4 not in {s.idx for s in out}  # off-topic sentence is least central
 
 
-def test_textrank_skips_near_duplicates():
-    out = summarize(_sents(), k=4, method="textrank", redundancy_threshold=0.5)
+@pytest.mark.parametrize("method", CONTENT_METHODS)
+def test_skips_near_duplicates(method):
+    out = summarize(_sents(), k=4, method=method, redundancy_threshold=0.5)
     assert not {2, 3} <= {s.idx for s in out}
 
 
-def test_fewer_candidates_than_k_returns_all():
-    out = summarize(_sents()[:2], k=5, method="textrank")
+@pytest.mark.parametrize("method", CONTENT_METHODS)
+def test_fewer_candidates_than_k_returns_all(method):
+    out = summarize(_sents()[:2], k=5, method=method)
     assert [s.idx for s in out] == [1]
+
+
+def test_lead_takes_the_first_k_sentences():
+    assert [s.idx for s in summarize(_sents(), k=2, method="lead")] == [0, 1]

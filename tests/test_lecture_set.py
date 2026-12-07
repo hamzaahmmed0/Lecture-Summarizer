@@ -51,3 +51,19 @@ def test_load_lecture_set(tmp_path):
     assert example.segments == SEGMENTS
     assert example.summary == ["Merge sort runs in n log n."]
     assert example.qa[0].answer_start_time == 18.0
+
+
+def test_load_lecture_set_filters_by_split(tmp_path):
+    import json
+
+    for lec_id in ("dev_a", "test_a", "test_b"):
+        (tmp_path / lec_id).mkdir()
+        save_transcript(tmp_path / lec_id / "transcript.json", SEGMENTS, None)
+    (tmp_path / "splits.json").write_text(
+        json.dumps({"dev": ["dev_a"], "test": ["test_a", "test_b"]}), encoding="utf-8"
+    )
+    assert [lec.id for lec in load_lecture_set(tmp_path, "test")] == ["test_a", "test_b"]
+    assert [lec.id for lec in load_lecture_set(tmp_path, "dev")] == ["dev_a"]
+    assert len(load_lecture_set(tmp_path)) == 3
+    with pytest.raises(ValueError):
+        load_lecture_set(tmp_path, "train")

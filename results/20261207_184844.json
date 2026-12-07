@@ -1,0 +1,77 @@
+{
+  "timestamp": "20261207_184844",
+  "config_path": "configs/default.yaml",
+  "config": {
+    "punctuation": {
+      "mode": "auto",
+      "model": "oliverguhr/fullstop-punctuation-multilingual-base",
+      "min_density": 0.02,
+      "window": 200,
+      "overlap": 40
+    },
+    "segmenter": {
+      "name": "spacy"
+    },
+    "summarizer": {
+      "name": "textrank",
+      "ratio": 0.05,
+      "min_k": 5,
+      "max_k": 15,
+      "params": {
+        "min_tokens": 6,
+        "redundancy_threshold": 0.5
+      }
+    },
+    "chunking": {
+      "size_words": 300,
+      "stride_words": 150
+    },
+    "retriever": {
+      "name": "bm25",
+      "top_k": 5
+    },
+    "qa": {
+      "model": "deepset/roberta-base-squad2",
+      "max_seq_len": 384,
+      "doc_stride": 128,
+      "max_answer_len": 30,
+      "null_score_diff_threshold": 0.0
+    }
+  },
+  "seed": 13,
+  "summarizers": [
+    "lead",
+    "lexrank",
+    "textrank",
+    "tfidf_centroid"
+  ],
+  "retrievers": [
+    "bm25"
+  ],
+  "cnndm": {
+    "n": 1000,
+    "k": 3,
+    "methods": {
+      "lead": {
+        "rouge1": 0.39815362322823894,
+        "rouge2": 0.17165235620620267,
+        "rougeLsum": 0.36173914771747023
+      },
+      "lexrank": {
+        "rouge1": 0.3593371922141038,
+        "rouge2": 0.13442256548127068,
+        "rougeLsum": 0.32336827920071654
+      },
+      "textrank": {
+        "rouge1": 0.37671189319952997,
+        "rouge2": 0.1535501709309723,
+        "rougeLsum": 0.34044187047124586
+      },
+      "tfidf_centroid": {
+        "rouge1": 0.37645924287739796,
+        "rouge2": 0.15400399455939676,
+        "rougeLsum": 0.3408571861806349
+      }
+    }
+  }
+}
