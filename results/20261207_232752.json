@@ -1,0 +1,141 @@
+{
+  "timestamp": "20261207_232752",
+  "config_path": "configs/distilbert.yaml",
+  "config": {
+    "punctuation": {
+      "mode": "auto",
+      "model": "oliverguhr/fullstop-punctuation-multilingual-base",
+      "min_density": 0.02,
+      "window": 200,
+      "overlap": 40
+    },
+    "segmenter": {
+      "name": "spacy"
+    },
+    "summarizer": {
+      "name": "textrank",
+      "ratio": 0.05,
+      "min_k": 5,
+      "max_k": 15,
+      "params": {
+        "min_tokens": 6,
+        "redundancy_threshold": 0.5
+      }
+    },
+    "chunking": {
+      "size_words": 300,
+      "stride_words": 150
+    },
+    "retriever": {
+      "name": "bm25",
+      "top_k": 5
+    },
+    "qa": {
+      "model": "models/distilbert-base-uncased-squad2",
+      "max_seq_len": 384,
+      "doc_stride": 128,
+      "max_answer_len": 30,
+      "null_score_diff_threshold": -1.0
+    }
+  },
+  "seed": 13,
+  "summarizers": [
+    "lead",
+    "lexrank",
+    "textrank",
+    "tfidf_centroid"
+  ],
+  "retrievers": [
+    "bm25"
+  ],
+  "split": "dev",
+  "lectures": {
+    "n_lectures": 1,
+    "summarization": {
+      "lead": {
+        "rouge1": 0.1359773371104816,
+        "rouge2": 0.005698005698005698,
+        "rougeLsum": 0.1359773371104816
+      },
+      "lexrank": {
+        "rouge1": 0.3763213530655391,
+        "rouge2": 0.08067940552016985,
+        "rougeLsum": 0.3382663847780127
+      },
+      "textrank": {
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      },
+      "tfidf_centroid": {
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      }
+    },
+    "qa": {
+      "bm25": {
+        "scores": {
+          "n": 25,
+          "exact": 72.0,
+          "f1": 74.66666666666666,
+          "HasAns_n": 20,
+          "HasAns_exact": 70.0,
+          "HasAns_f1": 73.33333333333333,
+          "NoAns_n": 5,
+          "NoAns_exact": 80.0
+        },
+        "recall_at": {
+          "1": 0.65,
+          "3": 0.85,
+          "5": 0.9,
+          "10": 0.9
+        },
+        "timestamp_within_15s": 0.7058823529411765,
+        "timestamp_n": 17,
+        "error_types": {
+          "correct": 18,
+          "reader_error": 3,
+          "retrieval_miss": 2,
+          "false_no_answer": 1,
+          "false_answer": 1
+        },
+        "seconds_per_question": 0.99
+      }
+    },
+    "per_lecture_summaries": [
+      {
+        "lecture": "mit6006_l1",
+        "method": "lead",
+        "k": 11,
+        "rouge1": 0.1359773371104816,
+        "rouge2": 0.005698005698005698,
+        "rougeLsum": 0.1359773371104816
+      },
+      {
+        "lecture": "mit6006_l1",
+        "method": "lexrank",
+        "k": 11,
+        "rouge1": 0.3763213530655391,
+        "rouge2": 0.08067940552016985,
+        "rougeLsum": 0.3382663847780127
+      },
+      {
+        "lecture": "mit6006_l1",
+        "method": "textrank",
+        "k": 11,
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      },
+      {
+        "lecture": "mit6006_l1",
+        "method": "tfidf_centroid",
+        "k": 11,
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      }
+    ]
+  }
+}

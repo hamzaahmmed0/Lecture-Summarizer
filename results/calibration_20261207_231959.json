@@ -1,0 +1,1605 @@
+{
+  "timestamp": "20261207_231959",
+  "config_path": "configs/distilbert.yaml",
+  "qa_model": "models/distilbert-base-uncased-squad2",
+  "predictions": "results/calibration_20261207_231959_predictions.jsonl",
+  "grid": [
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "min_noans": 0.8,
+  "smoothing_window": 1,
+  "seed": 13,
+  "n_questions": 103,
+  "folds": [
+    {
+      "held_out": "cs224n_l1",
+      "threshold": -2.0,
+      "tuning_choice": {
+        "threshold": -2.0,
+        "smoothed_f1": 72.2077922077922,
+        "f1": 73.93939393939394,
+        "NoAns_exact": 80.0,
+        "guardrail_met": true,
+        "plateau": [
+          -2.0
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 69.32234432234432,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 66.78004535147392,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      }
+    },
+    {
+      "held_out": "cs224n_l2",
+      "threshold": -0.5,
+      "tuning_choice": {
+        "threshold": -0.5,
+        "smoothed_f1": 71.14203257060399,
+        "f1": 72.71490414347556,
+        "NoAns_exact": 86.66666666666667,
+        "guardrail_met": true,
+        "plateau": [
+          -0.5
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 60.76923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 51.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 68.46153846153847,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 60.95238095238095,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    },
+    {
+      "held_out": "cs224n_l3",
+      "threshold": -1.0,
+      "tuning_choice": {
+        "threshold": -1.0,
+        "smoothed_f1": 72.49845392702535,
+        "f1": 73.36425479282622,
+        "NoAns_exact": 80.0,
+        "guardrail_met": true,
+        "plateau": [
+          -1.0
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 67.3076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 59.523809523809526,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      }
+    },
+    {
+      "held_out": "mit6006_l1",
+      "threshold": -1.0,
+      "tuning_choice": {
+        "threshold": -1.0,
+        "smoothed_f1": 70.38665038665039,
+        "f1": 70.88522588522588,
+        "NoAns_exact": 80.0,
+        "guardrail_met": true,
+        "plateau": [
+          -1.0
+        ]
+      },
+      "held_out_before": {
+        "n": 25,
+        "exact": 68.0,
+        "f1": 70.66666666666667,
+        "HasAns_n": 20,
+        "HasAns_exact": 60.0,
+        "HasAns_f1": 63.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      "held_out_after": {
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      }
+    }
+  ],
+  "final": {
+    "threshold": -1.0,
+    "smoothed_f1": 71.42548928956695,
+    "f1": 71.80305131761442,
+    "NoAns_exact": 80.0,
+    "guardrail_met": true,
+    "plateau": [
+      -1.0
+    ]
+  },
+  "curves": {
+    "all": [
+      {
+        "threshold": -3.0,
+        "n": 103,
+        "exact": 67.96116504854369,
+        "f1": 72.77392510402218,
+        "HasAns_n": 83,
+        "HasAns_exact": 67.46987951807229,
+        "HasAns_f1": 73.44234079173836,
+        "NoAns_n": 20,
+        "NoAns_exact": 70.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 103,
+        "exact": 67.96116504854369,
+        "f1": 72.77392510402218,
+        "HasAns_n": 83,
+        "HasAns_exact": 67.46987951807229,
+        "HasAns_f1": 73.44234079173836,
+        "NoAns_n": 20,
+        "NoAns_exact": 70.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 103,
+        "exact": 68.93203883495146,
+        "f1": 73.74479889042995,
+        "HasAns_n": 83,
+        "HasAns_exact": 67.46987951807229,
+        "HasAns_f1": 73.44234079173836,
+        "NoAns_n": 20,
+        "NoAns_exact": 75.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 103,
+        "exact": 66.01941747572816,
+        "f1": 70.83217753120665,
+        "HasAns_n": 83,
+        "HasAns_exact": 63.855421686746986,
+        "HasAns_f1": 69.82788296041306,
+        "NoAns_n": 20,
+        "NoAns_exact": 75.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 103,
+        "exact": 66.99029126213593,
+        "f1": 71.80305131761442,
+        "HasAns_n": 83,
+        "HasAns_exact": 63.855421686746986,
+        "HasAns_f1": 69.82788296041306,
+        "NoAns_n": 20,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 103,
+        "exact": 66.99029126213593,
+        "f1": 71.64123901987979,
+        "HasAns_n": 83,
+        "HasAns_exact": 61.44578313253012,
+        "HasAns_f1": 67.2174411933448,
+        "NoAns_n": 20,
+        "NoAns_exact": 90.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 103,
+        "exact": 63.10679611650485,
+        "f1": 66.98104484512251,
+        "HasAns_n": 83,
+        "HasAns_exact": 55.42168674698795,
+        "HasAns_f1": 60.22948938611589,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 103,
+        "exact": 62.13592233009709,
+        "f1": 66.01017105871475,
+        "HasAns_n": 83,
+        "HasAns_exact": 54.21686746987952,
+        "HasAns_f1": 59.02467010900745,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 103,
+        "exact": 60.19417475728155,
+        "f1": 64.0684234858992,
+        "HasAns_n": 83,
+        "HasAns_exact": 51.80722891566265,
+        "HasAns_f1": 56.61503155479058,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 103,
+        "exact": 55.33980582524272,
+        "f1": 59.21405455386037,
+        "HasAns_n": 83,
+        "HasAns_exact": 45.78313253012048,
+        "HasAns_f1": 50.59093516924841,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 103,
+        "exact": 51.45631067961165,
+        "f1": 54.683310217290796,
+        "HasAns_n": 83,
+        "HasAns_exact": 39.75903614457831,
+        "HasAns_f1": 43.76362593230063,
+        "NoAns_n": 20,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 103,
+        "exact": 47.57281553398058,
+        "f1": 50.79981507165973,
+        "HasAns_n": 83,
+        "HasAns_exact": 34.93975903614458,
+        "HasAns_f1": 38.944348823866896,
+        "NoAns_n": 20,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 103,
+        "exact": 44.66019417475728,
+        "f1": 47.88719371243643,
+        "HasAns_n": 83,
+        "HasAns_exact": 31.325301204819276,
+        "HasAns_f1": 35.32989099254159,
+        "NoAns_n": 20,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l1": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 76.30385487528345,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 73.16849816849816,
+        "HasAns_n": 21,
+        "HasAns_exact": 61.904761904761905,
+        "HasAns_f1": 71.54195011337868,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 69.32234432234432,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 66.78004535147392,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 69.32234432234432,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 66.78004535147392,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 69.32234432234432,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 66.78004535147392,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 61.63003663003663,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 57.2562358276644,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 57.78388278388278,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 47.732426303854865,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 57.78388278388278,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 47.732426303854865,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 53.937728937728934,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 42.970521541950106,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l2": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 76.15384615384616,
+        "HasAns_n": 21,
+        "HasAns_exact": 76.19047619047619,
+        "HasAns_f1": 80.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 76.15384615384616,
+        "HasAns_n": 21,
+        "HasAns_exact": 76.19047619047619,
+        "HasAns_f1": 80.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 60.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 80.0,
+        "HasAns_n": 21,
+        "HasAns_exact": 76.19047619047619,
+        "HasAns_f1": 80.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 68.46153846153847,
+        "HasAns_n": 21,
+        "HasAns_exact": 61.904761904761905,
+        "HasAns_f1": 65.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 69.23076923076923,
+        "f1": 72.3076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 61.904761904761905,
+        "HasAns_f1": 65.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 68.46153846153847,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 60.95238095238095,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 60.76923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 51.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 60.76923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 51.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 56.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 42.857142857142854,
+        "HasAns_f1": 46.66666666666667,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 53.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 41.90476190476191,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 49.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 37.142857142857146,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 49.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 37.142857142857146,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 49.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 37.142857142857146,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l3": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 67.1794871794872,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 64.12698412698413,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 70.38461538461539,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 63.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 67.3076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 59.523809523809526,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.46153846153846,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.46153846153846,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 59.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 50.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 51.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 40.476190476190474,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 48.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 35.714285714285715,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 46.15384615384615,
+        "f1": 48.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 33.333333333333336,
+        "HasAns_f1": 35.714285714285715,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "mit6006_l1": [
+      {
+        "threshold": -3.0,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 74.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 73.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 25,
+        "exact": 68.0,
+        "f1": 70.66666666666667,
+        "HasAns_n": 20,
+        "HasAns_exact": 60.0,
+        "HasAns_f1": 63.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 25,
+        "exact": 68.0,
+        "f1": 70.66666666666667,
+        "HasAns_n": 20,
+        "HasAns_exact": 60.0,
+        "HasAns_f1": 63.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 25,
+        "exact": 64.0,
+        "f1": 66.66666666666667,
+        "HasAns_n": 20,
+        "HasAns_exact": 55.0,
+        "HasAns_f1": 58.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 25,
+        "exact": 60.0,
+        "f1": 62.66666666666667,
+        "HasAns_n": 20,
+        "HasAns_exact": 50.0,
+        "HasAns_f1": 53.333333333333336,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 25,
+        "exact": 60.0,
+        "f1": 60.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 50.0,
+        "HasAns_f1": 50.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 25,
+        "exact": 48.0,
+        "f1": 48.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 35.0,
+        "HasAns_f1": 35.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 25,
+        "exact": 40.0,
+        "f1": 40.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 25.0,
+        "HasAns_f1": 25.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ]
+  },
+  "cv_all": {
+    "before": {
+      "n": 103,
+      "exact": 63.10679611650485,
+      "f1": 66.98104484512251,
+      "HasAns_n": 83,
+      "HasAns_exact": 55.42168674698795,
+      "HasAns_f1": 60.22948938611589,
+      "NoAns_n": 20,
+      "NoAns_exact": 95.0
+    },
+    "after": {
+      "n": 103,
+      "exact": 66.01941747572816,
+      "f1": 70.83217753120665,
+      "HasAns_n": 83,
+      "HasAns_exact": 62.65060240963855,
+      "HasAns_f1": 68.62306368330464,
+      "NoAns_n": 20,
+      "NoAns_exact": 80.0
+    },
+    "outcomes_before": {
+      "correct": 65,
+      "false_answer": 1,
+      "false_no_answer": 17,
+      "reader_error": 15,
+      "retrieval_miss": 5
+    },
+    "outcomes_after": {
+      "correct": 68,
+      "false_answer": 4,
+      "false_no_answer": 6,
+      "reader_error": 20,
+      "retrieval_miss": 5
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 8,
+        "answered_but_still_wrong": 4,
+        "broken_unanswerable": 3,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "When did neural machine translation start?",
+            "span": "2014",
+            "gold": [
+              "about 2014",
+              "2014"
+            ],
+            "margin": -0.017,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l1",
+            "question": "How many parameters are there with 400,000 words and 100 dimensional vectors?",
+            "span": "80 million",
+            "gold": [
+              "80 million parameters",
+              "80 million"
+            ],
+            "margin": -0.568,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "Which package is used in the notebook to load word vectors?",
+            "span": "gensim",
+            "gold": [
+              "gensim"
+            ],
+            "margin": -0.075,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the word2vec model that predicts the center word from the context words called?",
+            "span": "continuous bag of words",
+            "gold": [
+              "continuous bag of words"
+            ],
+            "margin": -0.133,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does the forward pass of a neural network do?",
+            "span": "calculates functions",
+            "gold": [
+              "just calculates functions"
+            ],
+            "margin": -0.441,
+            "f1_before": 0.0,
+            "f1_after": 0.8
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "Why don't people use numeric gradients instead of back propagation?",
+            "span": "backward is just taking, as an input, the upstream gradient",
+            "gold": [
+              "incredibly slow",
+              "it is incredibly slow"
+            ],
+            "margin": -0.93,
+            "f1_before": 0.0,
+            "f1_after": 0.16666666666666666
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "Who is co-lecturing 6.006 with Srini Devadas?",
+            "span": "professor Erik Domane",
+            "gold": [
+              "Erik Domane",
+              "professor Erik Domane"
+            ],
+            "margin": -0.236,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "How long did the straightforward algorithm take on 10 million elements?",
+            "span": "13 seconds",
+            "gold": [
+              "13 seconds"
+            ],
+            "margin": -0.285,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What objective function does word2vec minimize?",
+            "span": "gradients and optimization",
+            "gold": [
+              "the average negative log likelihood",
+              "average negative log likelihood"
+            ],
+            "margin": -0.862,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What should you do with the gradients when a variable has outward branches?",
+            "span": "running the back propagation",
+            "gold": [
+              "sum the gradients"
+            ],
+            "margin": -0.445,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What value of h is good for numeric gradient checking?",
+            "span": "x",
+            "gold": [
+              "around 10 to the minus 4",
+              "10 to the minus 4"
+            ],
+            "margin": -0.847,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "What did the student suggest to make the one dimensional peak finder faster?",
+            "span": "Runs on an array of numbers",
+            "gold": [
+              "Do a binary search subset",
+              "binary search"
+            ],
+            "margin": -0.396,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What learning rate should be used for gradient descent?",
+            "span": "a minus sign",
+            "gold": [],
+            "margin": -0.727,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "When is assignment two due?",
+            "span": "Tuesday",
+            "gold": [],
+            "margin": -0.53,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "Which textbook does the course use?",
+            "span": "6.042",
+            "gold": [],
+            "margin": -0.22,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 103,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 66.98104484512251,
+      "f1_before_ci": [
+        57.77947295423023,
+        75.93966712898752
+      ],
+      "f1_after": 70.83217753120665,
+      "f1_after_ci": [
+        61.58448913546001,
+        78.91377716134997
+      ],
+      "diff": 3.851132686084142,
+      "diff_ci": [
+        -1.7807443365695892,
+        9.708737864077676
+      ],
+      "p_diff_le_0": 0.116
+    }
+  },
+  "cv_test": {
+    "before": {
+      "n": 78,
+      "exact": 61.53846153846154,
+      "f1": 65.7997557997558,
+      "HasAns_n": 63,
+      "HasAns_exact": 53.96825396825397,
+      "HasAns_f1": 59.24414210128496,
+      "NoAns_n": 15,
+      "NoAns_exact": 93.33333333333333
+    },
+    "after": {
+      "n": 78,
+      "exact": 64.1025641025641,
+      "f1": 69.6031746031746,
+      "HasAns_n": 63,
+      "HasAns_exact": 60.317460317460316,
+      "HasAns_f1": 67.12773998488284,
+      "NoAns_n": 15,
+      "NoAns_exact": 80.0
+    },
+    "outcomes_before": {
+      "correct": 48,
+      "false_answer": 1,
+      "false_no_answer": 13,
+      "reader_error": 13,
+      "retrieval_miss": 3
+    },
+    "outcomes_after": {
+      "correct": 50,
+      "false_answer": 3,
+      "false_no_answer": 5,
+      "reader_error": 17,
+      "retrieval_miss": 3
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 6,
+        "answered_but_still_wrong": 3,
+        "broken_unanswerable": 2,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "When did neural machine translation start?",
+            "span": "2014",
+            "gold": [
+              "about 2014",
+              "2014"
+            ],
+            "margin": -0.017,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l1",
+            "question": "How many parameters are there with 400,000 words and 100 dimensional vectors?",
+            "span": "80 million",
+            "gold": [
+              "80 million parameters",
+              "80 million"
+            ],
+            "margin": -0.568,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "Which package is used in the notebook to load word vectors?",
+            "span": "gensim",
+            "gold": [
+              "gensim"
+            ],
+            "margin": -0.075,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the word2vec model that predicts the center word from the context words called?",
+            "span": "continuous bag of words",
+            "gold": [
+              "continuous bag of words"
+            ],
+            "margin": -0.133,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does the forward pass of a neural network do?",
+            "span": "calculates functions",
+            "gold": [
+              "just calculates functions"
+            ],
+            "margin": -0.441,
+            "f1_before": 0.0,
+            "f1_after": 0.8
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "Why don't people use numeric gradients instead of back propagation?",
+            "span": "backward is just taking, as an input, the upstream gradient",
+            "gold": [
+              "incredibly slow",
+              "it is incredibly slow"
+            ],
+            "margin": -0.93,
+            "f1_before": 0.0,
+            "f1_after": 0.16666666666666666
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What objective function does word2vec minimize?",
+            "span": "gradients and optimization",
+            "gold": [
+              "the average negative log likelihood",
+              "average negative log likelihood"
+            ],
+            "margin": -0.862,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What should you do with the gradients when a variable has outward branches?",
+            "span": "running the back propagation",
+            "gold": [
+              "sum the gradients"
+            ],
+            "margin": -0.445,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What value of h is good for numeric gradient checking?",
+            "span": "x",
+            "gold": [
+              "around 10 to the minus 4",
+              "10 to the minus 4"
+            ],
+            "margin": -0.847,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What learning rate should be used for gradient descent?",
+            "span": "a minus sign",
+            "gold": [],
+            "margin": -0.727,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "When is assignment two due?",
+            "span": "Tuesday",
+            "gold": [],
+            "margin": -0.53,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 78,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 65.7997557997558,
+      "f1_before_ci": [
+        54.654609279609275,
+        75.7699938949939
+      ],
+      "f1_after": 69.60317460317461,
+      "f1_after_ci": [
+        59.300518925518936,
+        78.84829059829059
+      ],
+      "diff": 3.8034188034188077,
+      "diff_ci": [
+        -2.564102564102555,
+        11.240384615384627
+      ],
+      "p_diff_le_0": 0.137
+    }
+  },
+  "final_in_sample": {
+    "before": {
+      "n": 103,
+      "exact": 63.10679611650485,
+      "f1": 66.98104484512251,
+      "HasAns_n": 83,
+      "HasAns_exact": 55.42168674698795,
+      "HasAns_f1": 60.22948938611589,
+      "NoAns_n": 20,
+      "NoAns_exact": 95.0
+    },
+    "after": {
+      "n": 103,
+      "exact": 66.99029126213593,
+      "f1": 71.80305131761442,
+      "HasAns_n": 83,
+      "HasAns_exact": 63.855421686746986,
+      "HasAns_f1": 69.82788296041306,
+      "NoAns_n": 20,
+      "NoAns_exact": 80.0
+    },
+    "outcomes_before": {
+      "correct": 65,
+      "false_answer": 1,
+      "false_no_answer": 17,
+      "reader_error": 15,
+      "retrieval_miss": 5
+    },
+    "outcomes_after": {
+      "correct": 69,
+      "false_answer": 4,
+      "false_no_answer": 4,
+      "reader_error": 21,
+      "retrieval_miss": 5
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 9,
+        "answered_but_still_wrong": 5,
+        "broken_unanswerable": 3,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "When did neural machine translation start?",
+            "span": "2014",
+            "gold": [
+              "about 2014",
+              "2014"
+            ],
+            "margin": -0.017,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l1",
+            "question": "How many parameters are there with 400,000 words and 100 dimensional vectors?",
+            "span": "80 million",
+            "gold": [
+              "80 million parameters",
+              "80 million"
+            ],
+            "margin": -0.568,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What happens if all the word vectors are initialized to 0?",
+            "span": "nothing works",
+            "gold": [
+              "nothing works"
+            ],
+            "margin": -0.575,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "Which package is used in the notebook to load word vectors?",
+            "span": "gensim",
+            "gold": [
+              "gensim"
+            ],
+            "margin": -0.075,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the word2vec model that predicts the center word from the context words called?",
+            "span": "continuous bag of words",
+            "gold": [
+              "continuous bag of words"
+            ],
+            "margin": -0.133,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does the forward pass of a neural network do?",
+            "span": "calculates functions",
+            "gold": [
+              "just calculates functions"
+            ],
+            "margin": -0.441,
+            "f1_before": 0.0,
+            "f1_after": 0.8
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "Why don't people use numeric gradients instead of back propagation?",
+            "span": "backward is just taking, as an input, the upstream gradient",
+            "gold": [
+              "incredibly slow",
+              "it is incredibly slow"
+            ],
+            "margin": -0.93,
+            "f1_before": 0.0,
+            "f1_after": 0.16666666666666666
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "Who is co-lecturing 6.006 with Srini Devadas?",
+            "span": "professor Erik Domane",
+            "gold": [
+              "Erik Domane",
+              "professor Erik Domane"
+            ],
+            "margin": -0.236,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "How long did the straightforward algorithm take on 10 million elements?",
+            "span": "13 seconds",
+            "gold": [
+              "13 seconds"
+            ],
+            "margin": -0.285,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What objective function does word2vec minimize?",
+            "span": "gradients and optimization",
+            "gold": [
+              "the average negative log likelihood",
+              "average negative log likelihood"
+            ],
+            "margin": -0.862,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "How many data items are used in a mini batch?",
+            "span": "two",
+            "gold": [
+              "16 or 32"
+            ],
+            "margin": -0.929,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What should you do with the gradients when a variable has outward branches?",
+            "span": "running the back propagation",
+            "gold": [
+              "sum the gradients"
+            ],
+            "margin": -0.445,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "What value of h is good for numeric gradient checking?",
+            "span": "x",
+            "gold": [
+              "around 10 to the minus 4",
+              "10 to the minus 4"
+            ],
+            "margin": -0.847,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "What did the student suggest to make the one dimensional peak finder faster?",
+            "span": "Runs on an array of numbers",
+            "gold": [
+              "Do a binary search subset",
+              "binary search"
+            ],
+            "margin": -0.396,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "What learning rate should be used for gradient descent?",
+            "span": "a minus sign",
+            "gold": [],
+            "margin": -0.727,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l3",
+            "question": "When is assignment two due?",
+            "span": "Tuesday",
+            "gold": [],
+            "margin": -0.53,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "Which textbook does the course use?",
+            "span": "6.042",
+            "gold": [],
+            "margin": -0.22,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 103,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 66.98104484512251,
+      "f1_before_ci": [
+        57.77947295423023,
+        75.93966712898752
+      ],
+      "f1_after": 71.80305131761442,
+      "f1_after_ci": [
+        63.02253814147018,
+        79.7320850670365
+      ],
+      "diff": 4.822006472491907,
+      "diff_ci": [
+        -1.1682847896440018,
+        11.393203883495158
+      ],
+      "p_diff_le_0": 0.066
+    }
+  },
+  "chart": "results/calibration_20261207_231959.svg"
+}

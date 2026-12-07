@@ -21,7 +21,7 @@ No generative LLMs are used: every output is a span copied from the transcript.
 | 4 | Evaluation harness: ROUGE, EM/F1, recall@k, baseline results | ✅ done |
 | 5 | Variants: TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison | ✅ done |
 | 6 | Fine-tuned DistilBERT (GPU notebook), compare with RoBERTa | ✅ done |
-| 7 | Threshold calibration, React + FastAPI UI, deploy to Hugging Face Spaces | 🔨 in progress |
+| 7 | Threshold calibration (✅ done), React + FastAPI UI (no deployment) | 🔨 in progress |
 | – | Lecture test set: 5–10 annotated lectures | ⏳ 1 dev + 3 test lectures (CS224N), drafts need human review |
 
 The detailed log of what was done, every design decision and why, and known problems is in
@@ -87,7 +87,7 @@ above** and the **Status and decision log** in `CLAUDE.md`.
     over all 4 lectures, curves, bootstrap confidence intervals) and rerun RoBERTa with it.
   - **Fareesa:** replace the Gradio app with a **React** frontend (`web/`) + **FastAPI**
     backend (`api/`), built against the API contract in `CLAUDE.md` ("UI").
-  - Then together: deploy to Hugging Face Spaces.
+  - Then together: wrap-up (no deployment; the demo runs locally).
   Always `git pull --rebase` before you start and before you push, and only edit your own
   files. Milestone 6 (fine-tuned DistilBERT) is done; results are below. The fine-tuned
   model is not in git: copy `models/distilbert-base-uncased-squad2/` from Hamza's desktop
@@ -314,6 +314,36 @@ What this shows:
   which is domain shift, not a badly placed cut-off.
 - −1.0 is a small, defensible change: close to the model's own decision, NoAns ≥ 80%, and
   slightly more willing to answer. On SQuAD (where 0.0 is already right) it costs 0.6 F1.
+
+**Our DistilBERT, calibrated the same way** (`eval.calibrate --config configs/distilbert.yaml`,
+run `results/calibration_20261207_231959`). Per-fold thresholds −2.0, −0.5, −1.0, −1.0;
+tuned on all 4: **−1.0** (the lowest threshold that keeps NoAns ≥ 80%; F1 would peak near
+−2.0, where NoAns is 75%). Now in `configs/distilbert.yaml`.
+
+| DistilBERT, before (0.0) → after | n | F1 | HasAns F1 | NoAns acc | Δ F1 [95% bootstrap CI] |
+|---|---|---|---|---|---|
+| all 4 lectures, cross-validated | 103 | 67.0 → 70.8 | 60.2 → 68.6 | 95.0 → 80.0 | +3.9 [−1.8, +9.7] |
+| test lectures only, cross-validated | 78 | 65.8 → 69.6 | 59.2 → 67.1 | 93.3 → 80.0 | +3.8 [−2.6, +11.2] |
+| all 4 lectures at −1.0 (in-sample) | 103 | 67.0 → 71.8 | 60.2 → 69.8 | 95.0 → 80.0 | +4.8 [−1.2, +11.4] |
+
+Both readers at their own calibrated threshold (−1.0); runs `results/20261207_230946` /
+`_231252` (RoBERTa) and `_232450` / `_232752` (DistilBERT). Lecture rows are in-sample; the
+honest test comparison is the cross-validated F1: RoBERTa 72.2 vs DistilBERT 69.6.
+
+| reader at −1.0 | SQuAD 500 EM / F1 | SQuAD NoAns | test lectures EM / F1 | HasAns F1 | NoAns | ts ≤15 s | dev lecture EM / F1 |
+|---|---|---|---|---|---|---|---|
+| RoBERTa-base | 80.2 / 83.1 | 80.0 | 70.5 / 74.8 | 72.0 | 86.7 | 86.8 | 72.0 / 77.4 |
+| DistilBERT (ours) | 63.2 / 66.5 | 58.0 | 65.4 / 70.9 | 68.7 | 80.0 | 78.3 | 72.0 / 74.7 |
+
+DistilBERT test-lecture outcomes 0.0 → −1.0: correct 48 → 51, false no-answer 13 → 3,
+reader error 13 → 18, false answer 1 → 3, retrieval miss 3 → 3.
+
+- **Calibration matters more for DistilBERT:** at 0.0 it was too cautious (NoAns 93%, 13
+  false "no answers"). With each reader at its own threshold, the cross-validated gap on the
+  test lectures shrinks from 6.4 to 2.6 F1. Many of the newly answered questions become
+  reader errors (13 → 18), so the weaker reader shows up as wrong spans instead.
+- On SQuAD, −1.0 hurts DistilBERT (F1 68.8 → 66.5, NoAns 66 → 58): the right threshold
+  depends on the domain, which is why we tune it on lectures.
 
 ### Punctuation restoration
 

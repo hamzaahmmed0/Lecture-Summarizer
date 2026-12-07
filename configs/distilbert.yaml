@@ -40,6 +40,7 @@ qa:
   doc_stride: 128
   max_answer_len: 30       # tokens
   # Answer only if log(P(best span) / P(no answer)) > this. 0.0 = the model's own SQuAD 2.0
-  # decision; negative = answer more often. NOT calibrated yet: Milestone 7 tunes it on the
-  # lecture dev set (on spoken lectures RoBERTa is often too eager to say "no answer").
-  null_score_diff_threshold: 0.0
+  # decision; negative = answer more often. Calibrated for this model in M7 (eval.calibrate,
+  # leave-one-lecture-out, NoAns >= 80% guardrail): results/calibration_20261207_231959.
+  # CV dF1 +3.9 [-1.8, +9.7]; -1.0 is the lowest threshold that keeps NoAns >= 80%.
+  null_score_diff_threshold: -1.0

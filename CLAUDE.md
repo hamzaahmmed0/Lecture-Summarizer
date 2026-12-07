@@ -209,7 +209,7 @@ agreement and update this section):
 4. **Eval harness**: lecture test set loader, ROUGE, EM/F1, recall@k, results tables.
 5. **Variants**: TF-IDF and LexRank summarizers, TF-IDF retriever, comparison runs.
 6. **Fine-tuned DistilBERT**: fine-tuning notebook (local GPU or Colab), plug in, compare with RoBERTa baseline.
-7. **Polish and deploy**: threshold calibration, React + FastAPI UI, HF Spaces, README with results.
+7. **Polish**: threshold calibration, React + FastAPI UI, README with results (no deployment, decided 2026-12-07).
 
 ## Git
 - Commits are authored by the students' own git identity. **Never add `Co-Authored-By: Claude`
@@ -300,7 +300,7 @@ other person which milestone you are taking so you don't both edit the same file
 |---|---|---|
 | Hamza (desktop) | A. threshold calibration + RoBERTa reruns | `eval/calibrate.py`, `tests/test_calibrate.py`, `configs/default.yaml` (threshold line only), `results/`, the "M7-A" entries below and README "Evaluation" |
 | Fareesa (laptop) | B. React + FastAPI UI | `api/`, `web/`, `tests/test_api.py`, `requirements.txt` (pin fastapi/uvicorn/python-multipart), the "M7-B" entries below and README "Run the app" |
-| together, after A and B | C. deploy to HF Spaces, D. wrap-up | Dockerfile / Space files, README status table |
+| together, after A and B | D. wrap-up (C. deploy dropped) | README status table |
 Nobody changes `src/lecture_qa/` interfaces without telling the other person.
 
 *A. Threshold calibration (Hamza)* (`qa.null_score_diff_threshold`, RoBERTa default reader).
@@ -349,8 +349,21 @@ Guardrail is a CLI option (`--min-noans 0.8`), not a config value, because
   76.0/81.4: the textbook question is now wrongly answered, NoAns 100 → 80).
 - Known edge effect: at the grid edges the smoothing averages 2 points instead of 3,
   which helped the cs224n_l1 fold pick −3.0. Not changed after seeing results.
-- DistilBERT not rerun: −1.0 was calibrated for RoBERTa, and `configs/distilbert.yaml`
-  keeps 0.0. Calibrating it would be its own `eval.calibrate --config configs/distilbert.yaml`.
+- DistilBERT calibrated separately (results/calibration_20261207_231959): fold thresholds
+  −2.0, −0.5, −1.0, −1.0 (more stable); final **−1.0** in `configs/distilbert.yaml` (Hamza
+  approved), the lowest value with NoAns ≥ 80% (F1 peaks near −2.0 at NoAns 75%). CV: all
+  103 Qs F1 67.0 → 70.8, Δ +3.9 [−1.8, +9.7]; test 65.8 → 69.6. Final runs (_232450 test +
+  SQuAD, _232752 dev): SQuAD 500 EM/F1 63.2/66.5 (was 65.8/68.8, NoAns 66 → 58); test
+  65.4/70.9 (was 61.5/65.8), HasAns F1 68.7, NoAns 80.0, ts≤15s 78.3; outcomes correct
+  48 → 51, false no-answer 13 → 3, reader error 13 → 18, false answer 1 → 3; dev 72.0/74.7.
+  Report story: calibration helps the cautious DistilBERT, barely moves RoBERTa; CV test gap
+  RoBERTa vs DistilBERT shrinks 6.4 → 2.6 F1 (72.2 vs 69.6).
+- Annotation review (proposed 2026-12-07, NOT applied yet, waiting for Hamza): variants
+  "next Tuesday" (l1 first assignment), "5,000 years old" (l1 writing), "calculates
+  functions" (l3 forward pass), the "send the gradient to one of the inputs..." sentence
+  (l3 max op), maybe "this is about efficient procedures..." (mit summary). Caveat: found
+  by reviewing only wrong answers; either apply just the clear ones and say so, or review
+  all 103 Qs first. The 3 answered "unanswerables" were checked: truly not in transcripts.
 - Not mine to edit: README "Known limitations" still says the threshold is uncalibrated
   (Fareesa updates that section in M7-B).
 
@@ -362,10 +375,10 @@ message, (c) a friendly message when YouTube blocks transcripts, (d) a short "Ho
 `app/app.py` working until the React app covers everything. Laptop has 7.8 GB RAM: don't
 run the API server and big evaluations at the same time.
 
-*C. Deploy (together, after A and B are merged)*: Docker Space on Hugging Face (CPU basic,
-RoBERTa only): build `web/` -> FastAPI serves `web/dist/` + `/api`. **Needs Hamza:** HF
-account + username, Space name, public/private, he runs `hf auth login` himself (never
-enter tokens), and an explicit yes before uploading.
+*C. Deploy: dropped (Hamza, 2026-12-07).* We don't deploy the model or the app anywhere
+(no HF Space, no Hub upload). The demo runs locally (`uvicorn` + `npm run dev`, or FastAPI
+serving `web/dist/`). Fareesa: the "HF Spaces" notes in the UI section are no longer a
+requirement.
 
 *D. Wrap-up*: README results/status table, this log, pytest, commit, push.
 
