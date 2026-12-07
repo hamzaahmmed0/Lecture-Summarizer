@@ -181,6 +181,7 @@ python -m eval.run --no-lectures --cnndm 1000   # CNN/DailyMail sample only
 python -m eval.run --squad 500                  # + SQuAD 2.0 dev sample (reader only)
 python -m eval.run --config configs/distilbert.yaml --squad 500   # our fine-tuned reader
 python -m eval.speed                            # CPU seconds/question, RoBERTa vs DistilBERT
+python -m eval.calibrate                        # tune the no-answer threshold (M7)
 ```
 
 Which lecture is dev and which are test is set in `data/lectures/splits.json`. Tune
@@ -264,6 +265,55 @@ What this shows:
   ~300 words each; median of 30 questions, models timed in alternation).
 - RoBERTa stays the default reader: better on both datasets, and 1.4 s per question is
   already fine for the demo.
+
+**Milestone 7: calibrating the "no answer" threshold.** The reader answers only if
+log(P(span) / P(no answer)) > threshold. Its best span does not depend on the threshold,
+so `eval.calibrate` runs the reader once per question (all 4 lectures, 103 questions) and
+then tries every threshold offline (grid −3..+3, step 0.5). It picks the middle of the
+best F1 plateau (F1 averaged with its neighbours), only among thresholds that keep NoAns
+accuracy ≥ 80% (so the app doesn't start making up answers), ties → closest to 0.
+**Leave-one-lecture-out cross-validation** gives an honest estimate: each lecture is scored
+with a threshold tuned on the other three. Run: `results/calibration_20261207_230546`
+(.md tables, .svg chart, `_predictions.jsonl` = saved reader outputs).
+
+```bash
+python -m eval.calibrate                                   # reader once, then calibrate
+python -m eval.calibrate --predictions results/calibration_20261207_225917_predictions.jsonl
+```
+
+| before (0.0) → after | n | F1 | HasAns F1 | NoAns acc | Δ F1 [95% bootstrap CI] |
+|---|---|---|---|---|---|
+| all 4 lectures, cross-validated thresholds | 103 | 74.5 → 73.5 | 70.7 → 73.1 | 90.0 → 75.0 | −1.0 [−4.9, +2.9] |
+| test lectures only, cross-validated | 78 | 72.2 → 72.2 | 68.8 → 72.0 | 86.7 → 73.3 | 0.0 [−5.1, +5.1] |
+| all 4 lectures at −1.0 (in-sample) | 103 | 74.5 → 75.4 | 70.7 → 73.1 | 90.0 → 85.0 | +1.0 [−1.9, +3.9] |
+
+Thresholds chosen per fold: −3.0 (held out cs224n_l1), −0.5 (l2), −1.0 (l3), −2.0
+(mit6006_l1). Tuned on all 4: **−1.0**, now in `configs/default.yaml`. At −1.0, 3
+questions flip: 2 false "no answer" fixed, 1 unanswerable question now answered.
+
+Final RoBERTa numbers with −1.0 (runs `results/20261207_230946` test + SQuAD,
+`20261207_231252` dev; the test lectures were part of the tuning, so for an honest test
+score quote the cross-validated row above):
+
+| question answering (%), threshold −1.0 | n | EM | F1 | HasAns F1 | NoAns acc | recall@5 | timestamp ≤15 s |
+|---|---|---|---|---|---|---|---|
+| SQuAD 2.0 dev sample (reader only) | 500 | 80.2 | 83.1 | 86.3 | 80.0 | – | – |
+| Lecture test set, BM25 | 78 | 70.5 | 74.8 | 72.0 | 86.7 | 95.2 | 86.8 |
+| MIT 6.006 L1 (dev), BM25 | 25 | 72.0 | 77.4 | 76.7 | 80.0 | 90.0 | 81.2 |
+
+Test-lecture outcomes 0.0 → −1.0: correct 53 → 55, false no-answer 10 → 8, reader error
+10 → 10, false answer 2 → 2, retrieval miss 3 → 3.
+
+What this shows:
+- **The threshold is not the fix.** The F1 curve is flat between −2.5 and −0.5 (75.4–76.4),
+  the per-fold thresholds jump around, and every confidence interval includes 0. Lowering
+  the threshold cannot separate the two groups: of the 13 false "no answer" questions
+  (all 4 lectures) only 7 would be right if answered, most with margins far below 0
+  (−7.1, −4.4, −4.2, −3.0, −2.2), while unanswerable questions spread from −10 up to −0.9.
+  The reader itself (trained on written Wikipedia text) is unsure on spoken lectures,
+  which is domain shift, not a badly placed cut-off.
+- −1.0 is a small, defensible change: close to the model's own decision, NoAns ≥ 80%, and
+  slightly more willing to answer. On SQuAD (where 0.0 is already right) it costs 0.6 F1.
 
 ### Punctuation restoration
 

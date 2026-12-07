@@ -325,6 +325,35 @@ margin = log(confidence / no_answer_prob); answer iff margin > threshold. Write
   rerun `python -m eval.run --squad 500` (test lectures + SQuAD) and `--split dev` with it
   for the final RoBERTa numbers. Optionally the same for DistilBERT (desktop has the model).
 
+*M7-A done (Hamza, 2026-12-07).* `eval/calibrate.py` + `tests/test_calibrate.py` (10 tests,
+no model; pytest now 86 passed). It runs the reader once per question (103 Qs, all 4
+lectures), saves `results/calibration_<ts>_predictions.jsonl`, and re-analyses it with
+`--predictions` without the model. It asserts that the offline rule reproduces
+`qa.answer`'s own decision, and at 0.0 it reproduces M5 exactly (test EM 67.9/F1 72.2).
+Guardrail is a CLI option (`--min-noans 0.8`), not a config value, because
+`configs/default.yaml` is shared. Results (results/calibration_20261207_230546):
+- CV thresholds: −3.0 (held out cs224n_l1), −0.5 (l2), −1.0 (l3), −2.0 (mit6006_l1):
+  **not stable**; the pooled F1 curve is flat from −2.5 to −0.5 (75.4–76.4).
+- Cross-validated before→after: all 103 Qs F1 74.5 → 73.5, Δ −1.0 [95% CI −4.9, +2.9];
+  test only 72.2 → 72.2, Δ 0.0 [−5.1, +5.1]. In-sample at −1.0: 74.5 → 75.4, Δ +1.0
+  [−1.9, +3.9], NoAns 90 → 85; flips: 2 false no-answers fixed, 1 unanswerable broken.
+- **Decision: threshold −1.0** (the procedure's pick on all 4; Hamza approved). The gain
+  is within noise; quote the cross-validated row as the honest number.
+- Why calibration can't do more: of 13 false no-answers only 7 would be right if
+  answered, mostly at margins −7.1..−2.2, while unanswerables spread from −10 to −0.9.
+  The classes overlap, so it's the reader's domain shift, not the cut-off.
+- Final RoBERTa at −1.0 (results/20261207_230946 test + SQuAD, _231252 dev): SQuAD 500
+  EM/F1 80.2/83.1 (was 80.8/83.7; NoAns 82.4 → 80.0); test lectures EM/F1 70.5/74.8 (was
+  67.9/72.2; in-sample, test lectures were in the tuning), HasAns F1 72.0, NoAns 86.7,
+  ts≤15s 86.8; outcomes correct 53 → 55, false no-answer 10 → 8. Dev EM/F1 72.0/77.4 (was
+  76.0/81.4: the textbook question is now wrongly answered, NoAns 100 → 80).
+- Known edge effect: at the grid edges the smoothing averages 2 points instead of 3,
+  which helped the cs224n_l1 fold pick −3.0. Not changed after seeing results.
+- DistilBERT not rerun: −1.0 was calibrated for RoBERTa, and `configs/distilbert.yaml`
+  keeps 0.0. Calibrating it would be its own `eval.calibrate --config configs/distilbert.yaml`.
+- Not mine to edit: README "Known limitations" still says the threshold is uncalibrated
+  (Fareesa updates that section in M7-B).
+
 *B. React + FastAPI UI (Fareesa)*: build `api/server.py` and `web/` exactly to the API
 contract in the "UI" section above. Include the polish items: (a) example inputs (a
 YouTube link + a short sample transcript), (b) confidence as % and a clear "not covered"
