@@ -1,0 +1,13 @@
+# Reference key points, one per line (lines starting with # are ignored).
+# DRAFT written from the transcript; review against the video before using as gold.
+6.006 is about efficient procedures for solving problems on large inputs, such as the US highway system, the human genome and social networks.
+Efficiency and scalability matter because inputs keep getting larger, and a cubic algorithm on a billion elements is infeasible.
+The course covers classic data structures and algorithms, implemented in Python, and each problem set has a theory part and a programming part.
+The class has eight modules: algorithmic thinking, sorting and trees, hashing, numerics, graphs, shortest paths, dynamic programming, and advanced topics.
+In the one dimensional peak finding problem, a position is a peak if it is greater than or equal to its neighbors, so a peak always exists.
+The straightforward algorithm walks across the array from the left and has theta n worst case complexity.
+The divide and conquer algorithm looks at the middle element and recurses on the half with a larger neighbor, giving theta log n complexity.
+On 10 million elements the linear algorithm took 13 seconds while the divide and conquer algorithm took 0.001 seconds.
+In two dimensions, the Greedy Ascent algorithm has theta n m complexity in the worst case.
+Finding a 1D peak in the middle column and then on its row is efficient but incorrect, because a 2D peak may not exist on that row.
+The correct algorithm finds the global maximum of the middle column, compares it with its left and right neighbors, and recurses on half the columns, giving theta n log m complexity.

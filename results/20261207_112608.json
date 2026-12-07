@@ -1,0 +1,94 @@
+{
+  "timestamp": "20261207_112608",
+  "config_path": "C:\\Users\\hp\\OneDrive\\Documents\\VS_code\\nlp project\\configs\\default.yaml",
+  "config": {
+    "punctuation": {
+      "mode": "auto",
+      "model": "oliverguhr/fullstop-punctuation-multilingual-base",
+      "min_density": 0.02,
+      "window": 200,
+      "overlap": 40
+    },
+    "segmenter": {
+      "name": "spacy"
+    },
+    "summarizer": {
+      "name": "textrank",
+      "ratio": 0.05,
+      "min_k": 5,
+      "max_k": 15,
+      "params": {
+        "min_tokens": 6,
+        "redundancy_threshold": 0.5
+      }
+    },
+    "chunking": {
+      "size_words": 300,
+      "stride_words": 150
+    },
+    "retriever": {
+      "name": "bm25",
+      "top_k": 5
+    },
+    "qa": {
+      "model": "deepset/roberta-base-squad2",
+      "max_seq_len": 384,
+      "doc_stride": 128,
+      "max_answer_len": 30,
+      "null_score_diff_threshold": 0.0
+    }
+  },
+  "seed": 13,
+  "lectures": {
+    "n_lectures": 1,
+    "summarization": {
+      "lead": {
+        "rouge1": 0.1359773371104816,
+        "rouge2": 0.005698005698005698,
+        "rougeLsum": 0.1359773371104816
+      },
+      "textrank": {
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      }
+    },
+    "qa": {
+      "n": 25,
+      "exact": 76.0,
+      "f1": 81.36842105263158,
+      "HasAns_n": 20,
+      "HasAns_exact": 70.0,
+      "HasAns_f1": 76.71052631578947,
+      "NoAns_n": 5,
+      "NoAns_exact": 100.0
+    },
+    "retrieval_recall@5": 0.9,
+    "timestamp_within_15s": 0.8125,
+    "timestamp_n": 16,
+    "error_types": {
+      "correct": 19,
+      "reader_error": 1,
+      "false_no_answer": 3,
+      "retrieval_miss": 2
+    },
+    "per_lecture_summaries": [
+      {
+        "lecture": "mit6006_l1",
+        "method": "textrank",
+        "k": 11,
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      },
+      {
+        "lecture": "mit6006_l1",
+        "method": "lead",
+        "k": 11,
+        "rouge1": 0.1359773371104816,
+        "rouge2": 0.005698005698005698,
+        "rougeLsum": 0.1359773371104816
+      }
+    ]
+  }
+}

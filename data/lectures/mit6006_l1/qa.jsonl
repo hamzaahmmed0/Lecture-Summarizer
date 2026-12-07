@@ -1,0 +1,25 @@
+{"question": "Who is co-lecturing 6.006 with Srini Devadas?", "answers": ["Erik Domane", "professor Erik Domane"], "answer_start_time": 33.46}
+{"question": "What is the prerequisite for this class?", "answers": ["6.042"], "answer_start_time": 133.65}
+{"question": "What is the one sentence summary of this class?", "answers": ["efficient procedures for solving problems on large inputs"], "answer_start_time": 177.66}
+{"question": "How many letters does the human genome have in its alphabet?", "answers": ["a billion letters", "a billion"], "answer_start_time": 196.91}
+{"question": "How many nodes does the Facebook social network have?", "answers": ["500 million nodes", "500 million"], "answer_start_time": 204.8}
+{"question": "What is the 21st century definition of large?", "answers": ["a trillion"], "answer_start_time": 216.66}
+{"question": "In which programming language will students implement the data structures and algorithms?", "answers": ["Python"], "answer_start_time": 444.46}
+{"question": "How many modules does the class have?", "answers": ["eight modules", "eight"], "answer_start_time": 518.63}
+{"question": "What is the first module called?", "answers": ["algorithmic thinking"], "answer_start_time": 530.96}
+{"question": "How similar were the human genome and the rat genome?", "answers": ["99% similar", "pretty similar"], "answer_start_time": 659.35}
+{"question": "Which encryption scheme is given as an example of working with numbers that have thousands of bits?", "answers": ["RSA encryption", "RSA"], "answer_start_time": 720.38}
+{"question": "What is the worst case complexity of the straightforward one dimensional peak finding algorithm?", "answers": ["theta n", "linear"], "answer_start_time": 1408.67}
+{"question": "What did the student suggest to make the one dimensional peak finder faster?", "answers": ["Do a binary search subset", "binary search"], "answer_start_time": 1490.42}
+{"question": "What is the complexity of the divide and conquer one dimensional peak finding algorithm?", "answers": ["theta log 2 of n"], "answer_start_time": 2084.43}
+{"question": "How long did the straightforward algorithm take on 10 million elements?", "answers": ["13 seconds"], "answer_start_time": 2116.6}
+{"question": "What is the straightforward two dimensional peak finding algorithm called?", "answers": ["the Greedy Ascent algorithm", "Greedy Ascent"], "answer_start_time": 2250.73}
+{"question": "What is the worst case complexity of the Greedy Ascent algorithm?", "answers": ["theta n m complexity", "theta n m"], "answer_start_time": 2432.4}
+{"question": "Why is the first divide and conquer algorithm for the two dimensional peak incorrect?", "answers": ["a 2D peak may not exist on row i"], "answer_start_time": 2737.11}
+{"question": "What is the complexity of the final recursive two dimensional peak finding algorithm?", "answers": ["theta of n log 2 of m"], "answer_start_time": 3156.47}
+{"question": "What do students get for answering a good question?", "answers": ["6.006 cushions", "a cushion"], "answer_start_time": 1580.73}
+{"question": "When is the first quiz?", "answers": [], "answer_start_time": null}
+{"question": "Which textbook does the course use?", "answers": [], "answer_start_time": null}
+{"question": "Who are the teaching assistants for the course?", "answers": [], "answer_start_time": null}
+{"question": "What is the time complexity of merge sort?", "answers": [], "answer_start_time": null}
+{"question": "What percentage of the grade do problem sets count for?", "answers": [], "answer_start_time": null}

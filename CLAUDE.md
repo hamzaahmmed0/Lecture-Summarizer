@@ -198,7 +198,20 @@ Keep this section current; it is the quickest way to pick the project back up.
   lecture's auto-captions: 226 → 364 sentences, median length 21 → 13 words, and QA
   confidence on the greedy-ascent question went 0.12 → 0.27.
 
-**Next:** M4 eval harness (lecture test set loader, ROUGE, SQuAD v2 EM/F1, recall@k).
+- M4 Eval harness: `eval/metrics.py` (ROUGE via rouge-score; SQuAD v2 EM/F1 reimplemented
+  from the official script because `evaluate.load` fetches code at runtime; verified identical
+  to `evaluate` on 96 predictions), `eval/lecture_set.py` (loader + answer-time finder),
+  `eval/prepare.py` (new/check helpers for annotating), `eval/run.py` (JSON + Markdown +
+  error files; each lecture question gets an error type). Added `lead` summarizer baseline.
+  Results (results/20261207_112608, 20261207_113127):
+  CNN/DM 1k: TextRank R1/R2/RLsum 37.7/15.4/34.0, Lead-3 39.8/17.2/36.2.
+  SQuAD 2.0 dev 500: EM 80.8, F1 83.7 (model card on full dev: 79.9/82.9).
+  Dev lecture mit6006_l1 (25 Qs): EM 76.0, F1 81.4, NoAns 100, recall@5 90, ts≤15s 81.2;
+  TextRank R1 36.2 vs Lead 13.6 (Lead collapses on lectures: they open with admin).
+
+**Next:** M5 variants (TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison).
+**Waiting on the students:** 5–10 test lectures annotated with `eval.prepare`; review the
+draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs review).
 
 **Environment notes**
 - Laptop: 7.8 GB RAM. Don't keep the Gradio app running during heavy jobs; two big models
@@ -218,6 +231,10 @@ Keep this section current; it is the quickest way to pick the project back up.
 - TextRank sometimes picks short topical fragments ("You'd find this peak.").
 - Punctuation model misses ~40% of sentence ends on lectures, leaving some long run-on
   sentences (longest 168 words) that then become long key points.
+- Dev-lecture QA failures (results/errors/20261207_112608_lectures.jsonl): 3 false no-answer
+  (e.g. reader found "13 seconds" but P(null)=0.75 → threshold calibration), 2 retrieval
+  misses (generic question words like "complexity"/"algorithm" are everywhere in the
+  lecture), 1 reader error (extra words "this is about ..." → EM 0, F1 high).
 
 ## How to work with us
 - Work one milestone at a time. At the end of each, run the code and show it working, then
