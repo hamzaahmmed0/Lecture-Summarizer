@@ -1,0 +1,1291 @@
+{
+  "timestamp": "20261207_233238",
+  "config_path": "configs/default.yaml",
+  "qa_model": "deepset/roberta-base-squad2",
+  "predictions": "results/calibration_20261207_233238_predictions.jsonl",
+  "grid": [
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "min_noans": 0.8,
+  "smoothing_window": 1,
+  "seed": 13,
+  "n_questions": 103,
+  "folds": [
+    {
+      "held_out": "cs224n_l1",
+      "threshold": -3.0,
+      "tuning_choice": {
+        "threshold": -3.0,
+        "smoothed_f1": 76.06060606060605,
+        "f1": 76.06060606060605,
+        "NoAns_exact": 86.66666666666667,
+        "guardrail_met": true,
+        "plateau": [
+          -3.0
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 80.76923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 80.95238095238095,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 76.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 40.0
+      }
+    },
+    {
+      "held_out": "cs224n_l2",
+      "threshold": -0.5,
+      "tuning_choice": {
+        "threshold": -0.5,
+        "smoothed_f1": 82.46753246753246,
+        "f1": 83.33333333333333,
+        "NoAns_exact": 86.66666666666667,
+        "guardrail_met": true,
+        "plateau": [
+          -1.0,
+          -0.5
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 59.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 49.523809523809526,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.076923076923066,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.285714285714285,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    },
+    {
+      "held_out": "cs224n_l3",
+      "threshold": -1.0,
+      "tuning_choice": {
+        "threshold": -1.0,
+        "smoothed_f1": 75.84415584415582,
+        "f1": 75.4112554112554,
+        "NoAns_exact": 86.66666666666667,
+        "guardrail_met": true,
+        "plateau": [
+          -2.0,
+          -1.0
+        ]
+      },
+      "held_out_before": {
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      "held_out_after": {
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      }
+    },
+    {
+      "held_out": "mit6006_l1",
+      "threshold": -2.0,
+      "tuning_choice": {
+        "threshold": -2.0,
+        "smoothed_f1": 77.22222222222221,
+        "f1": 76.7948717948718,
+        "NoAns_exact": 86.66666666666667,
+        "guardrail_met": true,
+        "plateau": [
+          -2.0
+        ]
+      },
+      "held_out_before": {
+        "n": 25,
+        "exact": 80.0,
+        "f1": 82.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      "held_out_after": {
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      }
+    }
+  ],
+  "final": {
+    "threshold": -1.0,
+    "smoothed_f1": 77.57281553398059,
+    "f1": 77.24919093851133,
+    "NoAns_exact": 85.0,
+    "guardrail_met": true,
+    "plateau": [
+      -2.0,
+      -1.0
+    ]
+  },
+  "curves": {
+    "all": [
+      {
+        "threshold": -3.0,
+        "n": 103,
+        "exact": 74.75728155339806,
+        "f1": 76.27831715210357,
+        "HasAns_n": 83,
+        "HasAns_exact": 74.6987951807229,
+        "HasAns_f1": 76.5863453815261,
+        "NoAns_n": 20,
+        "NoAns_exact": 75.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 103,
+        "exact": 76.69902912621359,
+        "f1": 78.22006472491911,
+        "HasAns_n": 83,
+        "HasAns_exact": 74.6987951807229,
+        "HasAns_f1": 76.5863453815261,
+        "NoAns_n": 20,
+        "NoAns_exact": 85.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 103,
+        "exact": 75.72815533980582,
+        "f1": 77.24919093851133,
+        "HasAns_n": 83,
+        "HasAns_exact": 73.49397590361446,
+        "HasAns_f1": 75.38152610441766,
+        "NoAns_n": 20,
+        "NoAns_exact": 85.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 103,
+        "exact": 75.72815533980582,
+        "f1": 77.24919093851133,
+        "HasAns_n": 83,
+        "HasAns_exact": 73.49397590361446,
+        "HasAns_f1": 75.38152610441766,
+        "NoAns_n": 20,
+        "NoAns_exact": 85.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 103,
+        "exact": 75.72815533980582,
+        "f1": 77.24919093851133,
+        "HasAns_n": 83,
+        "HasAns_exact": 73.49397590361446,
+        "HasAns_f1": 75.38152610441766,
+        "NoAns_n": 20,
+        "NoAns_exact": 85.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 103,
+        "exact": 76.69902912621359,
+        "f1": 78.22006472491911,
+        "HasAns_n": 83,
+        "HasAns_exact": 73.49397590361446,
+        "HasAns_f1": 75.38152610441766,
+        "NoAns_n": 20,
+        "NoAns_exact": 90.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 103,
+        "exact": 74.75728155339806,
+        "f1": 76.27831715210357,
+        "HasAns_n": 83,
+        "HasAns_exact": 71.08433734939759,
+        "HasAns_f1": 72.97188755020079,
+        "NoAns_n": 20,
+        "NoAns_exact": 90.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 103,
+        "exact": 72.81553398058253,
+        "f1": 73.68932038834953,
+        "HasAns_n": 83,
+        "HasAns_exact": 68.67469879518072,
+        "HasAns_f1": 69.75903614457832,
+        "NoAns_n": 20,
+        "NoAns_exact": 90.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 103,
+        "exact": 69.90291262135922,
+        "f1": 70.77669902912622,
+        "HasAns_n": 83,
+        "HasAns_exact": 63.855421686746986,
+        "HasAns_f1": 64.93975903614458,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 103,
+        "exact": 69.90291262135922,
+        "f1": 70.77669902912622,
+        "HasAns_n": 83,
+        "HasAns_exact": 63.855421686746986,
+        "HasAns_f1": 64.93975903614458,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 103,
+        "exact": 67.96116504854369,
+        "f1": 68.34951456310681,
+        "HasAns_n": 83,
+        "HasAns_exact": 61.44578313253012,
+        "HasAns_f1": 61.9277108433735,
+        "NoAns_n": 20,
+        "NoAns_exact": 95.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 103,
+        "exact": 65.04854368932038,
+        "f1": 65.4368932038835,
+        "HasAns_n": 83,
+        "HasAns_exact": 56.626506024096386,
+        "HasAns_f1": 57.10843373493976,
+        "NoAns_n": 20,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 103,
+        "exact": 65.04854368932038,
+        "f1": 65.4368932038835,
+        "HasAns_n": 83,
+        "HasAns_exact": 56.626506024096386,
+        "HasAns_f1": 57.10843373493976,
+        "NoAns_n": 20,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l1": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 76.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 40.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 84.61538461538461,
+        "f1": 84.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 84.61538461538461,
+        "f1": 84.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 84.61538461538461,
+        "f1": 84.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 84.61538461538461,
+        "f1": 84.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 84.61538461538461,
+        "f1": 84.61538461538461,
+        "HasAns_n": 21,
+        "HasAns_exact": 85.71428571428571,
+        "HasAns_f1": 85.71428571428571,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 80.76923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 80.95238095238095,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 76.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 76.19047619047619,
+        "HasAns_f1": 76.19047619047619,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 71.42857142857143,
+        "HasAns_f1": 71.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 71.42857142857143,
+        "HasAns_f1": 71.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 71.42857142857143,
+        "HasAns_f1": 71.42857142857143,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 69.23076923076923,
+        "f1": 69.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 61.904761904761905,
+        "HasAns_f1": 61.904761904761905,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 69.23076923076923,
+        "f1": 69.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 61.904761904761905,
+        "HasAns_f1": 61.904761904761905,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l2": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 66.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 59.04761904761905,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 65.38461538461539,
+        "f1": 66.92307692307692,
+        "HasAns_n": 21,
+        "HasAns_exact": 57.142857142857146,
+        "HasAns_f1": 59.04761904761905,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.076923076923066,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.285714285714285,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.076923076923066,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.285714285714285,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.076923076923066,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.285714285714285,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 61.53846153846154,
+        "f1": 63.076923076923066,
+        "HasAns_n": 21,
+        "HasAns_exact": 52.38095238095238,
+        "HasAns_f1": 54.285714285714285,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 57.69230769230769,
+        "f1": 59.23076923076923,
+        "HasAns_n": 21,
+        "HasAns_exact": 47.61904761904762,
+        "HasAns_f1": 49.523809523809526,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 55.38461538461539,
+        "HasAns_n": 21,
+        "HasAns_exact": 42.857142857142854,
+        "HasAns_f1": 44.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 55.38461538461539,
+        "HasAns_n": 21,
+        "HasAns_exact": 42.857142857142854,
+        "HasAns_f1": 44.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 55.38461538461539,
+        "HasAns_n": 21,
+        "HasAns_exact": 42.857142857142854,
+        "HasAns_f1": 44.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 53.84615384615385,
+        "f1": 55.38461538461539,
+        "HasAns_n": 21,
+        "HasAns_exact": 42.857142857142854,
+        "HasAns_f1": 44.76190476190476,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 51.53846153846154,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 40.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 50.0,
+        "f1": 51.53846153846154,
+        "HasAns_n": 21,
+        "HasAns_exact": 38.095238095238095,
+        "HasAns_f1": 40.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "cs224n_l3": [
+      {
+        "threshold": -3.0,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 26,
+        "exact": 80.76923076923077,
+        "f1": 82.6923076923077,
+        "HasAns_n": 21,
+        "HasAns_exact": 80.95238095238095,
+        "HasAns_f1": 83.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 78.84615384615384,
+        "HasAns_n": 21,
+        "HasAns_exact": 71.42857142857143,
+        "HasAns_f1": 73.80952380952381,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 26,
+        "exact": 76.92307692307692,
+        "f1": 78.84615384615384,
+        "HasAns_n": 21,
+        "HasAns_exact": 71.42857142857143,
+        "HasAns_f1": 73.80952380952381,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 66.66666666666667,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 66.66666666666667,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 26,
+        "exact": 73.07692307692308,
+        "f1": 73.07692307692308,
+        "HasAns_n": 21,
+        "HasAns_exact": 66.66666666666667,
+        "HasAns_f1": 66.66666666666667,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ],
+    "mit6006_l1": [
+      {
+        "threshold": -3.0,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.5,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -2.0,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.5,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -1.0,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 78.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 80.0
+      },
+      {
+        "threshold": -0.5,
+        "n": 25,
+        "exact": 80.0,
+        "f1": 82.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.0,
+        "n": 25,
+        "exact": 80.0,
+        "f1": 82.66666666666666,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 78.33333333333333,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 0.5,
+        "n": 25,
+        "exact": 80.0,
+        "f1": 80.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 75.0,
+        "HasAns_f1": 75.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.0,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 76.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 70.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 1.5,
+        "n": 25,
+        "exact": 76.0,
+        "f1": 76.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 70.0,
+        "HasAns_f1": 70.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.0,
+        "n": 25,
+        "exact": 72.0,
+        "f1": 72.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 65.0,
+        "HasAns_f1": 65.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 2.5,
+        "n": 25,
+        "exact": 68.0,
+        "f1": 68.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 60.0,
+        "HasAns_f1": 60.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      },
+      {
+        "threshold": 3.0,
+        "n": 25,
+        "exact": 68.0,
+        "f1": 68.0,
+        "HasAns_n": 20,
+        "HasAns_exact": 60.0,
+        "HasAns_f1": 60.0,
+        "NoAns_n": 5,
+        "NoAns_exact": 100.0
+      }
+    ]
+  },
+  "cv_all": {
+    "before": {
+      "n": 103,
+      "exact": 74.75728155339806,
+      "f1": 76.27831715210357,
+      "HasAns_n": 83,
+      "HasAns_exact": 71.08433734939759,
+      "HasAns_f1": 72.97188755020079,
+      "NoAns_n": 20,
+      "NoAns_exact": 90.0
+    },
+    "after": {
+      "n": 103,
+      "exact": 73.7864077669903,
+      "f1": 75.3074433656958,
+      "HasAns_n": 83,
+      "HasAns_exact": 73.49397590361446,
+      "HasAns_f1": 75.38152610441766,
+      "NoAns_n": 20,
+      "NoAns_exact": 75.0
+    },
+    "outcomes_before": {
+      "correct": 77,
+      "false_answer": 2,
+      "false_no_answer": 13,
+      "reader_error": 6,
+      "retrieval_miss": 5
+    },
+    "outcomes_after": {
+      "correct": 76,
+      "false_answer": 5,
+      "false_no_answer": 11,
+      "reader_error": 6,
+      "retrieval_miss": 5
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 2,
+        "answered_but_still_wrong": 1,
+        "broken_unanswerable": 3,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "Which function turns the dot products into a probability distribution?",
+            "span": "softmax function",
+            "gold": [
+              "the softmax function",
+              "softmax"
+            ],
+            "margin": -0.117,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the weighted average of sense vectors called?",
+            "span": "superposition",
+            "gold": [
+              "superposition",
+              "a superposition"
+            ],
+            "margin": -0.154,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does a matrix multiply of a vector compute?",
+            "span": "Wx of the inputs",
+            "gold": [
+              "a linear transform"
+            ],
+            "margin": -0.243,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "When is the midterm exam?",
+            "span": "Friday",
+            "gold": [],
+            "margin": -2.978,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l1",
+            "question": "When is the final project proposal due?",
+            "span": "in a minute",
+            "gold": [],
+            "margin": -2.533,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "mit6006_l1",
+            "question": "Which textbook does the course use?",
+            "span": "6.042",
+            "gold": [],
+            "margin": -0.93,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 103,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 76.27831715210357,
+      "f1_before_ci": [
+        67.31310679611651,
+        84.14239482200647
+      ],
+      "f1_after": 75.30744336569579,
+      "f1_after_ci": [
+        66.66423948220064,
+        83.39805825242719
+      ],
+      "diff": -0.970873786407779,
+      "diff_ci": [
+        -4.854368932038838,
+        2.9126213592233086
+      ],
+      "p_diff_le_0": 0.74
+    }
+  },
+  "cv_test": {
+    "before": {
+      "n": 78,
+      "exact": 73.07692307692308,
+      "f1": 74.23076923076923,
+      "HasAns_n": 63,
+      "HasAns_exact": 69.84126984126983,
+      "HasAns_f1": 71.26984126984127,
+      "NoAns_n": 15,
+      "NoAns_exact": 86.66666666666667
+    },
+    "after": {
+      "n": 78,
+      "exact": 73.07692307692308,
+      "f1": 74.23076923076923,
+      "HasAns_n": 63,
+      "HasAns_exact": 73.01587301587301,
+      "HasAns_f1": 74.44444444444444,
+      "NoAns_n": 15,
+      "NoAns_exact": 73.33333333333333
+    },
+    "outcomes_before": {
+      "correct": 57,
+      "false_answer": 2,
+      "false_no_answer": 10,
+      "reader_error": 6,
+      "retrieval_miss": 3
+    },
+    "outcomes_after": {
+      "correct": 57,
+      "false_answer": 4,
+      "false_no_answer": 8,
+      "reader_error": 6,
+      "retrieval_miss": 3
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 2,
+        "answered_but_still_wrong": 1,
+        "broken_unanswerable": 2,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "Which function turns the dot products into a probability distribution?",
+            "span": "softmax function",
+            "gold": [
+              "the softmax function",
+              "softmax"
+            ],
+            "margin": -0.117,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the weighted average of sense vectors called?",
+            "span": "superposition",
+            "gold": [
+              "superposition",
+              "a superposition"
+            ],
+            "margin": -0.154,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does a matrix multiply of a vector compute?",
+            "span": "Wx of the inputs",
+            "gold": [
+              "a linear transform"
+            ],
+            "margin": -0.243,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "When is the midterm exam?",
+            "span": "Friday",
+            "gold": [],
+            "margin": -2.978,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          },
+          {
+            "lecture": "cs224n_l1",
+            "question": "When is the final project proposal due?",
+            "span": "in a minute",
+            "gold": [],
+            "margin": -2.533,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 78,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 74.23076923076923,
+      "f1_before_ci": [
+        64.1025641025641,
+        83.84615384615384
+      ],
+      "f1_after": 74.23076923076923,
+      "f1_after_ci": [
+        63.97435897435897,
+        83.33333333333333
+      ],
+      "diff": 0.0,
+      "diff_ci": [
+        -5.128205128205124,
+        5.128205128205138
+      ],
+      "p_diff_le_0": 0.61
+    }
+  },
+  "final_in_sample": {
+    "before": {
+      "n": 103,
+      "exact": 74.75728155339806,
+      "f1": 76.27831715210357,
+      "HasAns_n": 83,
+      "HasAns_exact": 71.08433734939759,
+      "HasAns_f1": 72.97188755020079,
+      "NoAns_n": 20,
+      "NoAns_exact": 90.0
+    },
+    "after": {
+      "n": 103,
+      "exact": 75.72815533980582,
+      "f1": 77.24919093851133,
+      "HasAns_n": 83,
+      "HasAns_exact": 73.49397590361446,
+      "HasAns_f1": 75.38152610441766,
+      "NoAns_n": 20,
+      "NoAns_exact": 85.0
+    },
+    "outcomes_before": {
+      "correct": 77,
+      "false_answer": 2,
+      "false_no_answer": 13,
+      "reader_error": 6,
+      "retrieval_miss": 5
+    },
+    "outcomes_after": {
+      "correct": 78,
+      "false_answer": 3,
+      "false_no_answer": 11,
+      "reader_error": 6,
+      "retrieval_miss": 5
+    },
+    "flips": {
+      "counts": {
+        "fixed_false_no_answer": 2,
+        "answered_but_still_wrong": 1,
+        "broken_unanswerable": 1,
+        "fixed_false_answer": 0,
+        "lost_answer": 0
+      },
+      "questions": {
+        "fixed_false_no_answer": [
+          {
+            "lecture": "cs224n_l1",
+            "question": "Which function turns the dot products into a probability distribution?",
+            "span": "softmax function",
+            "gold": [
+              "the softmax function",
+              "softmax"
+            ],
+            "margin": -0.117,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          },
+          {
+            "lecture": "cs224n_l2",
+            "question": "What is the weighted average of sense vectors called?",
+            "span": "superposition",
+            "gold": [
+              "superposition",
+              "a superposition"
+            ],
+            "margin": -0.154,
+            "f1_before": 0.0,
+            "f1_after": 1.0
+          }
+        ],
+        "answered_but_still_wrong": [
+          {
+            "lecture": "cs224n_l3",
+            "question": "What does a matrix multiply of a vector compute?",
+            "span": "Wx of the inputs",
+            "gold": [
+              "a linear transform"
+            ],
+            "margin": -0.243,
+            "f1_before": 0.0,
+            "f1_after": 0.0
+          }
+        ],
+        "broken_unanswerable": [
+          {
+            "lecture": "mit6006_l1",
+            "question": "Which textbook does the course use?",
+            "span": "6.042",
+            "gold": [],
+            "margin": -0.93,
+            "f1_before": 1.0,
+            "f1_after": 0.0
+          }
+        ],
+        "fixed_false_answer": [],
+        "lost_answer": []
+      }
+    },
+    "bootstrap": {
+      "n": 103,
+      "n_resamples": 1000,
+      "seed": 13,
+      "f1_before": 76.27831715210357,
+      "f1_before_ci": [
+        67.31310679611651,
+        84.14239482200647
+      ],
+      "f1_after": 77.24919093851133,
+      "f1_after_ci": [
+        68.6084142394822,
+        84.82281553398057
+      ],
+      "diff": 0.9708737864077648,
+      "diff_ci": [
+        -1.9417475728155438,
+        3.8834951456310733
+      ],
+      "p_diff_le_0": 0.407
+    }
+  },
+  "chart": "results/calibration_20261207_233238.svg"
+}

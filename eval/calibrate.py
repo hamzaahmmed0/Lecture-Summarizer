@@ -457,7 +457,7 @@ def svg_chart(points: list[dict], chosen: float, min_noans: float) -> str:
 
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        'font-family="system-ui, sans-serif" font-size="12">',
+        'font-family="Arial, Helvetica, sans-serif" font-size="12">',
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>',
         f'<text x="{left}" y="18" fill="#191919" font-size="13">'
         "Lecture QA vs no-answer threshold (4 lectures pooled, %)</text>",
@@ -489,12 +489,12 @@ def svg_chart(points: list[dict], chosen: float, min_noans: float) -> str:
         f'<text x="{left + pw}" y="{gy + 14:.1f}" text-anchor="end" fill="#666666">NoAns guardrail '
         f"{100 * min_noans:.0f}%</text>"
     )
-    for t, label in ((BASELINE, "0.0 (before)"), (chosen, f"{chosen:+.1f} (chosen)")):
+    for t, label, dy in ((BASELINE, "0.0 (before)", 10), (chosen, f"{chosen:+.1f} (chosen)", 24)):
         s.append(
             f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top}" y2="{top + ph}" '
             'stroke="#191919" stroke-width="1" stroke-dasharray="4 3"/>'
         )
-        s.append(f'<text x="{x(t) + 3:.1f}" y="{top + 10}" fill="#191919">{label}</text>')
+        s.append(f'<text x="{x(t) + 3:.1f}" y="{top + dy}" fill="#191919">{label}</text>')
         if t == chosen == BASELINE:
             break
     for key, label, colour in SERIES:

@@ -1,6 +1,6 @@
 {"question": "Who is co-lecturing 6.006 with Srini Devadas?", "answers": ["Erik Domane", "professor Erik Domane"], "answer_start_time": 33.46}
 {"question": "What is the prerequisite for this class?", "answers": ["6.042"], "answer_start_time": 133.65}
-{"question": "What is the one sentence summary of this class?", "answers": ["efficient procedures for solving problems on large inputs"], "answer_start_time": 177.66}
+{"question": "What is the one sentence summary of this class?", "answers": ["efficient procedures for solving problems on large inputs", "this is about efficient procedures for solving problems on large inputs"], "answer_start_time": 177.66}
 {"question": "How many letters does the human genome have in its alphabet?", "answers": ["a billion letters", "a billion"], "answer_start_time": 196.91}
 {"question": "How many nodes does the Facebook social network have?", "answers": ["500 million nodes", "500 million"], "answer_start_time": 204.8}
 {"question": "What is the 21st century definition of large?", "answers": ["a trillion"], "answer_start_time": 216.66}
@@ -11,7 +11,7 @@
 {"question": "Which encryption scheme is given as an example of working with numbers that have thousands of bits?", "answers": ["RSA encryption", "RSA"], "answer_start_time": 720.38}
 {"question": "What is the worst case complexity of the straightforward one dimensional peak finding algorithm?", "answers": ["theta n", "linear"], "answer_start_time": 1408.67}
 {"question": "What did the student suggest to make the one dimensional peak finder faster?", "answers": ["Do a binary search subset", "binary search"], "answer_start_time": 1490.42}
-{"question": "What is the complexity of the divide and conquer one dimensional peak finding algorithm?", "answers": ["theta log 2 of n"], "answer_start_time": 2084.43}
+{"question": "What is the complexity of the divide and conquer one dimensional peak finding algorithm?", "answers": ["theta log 2 of n", "theta log n"], "answer_start_time": 2084.43}
 {"question": "How long did the straightforward algorithm take on 10 million elements?", "answers": ["13 seconds"], "answer_start_time": 2116.6}
 {"question": "What is the straightforward two dimensional peak finding algorithm called?", "answers": ["the Greedy Ascent algorithm", "Greedy Ascent"], "answer_start_time": 2250.73}
 {"question": "What is the worst case complexity of the Greedy Ascent algorithm?", "answers": ["theta n m complexity", "theta n m"], "answer_start_time": 2432.4}

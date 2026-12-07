@@ -358,12 +358,20 @@ Guardrail is a CLI option (`--min-noans 0.8`), not a config value, because
   48 → 51, false no-answer 13 → 3, reader error 13 → 18, false answer 1 → 3; dev 72.0/74.7.
   Report story: calibration helps the cautious DistilBERT, barely moves RoBERTa; CV test gap
   RoBERTa vs DistilBERT shrinks 6.4 → 2.6 F1 (72.2 vs 69.6).
-- Annotation review (proposed 2026-12-07, NOT applied yet, waiting for Hamza): variants
-  "next Tuesday" (l1 first assignment), "5,000 years old" (l1 writing), "calculates
-  functions" (l3 forward pass), the "send the gradient to one of the inputs..." sentence
-  (l3 max op), maybe "this is about efficient procedures..." (mit summary). Caveat: found
-  by reviewing only wrong answers; either apply just the clear ones and say so, or review
-  all 103 Qs first. The 3 answered "unanswerables" were checked: truly not in transcripts.
+- **Annotation review done (Hamza approved all 8 changes).** All 103 Qs checked against
+  transcripts by the same rules (results/annotation_review_20261207.md): 83 timestamps and
+  20 unanswerables confirmed; 8 gold changes (7 added variants, 1 non-verbatim variant
+  fixed). Not fully blind (error analysis was seen first), stated in the report.
+- **Final numbers (reviewed annotations; supersede the ones above):** recalibration still
+  −1.0 for both, same fold thresholds (results/calibration_20261207_233238, _233646). CV
+  test F1 RoBERTa 74.2 → 74.2 (Δ 0.0 [−5.1, +5.1]), DistilBERT 67.3 → 71.3 (Δ +4.0
+  [−2.4, +11.7]). At −1.0: RoBERTa test EM/F1 75.6/76.8, dev 76.0/78.7; DistilBERT test
+  69.2/72.6, dev 72.0/74.7 (runs _234117, _234436, _234528, _234705). Draft → reviewed gold
+  at 0.0, RoBERTa test F1 72.2 → 74.2. BM25 vs TF-IDF (_234744, _235201): identical EM/F1
+  on test and dev; BM25 keeps better test recall@3/5 and dev timestamps, stays default.
+  Why DistilBERT gains and RoBERTa doesn't: DistilBERT's fixable false no-answers have
+  margins −2.0..0, RoBERTa's −7.1..−0.1, overlapping unanswerables (−10.1..+2.3).
+- Final report written (Lecture_Summarizer_Final_Report.docx/.pdf, kept outside git).
 - Not mine to edit: README "Known limitations" still says the threshold is uncalibrated
   (Fareesa updates that section in M7-B).
 

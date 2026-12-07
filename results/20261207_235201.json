@@ -1,0 +1,126 @@
+{
+  "timestamp": "20261207_235201",
+  "config_path": "configs/default.yaml",
+  "config": {
+    "punctuation": {
+      "mode": "auto",
+      "model": "oliverguhr/fullstop-punctuation-multilingual-base",
+      "min_density": 0.02,
+      "window": 200,
+      "overlap": 40
+    },
+    "segmenter": {
+      "name": "spacy"
+    },
+    "summarizer": {
+      "name": "textrank",
+      "ratio": 0.05,
+      "min_k": 5,
+      "max_k": 15,
+      "params": {
+        "min_tokens": 6,
+        "redundancy_threshold": 0.5
+      }
+    },
+    "chunking": {
+      "size_words": 300,
+      "stride_words": 150
+    },
+    "retriever": {
+      "name": "bm25",
+      "top_k": 5
+    },
+    "qa": {
+      "model": "deepset/roberta-base-squad2",
+      "max_seq_len": 384,
+      "doc_stride": 128,
+      "max_answer_len": 30,
+      "null_score_diff_threshold": -1.0
+    }
+  },
+  "seed": 13,
+  "summarizers": [
+    "textrank"
+  ],
+  "retrievers": [
+    "bm25",
+    "tfidf"
+  ],
+  "split": "dev",
+  "lectures": {
+    "n_lectures": 1,
+    "summarization": {
+      "textrank": {
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      }
+    },
+    "qa": {
+      "bm25": {
+        "scores": {
+          "n": 25,
+          "exact": 76.0,
+          "f1": 78.66666666666666,
+          "HasAns_n": 20,
+          "HasAns_exact": 75.0,
+          "HasAns_f1": 78.33333333333333,
+          "NoAns_n": 5,
+          "NoAns_exact": 80.0
+        },
+        "recall_at": {
+          "1": 0.65,
+          "3": 0.85,
+          "5": 0.9,
+          "10": 0.9
+        },
+        "timestamp_within_15s": 0.8125,
+        "timestamp_n": 16,
+        "error_types": {
+          "correct": 19,
+          "false_no_answer": 3,
+          "retrieval_miss": 2,
+          "false_answer": 1
+        },
+        "seconds_per_question": 1.582
+      },
+      "tfidf": {
+        "scores": {
+          "n": 25,
+          "exact": 76.0,
+          "f1": 78.66666666666666,
+          "HasAns_n": 20,
+          "HasAns_exact": 75.0,
+          "HasAns_f1": 78.33333333333333,
+          "NoAns_n": 5,
+          "NoAns_exact": 80.0
+        },
+        "recall_at": {
+          "1": 0.75,
+          "3": 0.85,
+          "5": 0.9,
+          "10": 0.9
+        },
+        "timestamp_within_15s": 0.75,
+        "timestamp_n": 16,
+        "error_types": {
+          "correct": 19,
+          "false_no_answer": 3,
+          "retrieval_miss": 2,
+          "false_answer": 1
+        },
+        "seconds_per_question": 1.573
+      }
+    },
+    "per_lecture_summaries": [
+      {
+        "lecture": "mit6006_l1",
+        "method": "textrank",
+        "k": 11,
+        "rouge1": 0.3625,
+        "rouge2": 0.09623430962343096,
+        "rougeLsum": 0.3416666666666667
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-{"question": "What is a typical learning rate for gradient descent?", "answers": ["10 to the minus 3 or 10 to the minus 4", "10 to the minus 3"], "answer_start_time": 300.42}
+{"question": "What is a typical learning rate for gradient descent?", "answers": ["10 to the minus 3 or 10 to the minus 4", "10 to the minus 3", "10 to the minus 3 or 10 to the minus 4 or maybe even 10 to the minus 5"], "answer_start_time": 300.42}
 {"question": "Where is the Python review session taught?", "answers": ["gates B01, the gates basement", "gates B01", "the gates basement"], "answer_start_time": 105.54}
 {"question": "When is the Python review session?", "answers": ["this Friday 3:30 to 4:20", "Friday 3:30 to 4:20"], "answer_start_time": 98.8}
 {"question": "How many data items are used in a mini batch?", "answers": ["16 or 32"], "answer_start_time": 419.16}

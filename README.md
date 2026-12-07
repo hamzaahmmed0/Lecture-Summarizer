@@ -345,6 +345,31 @@ reader error 13 → 18, false answer 1 → 3, retrieval miss 3 → 3.
 - On SQuAD, −1.0 hurts DistilBERT (F1 68.8 → 66.5, NoAns 66 → 58): the right threshold
   depends on the domain, which is why we tune it on lectures.
 
+**Final numbers on the reviewed annotations (M7).** All 103 lecture questions were
+checked against their transcripts (`results/annotation_review_20261207.md`): timestamps and
+all 20 unanswerables confirmed, 8 gold answers gained an accepted variant or were fixed to
+be verbatim. Everything was then rerun. These are the numbers in the final report and
+supersede the lecture numbers above. Runs: calibration `results/calibration_20261207_233238`
+(RoBERTa) and `_233646` (DistilBERT); lecture runs `20261207_234117` / `_234436` (RoBERTa
+test / dev), `_234528` / `_234705` (DistilBERT test / dev), `_234744` / `_235201` (BM25 vs
+TF-IDF test / dev). SQuAD numbers don't depend on our annotations and are unchanged.
+
+| reader, threshold | test EM / F1 | test HasAns F1 | test NoAns | ts ≤15 s | dev EM / F1 |
+|---|---|---|---|---|---|
+| RoBERTa, 0.0 | 73.1 / 74.2 | 71.3 | 86.7 | – | 80.0 / 82.7 |
+| RoBERTa, −1.0 (default) | 75.6 / 76.8 | 74.4 | 86.7 | 86.8 | 76.0 / 78.7 |
+| DistilBERT, 0.0 | 64.1 / 67.3 | 61.1 | 93.3 | – | 68.0 / 70.7 |
+| DistilBERT, −1.0 | 69.2 / 72.6 | 70.8 | 80.0 | 78.3 | 72.0 / 74.7 |
+
+- Calibration still picks −1.0 for both readers, with the same per-fold thresholds.
+  Cross-validated test F1 0.0 → tuned: RoBERTa 74.2 → 74.2 (Δ 0.0 [−5.1, +5.1]),
+  DistilBERT 67.3 → 71.3 (Δ +4.0 [−2.4, +11.7]); the CV gap between readers is 2.9 F1.
+- BM25 vs TF-IDF (−1.0): identical EM/F1 on test and dev. BM25 keeps higher test
+  recall@3/5 (93.7/95.2 vs 92.1/93.7) and better dev timestamps (81.2 vs 75.0), so it stays
+  the default (the earlier dev EM/F1 advantage was an artefact of the draft annotations).
+- Test outcomes RoBERTa −1.0: correct 59, false no-answer 8, reader error 6, retrieval
+  miss 3, false answer 2.
+
 ### Punctuation restoration
 
 Scored against human-written captions (strip their punctuation, restore, compare per word):

@@ -12,13 +12,13 @@
 {"question": "What is elementwise multiplication of two vectors called?", "answers": ["the Hadamard product", "Hadamard product"], "answer_start_time": 2082.74}
 {"question": "What is delta?", "answers": ["the upstream gradient or the error signal", "the upstream gradient"], "answer_start_time": 2208.01}
 {"question": "Which convention stores gradients in the same shape as the parameters?", "answers": ["the shape convention", "shape convention"], "answer_start_time": 2361.28}
-{"question": "What does the forward pass of a neural network do?", "answers": ["just calculates functions"], "answer_start_time": 2831.39}
-{"question": "What does the max operation do to gradients?", "answers": ["a router of gradients"], "answer_start_time": 3450.13}
+{"question": "What does the forward pass of a neural network do?", "answers": ["just calculates functions", "calculates functions"], "answer_start_time": 2831.39}
+{"question": "What does the max operation do to gradients?", "answers": ["a router of gradients", "send the gradient to one of the inputs and send nothing at all to the other inputs"], "answer_start_time": 3450.13}
 {"question": "What should you do with the gradients when a variable has outward branches?", "answers": ["sum the gradients"], "answer_start_time": 3382.21}
 {"question": "Which early deep learning framework worked out the backward pass symbolically?", "answers": ["Theano"], "answer_start_time": 3809.12}
 {"question": "Where was Theano developed?", "answers": ["University of Montreal", "the University of Montreal"], "answer_start_time": 3811.89}
 {"question": "What value of h is good for numeric gradient checking?", "answers": ["around 10 to the minus 4", "10 to the minus 4"], "answer_start_time": 4157.41}
-{"question": "Why don't people use numeric gradients instead of back propagation?", "answers": ["incredibly slow", "it is incredibly slow"], "answer_start_time": 4245.4}
+{"question": "Why don't people use numeric gradients instead of back propagation?", "answers": ["incredibly slow", "doing this is incredibly slow"], "answer_start_time": 4245.4}
 {"question": "What is the derivative of the logistic function?", "answers": [], "answer_start_time": null}
 {"question": "How does dropout prevent overfitting?", "answers": [], "answer_start_time": null}
 {"question": "How does the Adam optimizer adapt the learning rate?", "answers": [], "answer_start_time": null}
