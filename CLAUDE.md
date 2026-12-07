@@ -186,6 +186,13 @@ tests/
 ## Status and decision log
 Keep this section current; it is the quickest way to pick the project back up.
 
+**Handover (read first).** Two people work on this repo from different computers (Hamza and
+Fareesa), each possibly with Claude Code. Current state: milestones 1–4 are done and pushed;
+**milestone 5 is next**; the lecture test set has only the dev lecture so far. Before
+starting any work: `git pull`, run `pytest` (expect 64 passed), and read this section.
+Setup steps and the git routine for a new computer are in README "Start here". Tell the
+other person which milestone you are taking so you don't both edit the same files.
+
 **Done**
 - M1 Skeleton: src layout + editable install, typed YAML config, name registries, ruff, pytest.
 - M2 Walking skeleton: YouTube/SRT/VTT/text ingest → rule-based cleaning → spaCy sentences
@@ -214,12 +221,15 @@ Keep this section current; it is the quickest way to pick the project back up.
 draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs review).
 
 **Environment notes**
-- Laptop: 7.8 GB RAM. Don't keep the Gradio app running during heavy jobs; two big models
-  at once can exhaust memory ("paging file is too small").
+- Hamza's laptop: Windows, 7.8 GB RAM. Don't keep the Gradio app running during heavy jobs;
+  two big models at once can exhaust memory ("paging file is too small").
+- Mac: the pinned `torch==2.15.0+cpu` wheel doesn't exist; install `torch==2.15.0` separately
+  (see README) and don't commit the requirements edit.
 - GitHub remote: https://github.com/hamzaahmmed0/Lecture-Summarizer (push after each milestone).
+- Models are not in git; they download to the Hugging Face cache on first use.
 
 **Decisions (with reasons, for the presentation)**
-- Python 3.11 venv created with `uv` (machine only had 3.13).
+- Python 3.11 venv (on Hamza's laptop created with `uv`, which only had 3.13 installed).
 - Own QA span extractor instead of pinning transformers 4.x (see QA notes above).
 - Lucene IDF for BM25 (see Retrieval notes above).
 - Gradio debug panel is a Markdown table (Gradio 6 Dataframe failed on mixed-type rows).
@@ -245,3 +255,7 @@ draft annotations of `data/lectures/mit6006_l1` (dev lecture, draft, needs revie
   default, and make it a config value.
 - Never fabricate evaluation numbers. Only report results from code that actually ran.
 - Keep `README.md` updated with setup steps, how to run the app, and how to run evaluation.
+- **At the end of every milestone** (whoever does it): update the README "Project status"
+  table and this file's "Status and decision log" (what was done with real numbers, new
+  decisions and why, new known issues, what's next), then commit and push. Write it so the
+  other teammate can continue without asking questions.
