@@ -139,7 +139,9 @@ e.g. `summarizer: textrank`, `retriever: bm25`, `qa_model: deepset/roberta-base-
 ## Repo layout
 ```
 src/lecture_qa/      ingest.py preprocess.py segment.py summarize/ retrieve/ qa.py pipeline.py types.py
-app/app.py           Gradio Blocks UI
+app/app.py           Gradio Blocks UI (until the React app replaces it)
+api/server.py        FastAPI backend for the React app (M7)
+web/                 React frontend (Vite; M7)
 eval/                run.py, metrics.py, dataset loaders
 notebooks/           fine-tuning and exploration only; no pipeline logic lives here
 configs/default.yaml
@@ -159,14 +161,45 @@ tests/
 - Don't add heavy dependencies (torch extras, LangChain, vector DBs, etc.) without asking first.
   This project doesn't need them.
 
-## UI (Gradio)
+## UI (React + FastAPI, replacing Gradio in M7)
+Decided 2026-12-07: the demo UI becomes a **React app** (`web/`, Vite) talking to a small
+**FastAPI** backend (`api/`) that wraps `lecture_qa.pipeline`. Reason: a nicer, more
+controllable demo than Gradio. FastAPI, uvicorn and python-multipart already come with
+Gradio, so the Python side adds no new packages (pin them in `requirements.txt` when `api/`
+uses them directly). The frontend needs Node 20+ (`npm`); `web/node_modules/` and
+`web/dist/` are gitignored. `app/app.py` (Gradio) keeps working until the React app does
+everything it does; then it is removed (or kept as a fallback, decide then).
+
+What the UI must show (same as the Gradio app):
 - Inputs: YouTube URL | paste transcript | upload `.srt`/`.vtt`/`.txt`.
-- Output tab 1: key points, each with a clickable timestamp (`https://youtu.be/<id>?t=<seconds>`).
-- Output tab 2: question box → answer, confidence, timestamp link, and an expandable
-  "context" showing the source passage.
-- Include a debug panel (collapsed by default) showing retrieved chunks and scores. It is
-  very useful in the live demo when examiners ask "how did it find that?"
-- Deployment target: Hugging Face Spaces (CPU basic).
+- Key points, each with a clickable timestamp (`https://youtu.be/<id>?t=<seconds>`); no
+  timestamps when the input has no timing (`has_timestamps` false).
+- Question box -> answer, confidence, timestamp link, and an expandable "context" showing
+  the source passage with the answer highlighted; "This doesn't seem to be covered in the
+  lecture." when the reader says no answer.
+- A debug panel (collapsed by default) with the retrieved passages, their scores and the
+  reader's decision (P(span), P(no answer)). Examiners ask "how did it find that?"
+- Clear error messages (YouTube often blocks cloud IPs: suggest Paste or Upload).
+
+**API contract** (`api/server.py`; both halves are built against this, change it only by
+agreement and update this section):
+- `GET /api/health` -> `{"status": "ok", "qa_model": str}`
+- `POST /api/lecture` (multipart form): `source` = `youtube` | `text` | `file`, plus `url`,
+  `text` or `file`. -> `{"lecture_id": str, "video_id": str|null, "has_timestamps": bool,
+  "n_sentences": int, "n_chunks": int, "key_points": [{"text", "start", "end",
+  "url": str|null}]}`. Bad input / blocked YouTube -> HTTP 400 `{"detail": message}`.
+- `POST /api/ask` (JSON `{"lecture_id", "question"}`) -> `{"answerable": bool, "text": str,
+  "confidence": float, "no_answer_prob": float, "start": float, "end": float,
+  "url": str|null, "context": {"before", "answer", "after"} | null,
+  "retrieved": [{"rank", "score", "start", "end", "text"}]}`. Unknown lecture_id -> 404.
+- Processed lectures are kept in memory (dict lecture_id -> `Lecture`, at most 20, oldest
+  dropped; judgment call). Models load once at startup. The config is read from
+  `configs/default.yaml`, so the calibrated threshold (M7 part 1) needs no API change.
+- Dev: `uvicorn api.server:app --reload` (port 8000) + `npm run dev` in `web/` with a Vite
+  proxy for `/api` (no CORS needed). Production / HF Spaces: FastAPI also serves
+  `web/dist/` as static files, one process, one port (Docker Space).
+- Tests: `tests/test_api.py` with FastAPI's `TestClient` and a fake pipeline (no model
+  downloads, no network), like the other tests.
 
 ## Milestones (work in this order)
 1. **Skeleton**: repo layout, data model, config, requirements, ruff, pytest running.
@@ -176,21 +209,25 @@ tests/
 4. **Eval harness**: lecture test set loader, ROUGE, EM/F1, recall@k, results tables.
 5. **Variants**: TF-IDF and LexRank summarizers, TF-IDF retriever, comparison runs.
 6. **Fine-tuned DistilBERT**: fine-tuning notebook (local GPU or Colab), plug in, compare with RoBERTa baseline.
-7. **Polish and deploy**: UI polish, threshold calibration, HF Spaces, README with results.
+7. **Polish and deploy**: threshold calibration, React + FastAPI UI, HF Spaces, README with results.
 
 ## Git
 - Commits are authored by the students' own git identity. **Never add `Co-Authored-By: Claude`
   trailers or "Generated with Claude Code" lines** to commits or PRs; the students do not
   want Claude listed as a contributor.
 - Commit at the end of each milestone (or a coherent step) with a plain, descriptive message.
-- Never commit `.venv/`, models, downloaded data, or `.claude/`.
+- Never commit `.venv/`, models, downloaded data, `web/node_modules/`, `web/dist/` or `.claude/`.
+- Two people push to `main` in parallel during M7. Always `git pull --rebase` before
+  starting and before pushing. Each person edits only their own files (see "M7 split" in
+  the status log) and, in README/CLAUDE.md, only their own subsection, to avoid conflicts.
 
 ## Status and decision log
 Keep this section current; it is the quickest way to pick the project back up.
 
 **Handover (read first).** Two people work on this repo from different computers (Hamza and
 Fareesa), each possibly with Claude Code. Current state: milestones 1–6 are done and pushed;
-**milestone 7 is next** (threshold calibration, polish, deploy; plan below). Lecture set: 1 dev lecture
+**milestone 7 is in progress**, split in two: Hamza does threshold calibration, Fareesa builds
+the React + FastAPI UI ("M7 split" below; don't edit the other person's files). Lecture set: 1 dev lecture
 (MIT) + 3 test lectures (Stanford CS224N), all with draft annotations. Before starting any
 work: `git pull`, run `pytest` (expect 76 passed), and read this section.
 Setup steps and the git routine for a new computer are in README "Start here". Tell the
@@ -256,37 +293,53 @@ other person which milestone you are taking so you don't both edit the same file
   question (median), but those were noisy on the desktop (background apps; RoBERTa 0.9–4.9 s
   on similar questions), so report `eval.speed` numbers.
 
-**Next: M7 polish, threshold calibration, deploy.** Plan agreed with Hamza (2026-12-07);
-**ask before starting, and do the parts in order 1 -> 3 -> 2 -> 4 if time is short.**
-1. *Threshold calibration* (`qa.null_score_diff_threshold`, RoBERTa default reader).
-   False "no answer" is the largest lecture error type (10/78 test Qs at 0.0). `qa.answer`
-   returns the best span + `confidence` + `no_answer_prob` even when it says "not covered",
-   so run the reader ONCE per question and try thresholds offline:
-   margin = log(confidence / no_answer_prob); answer iff margin > threshold. Write
-   `eval/calibrate.py` (results/calibration_<ts>.json + .md):
-   - **Leave-one-lecture-out CV over all 4 lectures** (dev + 3 test): tune on 3, score the
-     held-out one, rotate. Each lecture's score uses a threshold that never saw it; report
-     the 4 chosen thresholds (stable values = defensible). Final app threshold = tuned on
-     all 4. (Agreed because the dev lecture alone has only 25 Qs.)
-   - Grid −3..+3 step 0.5 (judgment call). Pick the middle of the best *plateau*: smooth F1
-     over neighbouring thresholds, ties -> closest to 0.
-   - Guardrail: only accept thresholds with NoAns accuracy >= 80% (judgment call; config
-     value), so the app does not start inventing answers.
-   - Report curves vs threshold: F1, HasAns F1, NoAns acc (chart for the report).
-   - Before/after on the same questions: number of flipped questions (fixed false
-     no-answers vs newly broken unanswerables) and bootstrap 95% CIs (1,000 resamples,
-     fixed seed) for F1 at 0.0 vs the chosen threshold.
-   - Put the value in `configs/default.yaml` with a comment citing the results file.
-2. *App polish* (Hamza to choose; all small): (a) example inputs (a YouTube link + a short
-   sample transcript), (b) confidence as % and a clearer "not covered" message, (c) a
-   friendly message when YouTube blocks transcripts ("use Paste or Upload"), (d) a short
-   "How it works / no generative AI" box, (e) README "Known limitations" update.
-3. *Deploy to Hugging Face Spaces* (CPU basic, RoBERTa only; the DistilBERT model is not
-   needed). Upload a slim copy (app/, src/, configs/, requirements, Space README with
-   `sdk: gradio`, `app_file`, `python_version: 3.11`) to a new Space so the GitHub README
-   stays as is. **Needs Hamza:** HF account + username, Space name, public/private, he runs
-   `hf auth login` himself (never enter tokens), and an explicit yes before uploading.
-4. *Wrap-up:* README results/status table, this log, pytest, commit, push.
+**Next: M7, split between two people working in parallel (agreed 2026-12-07).**
+
+*M7 split (file ownership, to avoid merge conflicts):*
+| who | part | owns these files |
+|---|---|---|
+| Hamza (desktop) | A. threshold calibration + RoBERTa reruns | `eval/calibrate.py`, `tests/test_calibrate.py`, `configs/default.yaml` (threshold line only), `results/`, the "M7-A" entries below and README "Evaluation" |
+| Fareesa (laptop) | B. React + FastAPI UI | `api/`, `web/`, `tests/test_api.py`, `requirements.txt` (pin fastapi/uvicorn/python-multipart), the "M7-B" entries below and README "Run the app" |
+| together, after A and B | C. deploy to HF Spaces, D. wrap-up | Dockerfile / Space files, README status table |
+Nobody changes `src/lecture_qa/` interfaces without telling the other person.
+
+*A. Threshold calibration (Hamza)* (`qa.null_score_diff_threshold`, RoBERTa default reader).
+False "no answer" is the largest lecture error type (10/78 test Qs at 0.0). `qa.answer`
+returns the best span + `confidence` + `no_answer_prob` even when it says "not covered",
+so run the reader ONCE per question and try thresholds offline:
+margin = log(confidence / no_answer_prob); answer iff margin > threshold. Write
+`eval/calibrate.py` (results/calibration_<ts>.json + .md):
+- **Leave-one-lecture-out CV over all 4 lectures** (dev + 3 test): tune on 3, score the
+  held-out one, rotate. Each lecture's score uses a threshold that never saw it; report
+  the 4 chosen thresholds (stable values = defensible). Final app threshold = tuned on
+  all 4. (Agreed because the dev lecture alone has only 25 Qs.)
+- Grid −3..+3 step 0.5 (judgment call). Pick the middle of the best *plateau*: smooth F1
+  over neighbouring thresholds, ties -> closest to 0.
+- Guardrail: only accept thresholds with NoAns accuracy >= 80% (judgment call; config
+  value), so the app does not start inventing answers.
+- Report curves vs threshold: F1, HasAns F1, NoAns acc (chart for the report).
+- Before/after on the same questions: number of flipped questions (fixed false
+  no-answers vs newly broken unanswerables) and bootstrap 95% CIs (1,000 resamples,
+  fixed seed) for F1 at 0.0 vs the chosen threshold.
+- Put the value in `configs/default.yaml` with a comment citing the results file, then
+  rerun `python -m eval.run --squad 500` (test lectures + SQuAD) and `--split dev` with it
+  for the final RoBERTa numbers. Optionally the same for DistilBERT (desktop has the model).
+
+*B. React + FastAPI UI (Fareesa)*: build `api/server.py` and `web/` exactly to the API
+contract in the "UI" section above. Include the polish items: (a) example inputs (a
+YouTube link + a short sample transcript), (b) confidence as % and a clear "not covered"
+message, (c) a friendly message when YouTube blocks transcripts, (d) a short "How it works
+/ no generative AI" box, (e) README "Known limitations" + "Run the app" update. Keep
+`app/app.py` working until the React app covers everything. Laptop has 7.8 GB RAM: don't
+run the API server and big evaluations at the same time.
+
+*C. Deploy (together, after A and B are merged)*: Docker Space on Hugging Face (CPU basic,
+RoBERTa only): build `web/` -> FastAPI serves `web/dist/` + `/api`. **Needs Hamza:** HF
+account + username, Space name, public/private, he runs `hf auth login` himself (never
+enter tokens), and an explicit yes before uploading.
+
+*D. Wrap-up*: README results/status table, this log, pytest, commit, push.
+
 **Waiting on the students:** review the draft annotations of all 4 lectures against the
 videos (add acceptable answer variants, decided from the transcript, not from predictions);
 annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.json`.

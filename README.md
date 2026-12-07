@@ -21,7 +21,7 @@ No generative LLMs are used: every output is a span copied from the transcript.
 | 4 | Evaluation harness: ROUGE, EM/F1, recall@k, baseline results | ✅ done |
 | 5 | Variants: TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison | ✅ done |
 | 6 | Fine-tuned DistilBERT (GPU notebook), compare with RoBERTa | ✅ done |
-| 7 | Polish, threshold calibration, deploy to Hugging Face Spaces | ⏭ **next** |
+| 7 | Threshold calibration, React + FastAPI UI, deploy to Hugging Face Spaces | 🔨 in progress |
 | – | Lecture test set: 5–10 annotated lectures | ⏳ 1 dev + 3 test lectures (CS224N), drafts need human review |
 
 The detailed log of what was done, every design decision and why, and known problems is in
@@ -82,13 +82,16 @@ above** and the **Status and decision log** in `CLAUDE.md`.
 
 ### 3. What to work on next
 
-- **Milestone 7 (polish, threshold calibration, deploy), next:** (1) calibrate the
-  "no answer" threshold with leave-one-lecture-out cross-validation over all 4 lectures,
-  with curves, flipped-question counts and bootstrap confidence intervals; (2) small app
-  polish; (3) deploy to Hugging Face Spaces (needs Hamza's HF account and login). The full
-  plan is in `CLAUDE.md` ("Next: M7"). Milestone 6 (fine-tuned DistilBERT) is done; results
-  are below. The fine-tuned model is not in git: copy `models/distilbert-base-uncased-squad2/`
-  from Hamza's desktop to use `configs/distilbert.yaml`.
+- **Milestone 7, in progress, split in two (see "M7 split" in `CLAUDE.md`):**
+  - **Hamza:** calibrate the "no answer" threshold (leave-one-lecture-out cross-validation
+    over all 4 lectures, curves, bootstrap confidence intervals) and rerun RoBERTa with it.
+  - **Fareesa:** replace the Gradio app with a **React** frontend (`web/`) + **FastAPI**
+    backend (`api/`), built against the API contract in `CLAUDE.md` ("UI").
+  - Then together: deploy to Hugging Face Spaces.
+  Always `git pull --rebase` before you start and before you push, and only edit your own
+  files. Milestone 6 (fine-tuned DistilBERT) is done; results are below. The fine-tuned
+  model is not in git: copy `models/distilbert-base-uncased-squad2/` from Hamza's desktop
+  to use `configs/distilbert.yaml`.
 - **Lecture test set (by hand, both of us):** the 3 CS224N test lectures and the MIT dev
   lecture have *draft* annotations written from the transcript. Review them against the
   videos (fix key points, add other acceptable answer wordings), and add 2–6 more lectures.

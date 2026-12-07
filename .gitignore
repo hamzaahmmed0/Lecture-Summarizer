@@ -10,6 +10,10 @@ models/
 data/*
 !data/lectures/
 
+# React frontend (built / installed locally)
+web/node_modules/
+web/dist/
+
 # Gradio temp files
 .gradio/
 flagged/
