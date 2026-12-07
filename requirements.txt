@@ -11,4 +11,7 @@ networkx==3.6.1
 scikit-learn==1.9.1
 numpy==2.4.6
 gradio==6.33.0
+fastapi==0.165.2          # API for the React app (also installed by gradio)
+uvicorn==0.56.0
+python-multipart==0.0.34
 PyYAML==6.0.4

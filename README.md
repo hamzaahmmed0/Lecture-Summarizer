@@ -21,8 +21,8 @@ No generative LLMs are used: every output is a span copied from the transcript.
 | 4 | Evaluation harness: ROUGE, EM/F1, recall@k, baseline results | ✅ done |
 | 5 | Variants: TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison | ✅ done |
 | 6 | Fine-tuned DistilBERT (GPU notebook), compare with RoBERTa | ✅ done |
-| 7 | Threshold calibration (✅ done), React + FastAPI UI (no deployment) | 🔨 in progress |
-| – | Lecture test set: 5–10 annotated lectures | ⏳ 1 dev + 3 test lectures (CS224N), drafts need human review |
+| 7 | Threshold calibration, annotation review, React + FastAPI UI (no deployment) | ✅ done |
+| – | Lecture test set: 5–10 annotated lectures | ⏳ 1 dev + 3 test lectures, reviewed against transcripts; more lectures would help |
 
 The detailed log of what was done, every design decision and why, and known problems is in
 the **"Status and decision log"** section of [`CLAUDE.md`](CLAUDE.md). Read that before
@@ -82,19 +82,15 @@ above** and the **Status and decision log** in `CLAUDE.md`.
 
 ### 3. What to work on next
 
-- **Milestone 7, in progress, split in two (see "M7 split" in `CLAUDE.md`):**
-  - **Hamza:** calibrate the "no answer" threshold (leave-one-lecture-out cross-validation
-    over all 4 lectures, curves, bootstrap confidence intervals) and rerun RoBERTa with it.
-  - **Fareesa:** replace the Gradio app with a **React** frontend (`web/`) + **FastAPI**
-    backend (`api/`), built against the API contract in `CLAUDE.md` ("UI").
-  - Then together: wrap-up (no deployment; the demo runs locally).
-  Always `git pull --rebase` before you start and before you push, and only edit your own
-  files. Milestone 6 (fine-tuned DistilBERT) is done; results are below. The fine-tuned
+- **Milestone 7 is done:** calibrated "no answer" threshold (−1.0 for both readers),
+  annotation review, final results, and the React + FastAPI app (see "Run the app"). There
+  is no deployment; the demo runs locally. Always `git pull --rebase` before you start and
+  before you push. Milestone 6 (fine-tuned DistilBERT) is done; results are below. The fine-tuned
   model is not in git: copy `models/distilbert-base-uncased-squad2/` from Hamza's desktop
   to use `configs/distilbert.yaml`.
-- **Lecture test set (by hand, both of us):** the 3 CS224N test lectures and the MIT dev
-  lecture have *draft* annotations written from the transcript. Review them against the
-  videos (fix key points, add other acceptable answer wordings), and add 2–6 more lectures.
+- **Lecture test set (by hand, both of us):** the 4 lectures were reviewed against their
+  transcripts (`results/annotation_review_20261207.md`). Adding 2–6 more lectures would
+  make the comparisons more conclusive; then rerun `eval.calibrate` and `eval.run`.
   Guide: [`data/lectures/README.md`](data/lectures/README.md).
 
 ### 4. Fine-tuning on a GPU (milestone 6 only)
@@ -148,12 +144,46 @@ numbers (k, chunk size, top_k, thresholds) live in that config file too.
 
 ## Run the app
 
+The demo is a React web page (`web/`) talking to a small FastAPI backend (`api/`) that
+wraps the same pipeline. It needs **Node 20+** for the frontend (check with `node -v`).
+
+**Simplest: one process, one port.** Build the page once, then start the backend, which
+also serves it:
+
 ```bash
-python app/app.py
+cd web && npm install && npm run build && cd ..
+uvicorn api.server:app --port 8000
 ```
 
-Open http://127.0.0.1:7860. The "Debug" accordion under the answer shows the retrieved
-passages, their BM25 scores, and the reader's answer vs. no-answer probabilities.
+Open http://127.0.0.1:8000. The server loads RoBERTa once at startup (about 10 s on our
+desktop); then processing the one-hour MIT lecture took about 20 s, and each question
+takes 1–2 s on a CPU.
+
+**While changing the frontend** (live reload), use two terminals:
+
+```bash
+uvicorn api.server:app --reload --port 8000     # terminal 1, repo root
+cd web && npm run dev                           # terminal 2, then open http://localhost:5173
+```
+
+Vite forwards `/api` requests to port 8000, so no CORS setup is needed.
+
+What you can do in the page:
+- Process a lecture from a **YouTube link**, **pasted transcript** or **.srt/.vtt/.txt
+  file**, or click one of the two examples (MIT 6.006 Lecture 1, or a short sample
+  transcript with suggested questions).
+- **Key points** with clickable timestamps (they open the video at that second; caption
+  files show the time without a link; pasted text has no timestamps, so none are shown).
+- **Ask a question**: answer, confidence (%), timestamp link, and "Context" showing the
+  source passage with the answer highlighted, or "This doesn't seem to be covered in the
+  lecture."
+- **Debug** (collapsed): the five retrieved passages with BM25 scores and times, and the
+  reader's P(best span), P(no answer) and log ratio vs the threshold.
+- "How it works" explains the pipeline and why there is no generative AI.
+
+The API is documented in CLAUDE.md ("UI" section) and at http://127.0.0.1:8000/docs when
+the server runs. The older Gradio demo still works: `python app/app.py`, then
+http://127.0.0.1:7860.
 
 ## Command line
 
@@ -388,7 +418,9 @@ python -m eval.punctuation --video HtSuA80QTyo --models oliverguhr/fullstop-punc
 ```
 src/lecture_qa/   the pipeline: ingest, preprocess, punctuate, segment, summarize/, chunk,
                   retrieve/, qa, pipeline, types, config, registry
-app/app.py        Gradio UI
+api/server.py     FastAPI backend for the React app (serves web/dist/ in production)
+web/              React frontend (Vite): src/App.jsx, src/api.js, src/examples.js
+app/app.py        older Gradio UI (still works)
 eval/             run.py (harness), metrics.py, lecture_set.py, prepare.py, punctuation.py, speed.py
 configs/          default.yaml: every setting and which implementation to use
 data/lectures/    our hand-made lecture test set (+ README on how to annotate)
@@ -397,17 +429,21 @@ tests/            pytest, one file per stage
 CLAUDE.md         project rules, status and decision log
 ```
 
-## Known limitations (current milestone)
+## Known limitations
 
 - Auto-generated captions are re-punctuated automatically (adds ~30 s per hour-long
   lecture on CPU). The model misses ~40% of sentence ends, so some sentences stay long.
   Manual captions are preferred automatically and are never re-punctuated.
-- The no-answer threshold is the model's default (0.0) and not yet calibrated on lectures
-  (false "not covered" answers are the biggest error type).
-- Lecture annotations are drafts and judge answers strictly: e.g. "next Tuesday" is counted
-  wrong against "next Tuesday before class". Reviewing them and adding answer variants is
-  part of the test-set work.
-- YouTube may block transcript requests from cloud servers; use paste or upload instead.
+- The reader still says "not covered" for some questions the lecture does answer, mostly
+  on conversational parts (e.g. the live word-analogy demo). The calibrated threshold
+  (−1.0) only fixes the borderline cases; see README "Evaluation".
+- Answers are spans of the transcript: a span can be partly right ("Friday" for "Friday at
+  3:30"), and caption spelling errors carry into answers ("jello" for GELU).
+- The lecture test set is small (4 lectures, 103 questions, written and reviewed by us).
+- YouTube often blocks transcript requests from cloud servers; the page then suggests pasting the transcript or uploading a
+  caption file instead.
+- Processed lectures are kept in memory only (the last 20); restarting the server forgets
+  them. The app runs locally and is not deployed.
 - Memory: the QA and punctuation models are ~0.5 GB and ~1.1 GB on disk. On an 8 GB laptop,
   loading the large punctuation model while the app was running crashed with "paging file is
   too small", so close the app before running big evaluations.

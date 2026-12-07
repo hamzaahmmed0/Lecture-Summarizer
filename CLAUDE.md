@@ -225,11 +225,11 @@ agreement and update this section):
 Keep this section current; it is the quickest way to pick the project back up.
 
 **Handover (read first).** Two people work on this repo from different computers (Hamza and
-Fareesa), each possibly with Claude Code. Current state: milestones 1–6 are done and pushed;
-**milestone 7 is in progress**, split in two: Hamza does threshold calibration, Fareesa builds
-the React + FastAPI UI ("M7 split" below; don't edit the other person's files). Lecture set: 1 dev lecture
-(MIT) + 3 test lectures (Stanford CS224N), all with draft annotations. Before starting any
-work: `git pull`, run `pytest` (expect 76 passed), and read this section.
+Fareesa), each possibly with Claude Code. Current state: **milestones 1–7 are done and
+pushed** (M7: calibrated threshold −1.0, annotation review, final results, React + FastAPI
+app; no deployment). Hamza did both M7 parts in the end ("M7 split" below). Lecture set: 1 dev
+lecture (MIT) + 3 test lectures (Stanford CS224N), reviewed against their transcripts. Before
+starting any work: `git pull`, run `pytest` (expect 99 passed), and read this section.
 Setup steps and the git routine for a new computer are in README "Start here". Tell the
 other person which milestone you are taking so you don't both edit the same files.
 
@@ -299,7 +299,7 @@ other person which milestone you are taking so you don't both edit the same file
 | who | part | owns these files |
 |---|---|---|
 | Hamza (desktop) | A. threshold calibration + RoBERTa reruns | `eval/calibrate.py`, `tests/test_calibrate.py`, `configs/default.yaml` (threshold line only), `results/`, the "M7-A" entries below and README "Evaluation" |
-| Fareesa (laptop) | B. React + FastAPI UI | `api/`, `web/`, `tests/test_api.py`, `requirements.txt` (pin fastapi/uvicorn/python-multipart), the "M7-B" entries below and README "Run the app" |
+| Hamza (took over from Fareesa, 2026-12-08) | B. React + FastAPI UI | `api/`, `web/`, `tests/test_api.py`, `requirements.txt` (pin fastapi/uvicorn/python-multipart), the "M7-B" entries below and README "Run the app" |
 | together, after A and B | D. wrap-up (C. deploy dropped) | README status table |
 Nobody changes `src/lecture_qa/` interfaces without telling the other person.
 
@@ -373,7 +373,7 @@ Guardrail is a CLI option (`--min-noans 0.8`), not a config value, because
   margins −2.0..0, RoBERTa's −7.1..−0.1, overlapping unanswerables (−10.1..+2.3).
 - Final report written (Lecture_Summarizer_Final_Report.docx/.pdf, kept outside git).
 - Not mine to edit: README "Known limitations" still says the threshold is uncalibrated
-  (Fareesa updates that section in M7-B).
+  (done in M7-B).
 
 *B. React + FastAPI UI (Fareesa)*: build `api/server.py` and `web/` exactly to the API
 contract in the "UI" section above. Include the polish items: (a) example inputs (a
@@ -382,6 +382,33 @@ message, (c) a friendly message when YouTube blocks transcripts, (d) a short "Ho
 / no generative AI" box, (e) README "Known limitations" + "Run the app" update. Keep
 `app/app.py` working until the React app covers everything. Laptop has 7.8 GB RAM: don't
 run the API server and big evaluations at the same time.
+
+*M7-B done (Hamza, 2026-12-08; Fareesa had not started, Hamza took it over).*
+- `api/server.py`: the contract exactly. The pipeline sits behind a small `Pipeline` class
+  reached via `get_pipeline()` (FastAPI dependency), so tests swap in a fake one.
+  `LectureStore` keeps 20 lectures (oldest dropped, thread-safe). Upload: .srt/.vtt/.txt,
+  5 MB limit, written to a temp file because `ingest.load_file` reads by path. RoBERTa is
+  loaded at startup (lifespan). If `web/dist/` exists it is served at `/` (one process,
+  one port); the interactive API docs are at `/docs`.
+- `tests/test_api.py`: 13 tests with `FakePipeline` (no models, no network): fields,
+  timestamp links (YouTube link / caption file without link / pasted text hidden), 400
+  messages (blocked YouTube, empty text, missing/wrong file, bad source), 404, context
+  split, store eviction. pytest: 99 passed.
+- `web/` (React 19 + Vite 8, plain JavaScript, no UI library; versions pinned exactly in
+  package.json + package-lock.json): `src/App.jsx` (input tabs, key points, ask panel,
+  answer + context + debug), `src/api.js` (fetch wrappers, readable errors),
+  `src/examples.js` (MIT 6.006 L1 link + a short binary-search transcript we wrote, each
+  with suggested questions). The MIT example questions are ones the system answers
+  correctly in the final dev run (the "13 seconds" question was dropped: it is a known false
+  "not covered").
+- Verified in the browser against the real models (desktop): sample transcript → 12
+  sentences, 5 key points, "twenty" for the steps question, "not covered" + debug for "Who
+  invented binary search?"; MIT link fetched live → 596 sentences, 43 passages, 15 key
+  points; "Greedy Ascent algorithm" with link youtu.be/HtSuA80QTyo?t=2243 (37:22), 57%,
+  context highlighted; no console errors. Not checked in the browser: file upload (covered
+  by API tests) and `npm run dev` mode.
+- Decision: Gradio app kept as a fallback (`python app/app.py`); the React app covers
+  everything it does. Remove it later only if it gets in the way.
 
 *C. Deploy: dropped (Hamza, 2026-12-07).* We don't deploy the model or the app anywhere
 (no HF Space, no Hub upload). The demo runs locally (`uvicorn` + `npm run dev`, or FastAPI
