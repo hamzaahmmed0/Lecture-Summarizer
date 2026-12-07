@@ -1,0 +1,38 @@
+{
+  "smoke_test": false,
+  "base_model": "distilbert-base-uncased",
+  "model_dir": "models/distilbert-base-uncased-squad2",
+  "hyperparameters": {
+    "learning_rate": 3e-05,
+    "epochs": 2,
+    "batch_size": 16,
+    "weight_decay": 0.01,
+    "max_len": 384,
+    "doc_stride": 128,
+    "seed": 42,
+    "precision": "bf16"
+  },
+  "train_examples": 130319,
+  "train_windows": 131754,
+  "train_seconds": 1334.2,
+  "train_loss": 1.2342981478627986,
+  "squad_v2_dev": {
+    "n": 11873,
+    "eval_seconds": 18.2,
+    "exact": 64.62562115724754,
+    "f1": 67.7038337998521,
+    "HasAns_n": 5928,
+    "HasAns_exact": 64.97975708502024,
+    "HasAns_f1": 71.14500990311117,
+    "NoAns_n": 5945,
+    "NoAns_exact": 64.27249789739277
+  },
+  "null_score_diff_threshold": 0.0,
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.26.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  }
+}
