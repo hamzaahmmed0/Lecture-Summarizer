@@ -82,12 +82,13 @@ above** and the **Status and decision log** in `CLAUDE.md`.
 
 ### 3. What to work on next
 
-- **Milestone 7 (polish, threshold calibration, deploy):** calibrate
-  `qa.null_score_diff_threshold` on the dev lecture (false "no answer" is the biggest lecture
-  error type), polish the app, deploy to Hugging Face Spaces. Milestone 6 (fine-tuned
-  DistilBERT) is done; results are below and in `CLAUDE.md`. The fine-tuned model is not in
-  git: copy `models/distilbert-base-uncased-squad2/` from Hamza's desktop to use
-  `configs/distilbert.yaml`.
+- **Milestone 7 (polish, threshold calibration, deploy), next:** (1) calibrate the
+  "no answer" threshold with leave-one-lecture-out cross-validation over all 4 lectures,
+  with curves, flipped-question counts and bootstrap confidence intervals; (2) small app
+  polish; (3) deploy to Hugging Face Spaces (needs Hamza's HF account and login). The full
+  plan is in `CLAUDE.md` ("Next: M7"). Milestone 6 (fine-tuned DistilBERT) is done; results
+  are below. The fine-tuned model is not in git: copy `models/distilbert-base-uncased-squad2/`
+  from Hamza's desktop to use `configs/distilbert.yaml`.
 - **Lecture test set (by hand, both of us):** the 3 CS224N test lectures and the MIT dev
   lecture have *draft* annotations written from the transcript. Review them against the
   videos (fix key points, add other acceptable answer wordings), and add 2–6 more lectures.

@@ -256,10 +256,37 @@ other person which milestone you are taking so you don't both edit the same file
   question (median), but those were noisy on the desktop (background apps; RoBERTa 0.9–4.9 s
   on similar questions), so report `eval.speed` numbers.
 
-**Next: M7 polish, threshold calibration, deploy.** Calibrate `null_score_diff_threshold`
-on the dev lecture only (sweep e.g. −3..+3, pick max F1, then report test once): false
-"no answer" is the largest lecture error type. Then UI polish and HF Spaces deploy (keep
-paste/upload as fallback; YouTube blocks cloud IPs).
+**Next: M7 polish, threshold calibration, deploy.** Plan agreed with Hamza (2026-12-07);
+**ask before starting, and do the parts in order 1 -> 3 -> 2 -> 4 if time is short.**
+1. *Threshold calibration* (`qa.null_score_diff_threshold`, RoBERTa default reader).
+   False "no answer" is the largest lecture error type (10/78 test Qs at 0.0). `qa.answer`
+   returns the best span + `confidence` + `no_answer_prob` even when it says "not covered",
+   so run the reader ONCE per question and try thresholds offline:
+   margin = log(confidence / no_answer_prob); answer iff margin > threshold. Write
+   `eval/calibrate.py` (results/calibration_<ts>.json + .md):
+   - **Leave-one-lecture-out CV over all 4 lectures** (dev + 3 test): tune on 3, score the
+     held-out one, rotate. Each lecture's score uses a threshold that never saw it; report
+     the 4 chosen thresholds (stable values = defensible). Final app threshold = tuned on
+     all 4. (Agreed because the dev lecture alone has only 25 Qs.)
+   - Grid −3..+3 step 0.5 (judgment call). Pick the middle of the best *plateau*: smooth F1
+     over neighbouring thresholds, ties -> closest to 0.
+   - Guardrail: only accept thresholds with NoAns accuracy >= 80% (judgment call; config
+     value), so the app does not start inventing answers.
+   - Report curves vs threshold: F1, HasAns F1, NoAns acc (chart for the report).
+   - Before/after on the same questions: number of flipped questions (fixed false
+     no-answers vs newly broken unanswerables) and bootstrap 95% CIs (1,000 resamples,
+     fixed seed) for F1 at 0.0 vs the chosen threshold.
+   - Put the value in `configs/default.yaml` with a comment citing the results file.
+2. *App polish* (Hamza to choose; all small): (a) example inputs (a YouTube link + a short
+   sample transcript), (b) confidence as % and a clearer "not covered" message, (c) a
+   friendly message when YouTube blocks transcripts ("use Paste or Upload"), (d) a short
+   "How it works / no generative AI" box, (e) README "Known limitations" update.
+3. *Deploy to Hugging Face Spaces* (CPU basic, RoBERTa only; the DistilBERT model is not
+   needed). Upload a slim copy (app/, src/, configs/, requirements, Space README with
+   `sdk: gradio`, `app_file`, `python_version: 3.11`) to a new Space so the GitHub README
+   stays as is. **Needs Hamza:** HF account + username, Space name, public/private, he runs
+   `hf auth login` himself (never enter tokens), and an explicit yes before uploading.
+4. *Wrap-up:* README results/status table, this log, pytest, commit, push.
 **Waiting on the students:** review the draft annotations of all 4 lectures against the
 videos (add acceptable answer variants, decided from the transcript, not from predictions);
 annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.json`.
