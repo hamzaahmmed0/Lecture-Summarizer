@@ -60,6 +60,14 @@ def _qa_kwargs(cfg: Config) -> dict:
     }
 
 
+def _median(xs: list[float]) -> float:
+    if not xs:
+        return float("nan")
+    s = sorted(xs)
+    mid = len(s) // 2
+    return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
+
+
 def _summarizer_params(cfg: Config, method: str) -> dict:
     """Content-based summarizers share the config's params; Lead takes none."""
     return {} if method == "lead" else dict(cfg.summarizer.params)
@@ -91,7 +99,9 @@ def error_type(answerable: bool, predicted_answer: bool, em: float, hit: bool | 
 
 def _qa_row(lec_id: str, item, lecture, cfg: Config) -> dict:
     """Run retrieve + read for one question and score it."""
+    t0 = time.perf_counter()
     result = ask(item.question, lecture, cfg)
+    seconds = time.perf_counter() - t0
     ans = result.answer
     prediction = ans.text if ans.is_answerable else ""
     em, f1 = squad_v2_scores(prediction, item.answers)
@@ -122,6 +132,7 @@ def _qa_row(lec_id: str, item, lecture, cfg: Config) -> dict:
         "gold_time": item.answer_start_time,
         "retrieved": [(round(c.start, 1), round(s, 3)) for c, s in result.retrieved],
         "error_type": error_type(item.answerable, ans.is_answerable, em, hit),
+        "seconds": round(seconds, 3),
     }
 
 
@@ -183,6 +194,8 @@ def eval_lectures(
             "timestamp_within_15s": _mean([float(t) for t in ts]),
             "timestamp_n": len(ts),
             "error_types": by_type,
+            # median, so the one-off model load on the first question doesn't skew it
+            "seconds_per_question": _median([row["seconds"] for row in rows]),
         }
     summary = {
         "n_lectures": len(lectures),
@@ -209,7 +222,9 @@ def eval_squad(cfg: Config, n: int, seed: int) -> tuple[dict, list[dict]]:
     rows = []
     for i, ex in enumerate(ds):
         chunk = Chunk.from_sentences([Sentence(ex["context"], 0.0, 0.0, 0)])
+        t0 = time.perf_counter()
         ans = qa.answer(ex["question"], [chunk], **_qa_kwargs(cfg))
+        seconds = time.perf_counter() - t0
         prediction = ans.text if ans.is_answerable else ""
         golds = ex["answers"]["text"]
         em, f1 = squad_v2_scores(prediction, golds)
@@ -222,11 +237,14 @@ def eval_squad(cfg: Config, n: int, seed: int) -> tuple[dict, list[dict]]:
                 "answerable": bool(golds),
                 "em": em,
                 "f1": f1,
+                "seconds": round(seconds, 3),
             }
         )
         if (i + 1) % 100 == 0:
             logger.info("SQuAD %d/%d", i + 1, len(ds))
-    return summarize_squad(rows), rows
+    scores = summarize_squad(rows)
+    scores["seconds_per_question"] = _median([row["seconds"] for row in rows])
+    return scores, rows
 
 
 def eval_cnndm(cfg: Config, n: int, k: int, seed: int, summarizers: list[str]) -> dict:
@@ -278,6 +296,10 @@ def _num(x: float | None) -> str:
     return "–" if _is_missing(x) else f"{x:.1f}"
 
 
+def _sec(x: float | None) -> str:
+    return "–" if _is_missing(x) else f"{x:.2f}"
+
+
 def _recall(recall_at: dict, k: int) -> float | None:
     # JSON round-trips turn int keys into strings; accept both.
     return recall_at.get(k, recall_at.get(str(k)))
@@ -320,7 +342,16 @@ def markdown_report(res: dict) -> str:
 
     qa_rows = []
     if "squad" in res:
-        qa_rows.append(("SQuAD 2.0 dev", "– (reader only)", res["squad"], "–", "–"))
+        qa_rows.append(
+            (
+                "SQuAD 2.0 dev",
+                "– (reader only)",
+                res["squad"],
+                "–",
+                "–",
+                _sec(res["squad"].get("seconds_per_question")),
+            )
+        )
     if lec:
         for r, q in lec["qa"].items():
             if q["scores"]:
@@ -331,6 +362,7 @@ def markdown_report(res: dict) -> str:
                         q["scores"],
                         _pct(_recall(q["recall_at"], top_k)),
                         f"{_pct(q['timestamp_within_15s'])} (n={q['timestamp_n']})",
+                        _sec(q.get("seconds_per_question")),
                     )
                 )
     if qa_rows:
@@ -338,14 +370,14 @@ def markdown_report(res: dict) -> str:
             "## Question answering (SQuAD v2 metrics, %)",
             "",
             f"| dataset | retriever | n | EM | F1 | HasAns EM | HasAns F1 | NoAns acc "
-            f"| recall@{top_k} | timestamp ≤15 s |",
-            "|---|---|---|---|---|---|---|---|---|---|",
+            f"| recall@{top_k} | timestamp ≤15 s | s/question |",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         out += [
             f"| {d} | {r} | {q['n']} | {_num(q['exact'])} | {_num(q['f1'])} | "
             f"{_num(q['HasAns_exact'])} | {_num(q['HasAns_f1'])} | {_num(q['NoAns_exact'])} "
-            f"| {rec} | {ts} |"
-            for d, r, q, rec, ts in qa_rows
+            f"| {rec} | {ts} | {sec} |"
+            for d, r, q, rec, ts, sec in qa_rows
         ]
         out.append("")
 

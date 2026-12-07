@@ -1,0 +1,26 @@
+{
+  "n_questions": 30,
+  "split": "test",
+  "top_k": 5,
+  "seconds_per_question": {
+    "deepset/roberta-base-squad2": {
+      "median": 1.375,
+      "mean": 1.463,
+      "min": 0.912,
+      "max": 2.139
+    },
+    "models/distilbert-base-uncased-squad2": {
+      "median": 1.029,
+      "mean": 0.978,
+      "min": 0.676,
+      "max": 1.068
+    }
+  },
+  "environment": {
+    "device": "cpu",
+    "torch_threads": 10,
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "speedup_second_vs_first": 1.34
+}

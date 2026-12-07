@@ -20,8 +20,8 @@ No generative LLMs are used: every output is a span copied from the transcript.
 | 3 | Preprocessing: filler removal, punctuation restoration for auto-captions | ✅ done |
 | 4 | Evaluation harness: ROUGE, EM/F1, recall@k, baseline results | ✅ done |
 | 5 | Variants: TF-IDF centroid + LexRank summarizers, TF-IDF retriever, comparison | ✅ done |
-| 6 | Fine-tuned DistilBERT (Colab notebook), compare with RoBERTa | ⏭ **next** |
-| 7 | Polish, threshold calibration, deploy to Hugging Face Spaces | to do |
+| 6 | Fine-tuned DistilBERT (GPU notebook), compare with RoBERTa | ✅ done |
+| 7 | Polish, threshold calibration, deploy to Hugging Face Spaces | ⏭ **next** |
 | – | Lecture test set: 5–10 annotated lectures | ⏳ 1 dev + 3 test lectures (CS224N), drafts need human review |
 
 The detailed log of what was done, every design decision and why, and known problems is in
@@ -82,11 +82,12 @@ above** and the **Status and decision log** in `CLAUDE.md`.
 
 ### 3. What to work on next
 
-- **Milestone 6 (fine-tuned DistilBERT), in progress:** the notebook
-  `notebooks/finetune_distilbert_squad2.ipynb` is written and smoke-tested. Next, train it on
-  a GPU (see "Fine-tuning on a GPU" below), then compare with RoBERTa using
-  `python -m eval.run --config configs/distilbert.yaml --squad 500` (+ the lecture test set).
-  The plan is in `CLAUDE.md` ("Next").
+- **Milestone 7 (polish, threshold calibration, deploy):** calibrate
+  `qa.null_score_diff_threshold` on the dev lecture (false "no answer" is the biggest lecture
+  error type), polish the app, deploy to Hugging Face Spaces. Milestone 6 (fine-tuned
+  DistilBERT) is done; results are below and in `CLAUDE.md`. The fine-tuned model is not in
+  git: copy `models/distilbert-base-uncased-squad2/` from Hamza's desktop to use
+  `configs/distilbert.yaml`.
 - **Lecture test set (by hand, both of us):** the 3 CS224N test lectures and the MIT dev
   lecture have *draft* annotations written from the transcript. Review them against the
   videos (fix key points, add other acceptable answer wordings), and add 2–6 more lectures.
@@ -111,7 +112,8 @@ python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 - RTX 50-series cards (Blackwell) need a CUDA 12.8+ build; `cu132` is the build that exists
   for our pinned torch 2.15.0. Don't commit any edit to `requirements.txt` for this.
 - Open `notebooks/finetune_distilbert_squad2.ipynb` in VS Code, choose the `.venv` kernel,
-  and *Run All*. Estimated ~1–1.5 h. It saves the model to
+  and *Run All*. On the RTX 5060 Ti training took 22 min (2 epochs, bf16); the whole notebook
+  (download, tokenizing, training, evaluation) took 25 min. It saves the model to
   `models/distilbert-base-uncased-squad2/` and its scores to `results/finetune_distilbert_*.json`.
 - Copy that model folder to the computer you evaluate on (it is not in git), then run
   `python -m eval.run --config configs/distilbert.yaml --squad 500`.
@@ -173,6 +175,8 @@ python -m eval.run --retrievers all             # + compare BM25 and TF-IDF retr
 python -m eval.run --split dev                  # the dev lecture (use it for tuning)
 python -m eval.run --no-lectures --cnndm 1000   # CNN/DailyMail sample only
 python -m eval.run --squad 500                  # + SQuAD 2.0 dev sample (reader only)
+python -m eval.run --config configs/distilbert.yaml --squad 500   # our fine-tuned reader
+python -m eval.speed                            # CPU seconds/question, RoBERTa vs DistilBERT
 ```
 
 Which lecture is dev and which are test is set in `data/lectures/splits.json`. Tune
@@ -234,6 +238,29 @@ What this shows:
 - **BM25 vs. TF-IDF retrieval:** same final EM/F1; BM25 has slightly better recall@3/5,
   so it stays the default.
 
+**Milestone 6: RoBERTa (downloaded) vs our fine-tuned DistilBERT.** Both evaluated on the
+same data with the same pipeline (BM25 top-5, null threshold 0.0), on Hamza's desktop CPU.
+Runs: `results/20261207_221724` (RoBERTa), `20261207_222607` (DistilBERT),
+`speed_20261207_223423` (timing), `finetune_distilbert_20261207_221649` (training).
+
+| reader | params | SQuAD 500 EM / F1 | SQuAD NoAns acc | lectures EM / F1 | lectures HasAns F1 | lectures NoAns acc | s/question, lectures (CPU) | s/question, SQuAD (CPU) |
+|---|---|---|---|---|---|---|---|---|
+| RoBERTa-base (deepset) | 125M | 80.8 / 83.7 | 82.4 | 67.9 / 72.2 | 68.8 | 86.7 | 1.38 | 0.28 |
+| DistilBERT (ours) | 66M | 65.8 / 68.8 | 66.0 | 61.5 / 65.8 | 59.2 | 93.3 | 1.03 | 0.14 |
+
+DistilBERT on the full SQuAD 2.0 dev set (11,873 questions): EM 64.6, F1 67.7 (HasAns F1
+71.1, NoAns acc 64.3). Lecture outcomes (78 Qs), RoBERTa → DistilBERT: correct 53 → 48,
+false no-answer 10 → 13, reader error 10 → 13, false answer 2 → 1, retrieval miss 3 → 3.
+
+What this shows:
+- **Accuracy cost:** DistilBERT is 15 F1 behind on SQuAD but only 6.4 F1 behind on the
+  lectures. Both lose accuracy on spoken text, RoBERTa much more (−11.5 F1 vs −3.0).
+  With 78 questions this gap is only roughly measured.
+- **Speed:** 2× faster on short SQuAD paragraphs, 1.34× on lecture questions (5 passages of
+  ~300 words each; median of 30 questions, models timed in alternation).
+- RoBERTa stays the default reader: better on both datasets, and 1.4 s per question is
+  already fine for the demo.
+
 ### Punctuation restoration
 
 Scored against human-written captions (strip their punctuation, restore, compare per word):
@@ -253,7 +280,7 @@ python -m eval.punctuation --video HtSuA80QTyo --models oliverguhr/fullstop-punc
 src/lecture_qa/   the pipeline: ingest, preprocess, punctuate, segment, summarize/, chunk,
                   retrieve/, qa, pipeline, types, config, registry
 app/app.py        Gradio UI
-eval/             run.py (harness), metrics.py, lecture_set.py, prepare.py, punctuation.py
+eval/             run.py (harness), metrics.py, lecture_set.py, prepare.py, punctuation.py, speed.py
 configs/          default.yaml: every setting and which implementation to use
 data/lectures/    our hand-made lecture test set (+ README on how to annotate)
 results/          evaluation outputs (+ errors/ for error analysis)

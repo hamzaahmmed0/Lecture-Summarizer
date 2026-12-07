@@ -189,8 +189,8 @@ tests/
 Keep this section current; it is the quickest way to pick the project back up.
 
 **Handover (read first).** Two people work on this repo from different computers (Hamza and
-Fareesa), each possibly with Claude Code. Current state: milestones 1–5 are done and pushed;
-**milestone 6 is next** (fine-tuned DistilBERT, plan below). Lecture set: 1 dev lecture
+Fareesa), each possibly with Claude Code. Current state: milestones 1–6 are done and pushed;
+**milestone 7 is next** (threshold calibration, polish, deploy; plan below). Lecture set: 1 dev lecture
 (MIT) + 3 test lectures (Stanford CS224N), all with draft annotations. Before starting any
 work: `git pull`, run `pytest` (expect 76 passed), and read this section.
 Setup steps and the git routine for a new computer are in README "Start here". Tell the
@@ -237,25 +237,29 @@ other person which milestone you are taking so you don't both edit the same file
   Outcomes (BM25): 53 correct, 10 false no-answer, 10 reader errors, 3 retrieval misses,
   2 false answers. Dev lecture: BM25 EM 76.0/F1 81.4 vs TF-IDF 72.0/77.4.
 
-**Next: M6 fine-tuned DistilBERT.** Plan:
-1. `notebooks/finetune_distilbert_squad2.ipynb`, trained on Hamza's desktop GPU (Colab/Kaggle
-   as fallback): `distilbert-base-uncased`
-   on SQuAD 2.0 (`rajpurkar/squad_v2`), HF `Trainer`, lr 3e-5, 2 epochs (3 if time), batch 16,
-   max_len 384, stride 128, seed 42, standard SQuAD v2 preprocessing (map answer char spans
-   to token positions; unanswerable → CLS index 0). Evaluate on SQuAD v2 dev inside the
-   notebook too. Save with `trainer.save_model` + tokenizer; push to the HF Hub (e.g.
-   `<username>/distilbert-base-uncased-squad2`) or download to `models/` (gitignored).
-   **Status:** notebook written and smoke-tested on CPU (`SMOKE=1`: 200 train / 100 dev
-   examples, 10 steps; runs end to end). It decodes the dev set with `qa.best_span` and
-   scores with `eval.metrics`, so its numbers use the same code as the app. Next: the real
-   run on the desktop GPU.
-2. Plug in via `configs/distilbert.yaml` (done: default + `qa.model:
-   models/distilbert-base-uncased-squad2`). Checked: the distilbert tokenizer *does* emit
-   `token_type_ids`, which DistilBERT's forward() lacks, so `qa.select_model_inputs` now
-   passes only the arguments the model's forward() declares (unit-tested).
-3. Compare: `python -m eval.run --config configs/distilbert.yaml --squad 500` and the lecture
-   test set, vs the RoBERTa runs above (same seed 13 sample). Also report CPU seconds per
-   question (DistilBERT should be ~2× faster). Update README results + this log, commit, push.
+- M6 Fine-tuned DistilBERT: `notebooks/finetune_distilbert_squad2.ipynb` run for real on
+  Hamza's desktop (RTX 5060 Ti, torch 2.15.0+cu132, bf16): `distilbert-base-uncased` on SQuAD
+  2.0, lr 3e-5, 2 epochs, batch 16, max_len 384, stride 128, seed 42. 130,319 questions ->
+  131,754 windows; **training 22.2 min** (whole notebook 25 min, not the 1–1.5 h estimated),
+  train loss 1.23 (last steps ~0.90). Full SQuAD 2.0 dev (11,873): **EM 64.6, F1 67.7**
+  (HasAns F1 71.1, NoAns 64.3) (results/finetune_distilbert_20261207_221649.json).
+  Model in `models/distilbert-base-uncased-squad2/` on the desktop only (gitignored, 265 MB):
+  copy it to another computer to use `configs/distilbert.yaml`.
+  Comparison on the desktop CPU, same data and pipeline (results/20261207_221724 RoBERTa,
+  _222607 DistilBERT): SQuAD 500 EM/F1 RoBERTa 80.8/83.7 vs DistilBERT 65.8/68.8 (NoAns 82.4
+  vs 66.0). Test lectures (78 Qs) EM/F1 67.9/72.2 vs 61.5/65.8, HasAns F1 68.8 vs 59.2, NoAns
+  86.7 vs 93.3, ts≤15s 88.0 vs 81.6. Outcomes RoBERTa -> DistilBERT: correct 53 -> 48, false
+  no-answer 10 -> 13, reader error 10 -> 13, false answer 2 -> 1, retrieval miss 3 -> 3.
+  Speed (`eval.speed`, results/speed_20261207_223423.json, median of 30 test-lecture Qs,
+  models alternated on identical passages): 1.38 s (RoBERTa) vs 1.03 s (DistilBERT) =
+  1.34×; on SQuAD paragraphs 0.28 vs 0.14 s = 2×. `eval.run` now also records seconds per
+  question (median), but those were noisy on the desktop (background apps; RoBERTa 0.9–4.9 s
+  on similar questions), so report `eval.speed` numbers.
+
+**Next: M7 polish, threshold calibration, deploy.** Calibrate `null_score_diff_threshold`
+on the dev lecture only (sweep e.g. −3..+3, pick max F1, then report test once): false
+"no answer" is the largest lecture error type. Then UI polish and HF Spaces deploy (keep
+paste/upload as fallback; YouTube blocks cloud IPs).
 **Waiting on the students:** review the draft annotations of all 4 lectures against the
 videos (add acceptable answer variants, decided from the transcript, not from predictions);
 annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.json`.
@@ -270,7 +274,9 @@ annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.js
   pinned torch 2.15.0 the only CUDA build is `cu132` (checked 2026-12-07; cu128 stops at
   2.11). Setup is in README "Fine-tuning on a GPU": `requirements-train.txt` (accelerate,
   ipykernel) + `torch==2.15.0` from the cu132 index; don't commit a requirements edit.
-  Estimated training time for 2 epochs with bf16 is ~1–1.5 h (an estimate; record the real one).
+  Real training time for 2 epochs with bf16: 22 min. The desktop had only Python 3.14; 3.11
+  was added with the Python install manager (`py install 3.11`). pip downloads stalled
+  there once without timing out; `PIP_TIMEOUT=20 PIP_RETRIES=10` fixed it.
   Trainer checkpoints go to `~/.cache/lecture_qa/checkpoints/`, not the repo: a
   `torch.save` into the OneDrive-synced repo folder failed once mid-write.
 - GitHub remote: https://github.com/hamzaahmmed0/Lecture-Summarizer (push after each milestone).
@@ -289,6 +295,14 @@ annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.js
   similarity. They picked identical sentences on the dev lecture. LexRank's 0.1 threshold
   breaks the equivalence (and scores lower here).
 - Dev/test split in `splits.json` so threshold calibration (M7) never sees test lectures.
+- RoBERTa stays the default reader after M6: better on SQuAD (+15 F1) and lectures
+  (+6.4 F1), and 1.4 s/question on CPU is fine for the demo. DistilBERT's argument is speed
+  (1.34× on lectures, 2× on short paragraphs), smaller than the ~2× expected because
+  lecture questions read 5 long passages. Interesting for the report: DistilBERT loses less
+  going from SQuAD to lectures (−3.0 F1 vs −11.5), partly because it says "no answer" more
+  (NoAns 93.3 on lectures), though n=78 is small.
+- Speed measured with `eval.speed` (models alternated per question on identical passages),
+  because per-question times inside `eval.run` swing with background load.
 - Recall curve @1/3/5/10: recall@5 95% vs @10 97% → raising top_k would barely help;
   the reader is the bottleneck.
 
