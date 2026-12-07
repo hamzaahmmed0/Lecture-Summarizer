@@ -59,7 +59,7 @@ git config --global user.name "your-github-username"
 git config --global user.email "the-email-on-your-github-account"
 ```
 
-Check everything works: `pytest` should end with **75 passed**. The AI models are not in the
+Check everything works: `pytest` should end with **76 passed**. The AI models are not in the
 repo; they download automatically the first time they're needed (~500 MB for the QA model,
 ~1.1 GB for the punctuation model).
 
@@ -82,15 +82,39 @@ above** and the **Status and decision log** in `CLAUDE.md`.
 
 ### 3. What to work on next
 
-- **Milestone 6 (fine-tuned DistilBERT):** write `notebooks/finetune_distilbert_squad2.ipynb`,
-  train it on Colab/Kaggle (free GPU), put the model on the HF Hub or in `models/`, set
-  `qa.model` in the config to it, and compare with RoBERTa using
-  `python -m eval.run --squad 500` (+ the lecture test set). The plan is in `CLAUDE.md`
-  ("Next"). If you use Claude Code, open the project folder and say "start milestone 6".
+- **Milestone 6 (fine-tuned DistilBERT), in progress:** the notebook
+  `notebooks/finetune_distilbert_squad2.ipynb` is written and smoke-tested. Next, train it on
+  a GPU (see "Fine-tuning on a GPU" below), then compare with RoBERTa using
+  `python -m eval.run --config configs/distilbert.yaml --squad 500` (+ the lecture test set).
+  The plan is in `CLAUDE.md` ("Next").
 - **Lecture test set (by hand, both of us):** the 3 CS224N test lectures and the MIT dev
   lecture have *draft* annotations written from the transcript. Review them against the
   videos (fix key points, add other acceptable answer wordings), and add 2–6 more lectures.
   Guide: [`data/lectures/README.md`](data/lectures/README.md).
+
+### 4. Fine-tuning on a GPU (milestone 6 only)
+
+Training needs an NVIDIA GPU. We use Hamza's desktop (RTX 5060 Ti 16 GB); Colab/Kaggle work
+too (open the notebook there, pick a GPU runtime, *Run all*). Never train on a CPU laptop.
+
+On the GPU computer, after the normal setup in step 1:
+
+```bash
+.venv\Scripts\activate
+pip install -r requirements-train.txt
+pip install --force-reinstall --no-deps torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+- The last line must print `True` and the GPU name. If it prints `False`, update the NVIDIA
+  driver (CUDA 13.2 wheels need a recent one) and try again.
+- RTX 50-series cards (Blackwell) need a CUDA 12.8+ build; `cu132` is the build that exists
+  for our pinned torch 2.15.0. Don't commit any edit to `requirements.txt` for this.
+- Open `notebooks/finetune_distilbert_squad2.ipynb` in VS Code, choose the `.venv` kernel,
+  and *Run All*. Estimated ~1–1.5 h. It saves the model to
+  `models/distilbert-base-uncased-squad2/` and its scores to `results/finetune_distilbert_*.json`.
+- Copy that model folder to the computer you evaluate on (it is not in git), then run
+  `python -m eval.run --config configs/distilbert.yaml --squad 500`.
 
 ---
 

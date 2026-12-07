@@ -17,7 +17,9 @@ negative threshold makes it answer more often. Calibrated on the lecture dev set
 
 from __future__ import annotations
 
+import inspect
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -47,6 +49,20 @@ def load_model(name: str) -> tuple[AutoTokenizer, AutoModelForQuestionAnswering]
     tokenizer = AutoTokenizer.from_pretrained(name)
     model = AutoModelForQuestionAnswering.from_pretrained(name).eval()
     return tokenizer, model
+
+
+QA_INPUT_NAMES = ("input_ids", "attention_mask", "token_type_ids")
+
+
+def select_model_inputs(enc: Mapping, model: object) -> dict:
+    """The tokenizer outputs that this model's forward() actually takes.
+
+    Needed because the distilbert-base-uncased tokenizer still emits `token_type_ids`
+    (inherited from BERT), but DistilBERT has no segment embeddings: its forward() has no
+    such argument and would silently swallow it via **kwargs. RoBERTa takes neither.
+    """
+    params = inspect.signature(model.forward).parameters
+    return {k: enc[k] for k in QA_INPUT_NAMES if k in enc and k in params}
 
 
 def _softmax(x: np.ndarray) -> np.ndarray:
@@ -116,7 +132,7 @@ def answer(
     )
     window_to_chunk = enc.pop("overflow_to_sample_mapping").tolist()
     offsets = enc.pop("offset_mapping").tolist()
-    model_inputs = {k: enc[k] for k in tokenizer.model_input_names if k in enc}
+    model_inputs = select_model_inputs(enc, model)
     with torch.inference_mode():
         out = model(**model_inputs)
     start_logits = out.start_logits.numpy()

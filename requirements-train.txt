@@ -1,0 +1,5 @@
+# Extra packages for fine-tuning DistilBERT on a GPU machine (milestone 6).
+# Not needed for the app or evaluation. Setup: README, "Fine-tuning on a GPU".
+-r requirements-dev.txt
+accelerate==1.16.0    # required by transformers' Trainer
+ipykernel==7.4.0      # run the notebook in VS Code / Jupyter with the .venv kernel

@@ -16,7 +16,7 @@ Deliverables: a working demo, evaluation results, a final report and a presentat
   for summarization or answering. The project is about extractive NLP. This is a scope
   decision, not a preference.
 - Everything must run on a laptop CPU for inference. Fine-tuning is the only GPU step
-  and runs on Colab or Kaggle.
+  and runs on Hamza's desktop GPU (RTX 5060 Ti 16 GB) or, as a fallback, Colab/Kaggle.
 - The students have to present and defend every design choice, so favor
   clear, explainable code over clever code.
 
@@ -116,7 +116,9 @@ e.g. `summarizer: textrank`, `retriever: bm25`, `qa_model: deepset/roberta-base-
 **Fine-tuning (later milestone)**
 - `distilbert-base-uncased` on SQuAD 2.0 with HF `Trainer`. Standard setup: lr 3e-5,
   2–3 epochs, batch 16, max_len 384, stride 128, fixed seed.
-- Ship as `notebooks/finetune_distilbert_squad2.ipynb` for Colab/Kaggle. Do not try to train locally.
+- Ship as `notebooks/finetune_distilbert_squad2.ipynb`, runnable both on a local NVIDIA GPU
+  (Jupyter/VS Code on the desktop) and on Colab/Kaggle. Never train on a CPU-only laptop
+  (days instead of ~1 h, and 8 GB RAM is not enough).
 - Push the model to the HF Hub or save it under `models/`, then plug it in via config.
 
 ## Evaluation
@@ -173,7 +175,7 @@ tests/
 3. **Preprocessing quality**: filler removal, punctuation restoration with timestamp alignment, tests.
 4. **Eval harness**: lecture test set loader, ROUGE, EM/F1, recall@k, results tables.
 5. **Variants**: TF-IDF and LexRank summarizers, TF-IDF retriever, comparison runs.
-6. **Fine-tuned DistilBERT**: Colab notebook, plug in, compare with RoBERTa baseline.
+6. **Fine-tuned DistilBERT**: fine-tuning notebook (local GPU or Colab), plug in, compare with RoBERTa baseline.
 7. **Polish and deploy**: UI polish, threshold calibration, HF Spaces, README with results.
 
 ## Git
@@ -190,7 +192,7 @@ Keep this section current; it is the quickest way to pick the project back up.
 Fareesa), each possibly with Claude Code. Current state: milestones 1–5 are done and pushed;
 **milestone 6 is next** (fine-tuned DistilBERT, plan below). Lecture set: 1 dev lecture
 (MIT) + 3 test lectures (Stanford CS224N), all with draft annotations. Before starting any
-work: `git pull`, run `pytest` (expect 75 passed), and read this section.
+work: `git pull`, run `pytest` (expect 76 passed), and read this section.
 Setup steps and the git routine for a new computer are in README "Start here". Tell the
 other person which milestone you are taking so you don't both edit the same files.
 
@@ -236,15 +238,21 @@ other person which milestone you are taking so you don't both edit the same file
   2 false answers. Dev lecture: BM25 EM 76.0/F1 81.4 vs TF-IDF 72.0/77.4.
 
 **Next: M6 fine-tuned DistilBERT.** Plan:
-1. `notebooks/finetune_distilbert_squad2.ipynb` for Colab/Kaggle GPU: `distilbert-base-uncased`
+1. `notebooks/finetune_distilbert_squad2.ipynb`, trained on Hamza's desktop GPU (Colab/Kaggle
+   as fallback): `distilbert-base-uncased`
    on SQuAD 2.0 (`rajpurkar/squad_v2`), HF `Trainer`, lr 3e-5, 2 epochs (3 if time), batch 16,
    max_len 384, stride 128, seed 42, standard SQuAD v2 preprocessing (map answer char spans
    to token positions; unanswerable → CLS index 0). Evaluate on SQuAD v2 dev inside the
    notebook too. Save with `trainer.save_model` + tokenizer; push to the HF Hub (e.g.
    `<username>/distilbert-base-uncased-squad2`) or download to `models/` (gitignored).
-2. Our `qa.py` already works with any `AutoModelForQuestionAnswering`, so plug in by setting
-   `qa.model` in a new `configs/distilbert.yaml` (copy of default). Check DistilBERT has no
-   `token_type_ids` (qa.py must not pass them; verify).
+   **Status:** notebook written and smoke-tested on CPU (`SMOKE=1`: 200 train / 100 dev
+   examples, 10 steps; runs end to end). It decodes the dev set with `qa.best_span` and
+   scores with `eval.metrics`, so its numbers use the same code as the app. Next: the real
+   run on the desktop GPU.
+2. Plug in via `configs/distilbert.yaml` (done: default + `qa.model:
+   models/distilbert-base-uncased-squad2`). Checked: the distilbert tokenizer *does* emit
+   `token_type_ids`, which DistilBERT's forward() lacks, so `qa.select_model_inputs` now
+   passes only the arguments the model's forward() declares (unit-tested).
 3. Compare: `python -m eval.run --config configs/distilbert.yaml --squad 500` and the lecture
    test set, vs the RoBERTa runs above (same seed 13 sample). Also report CPU seconds per
    question (DistilBERT should be ~2× faster). Update README results + this log, commit, push.
@@ -257,6 +265,14 @@ annotate 2–6 more test lectures with `eval.prepare` and add them to `splits.js
   two big models at once can exhaust memory ("paging file is too small").
 - Mac: the pinned `torch==2.15.0+cpu` wheel doesn't exist; install `torch==2.15.0` separately
   (see README) and don't commit the requirements edit.
+- Hamza's desktop: Windows, NVIDIA RTX 5060 Ti 16 GB, used only for fine-tuning (M6).
+  The 5060 Ti is a Blackwell card (sm_120), which needs a CUDA **12.8+** torch build. For our
+  pinned torch 2.15.0 the only CUDA build is `cu132` (checked 2026-12-07; cu128 stops at
+  2.11). Setup is in README "Fine-tuning on a GPU": `requirements-train.txt` (accelerate,
+  ipykernel) + `torch==2.15.0` from the cu132 index; don't commit a requirements edit.
+  Estimated training time for 2 epochs with bf16 is ~1–1.5 h (an estimate; record the real one).
+  Trainer checkpoints go to `~/.cache/lecture_qa/checkpoints/`, not the repo: a
+  `torch.save` into the OneDrive-synced repo folder failed once mid-write.
 - GitHub remote: https://github.com/hamzaahmmed0/Lecture-Summarizer (push after each milestone).
 - Models are not in git; they download to the Hugging Face cache on first use.
 
